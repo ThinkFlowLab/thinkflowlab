@@ -1,0 +1,16 @@
+{
+  // The router for thinkflowlab.ai: the landing page from public/, each
+  // project under its path (src/worker.js). Deployed by the host from main.
+  // No secret here: the worker's secrets are set on the host.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thinkflowlab-router",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "keep_vars": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "thinkflowlab.ai/*", "zone_name": "thinkflowlab.ai" },
+    { "pattern": "www.thinkflowlab.ai/*", "zone_name": "thinkflowlab.ai" }
+  ],
+  "observability": { "enabled": true }
+}

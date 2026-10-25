@@ -1,0 +1,12 @@
+{
+  "name": "thinkflowlab",
+  "private": true,
+  "description": "thinkflowlab.ai: the landing page and the router to each project",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.152.0"
+  }
+}

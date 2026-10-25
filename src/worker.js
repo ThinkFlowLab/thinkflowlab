@@ -1,0 +1,36 @@
+// thinkflowlab.ai: the landing page from public/, and each project under its
+// path, fetched from its own host with the path unchanged. A project is one
+// line in PROJECTS. Its host is reached with a service token kept as the
+// worker's secrets on the host (ACCESS_CLIENT_ID, ACCESS_CLIENT_SECRET), so
+// the host's own hostname can stay closed to everyone else.
+const PROJECTS = {
+  nullius: "https://nullius-docs.pages.dev",
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const [, first] = url.pathname.split("/");
+    const origin = PROJECTS[first];
+    if (!origin) return env.ASSETS.fetch(request);
+    if (url.pathname === `/${first}`) return Response.redirect(`${url.origin}/${first}/`, 301);
+
+    const upstream = new URL(url.pathname + url.search, origin);
+    const headers = new Headers(request.headers);
+    headers.set("CF-Access-Client-Id", env.ACCESS_CLIENT_ID);
+    headers.set("CF-Access-Client-Secret", env.ACCESS_CLIENT_SECRET);
+    headers.delete("cookie");
+    const response = await fetch(upstream, { method: request.method, headers, redirect: "manual" });
+
+    // A redirect from the host comes back on the domain, never on the host's own name.
+    const out = new Headers(response.headers);
+    const location = out.get("location");
+    if (location) {
+      try {
+        const l = new URL(location, origin);
+        if (l.origin === new URL(origin).origin) out.set("location", url.origin + l.pathname + l.search);
+      } catch {}
+    }
+    return new Response(response.body, { status: response.status, headers: out });
+  },
+};
