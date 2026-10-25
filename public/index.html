@@ -1,21 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thinkflowlab</title>
-  <link rel="stylesheet" href="/nullius/assets/fonts.css">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkFlow Lab</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nullius/assets/fonts.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <h1>Thinkflowlab</h1>
-    <p class="lead">Tools for evaluating agents.</p>
-    <ul class="projects">
-      <li><a href="/nullius/"><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="7"/><line x1="15" y1="49" x2="49" y2="15" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>nullius</span><span>Bring any benchmark, agent or feature. Run it. Prove it.</span></a></li>
-      <li class="soon" aria-disabled="true"><span class="brand">Belle</span><span>Co-worker.</span><em>Coming soon</em></li>
-    </ul>
-  </main>
+<div class="screen">
+  <div class="grid"></div>
+  <div class="stars" id="stars"></div>
+  <div class="orbit"><b></b><b class="v"></b></div>
+  <div class="in">
+    <header>
+      <span class="brand"><span class="m"></span>ThinkFlow Lab</span>
+      <nav><a class="on" href="#projects">Projects</a><a href="https://github.com/agtai">GitHub</a></nav>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">An independent lab</p>
+      <h1>Tools for people who <em>work with agents.</em></h1>
+      <p class="lead">We build open instruments for evaluating AI agents, running them and working alongside them. Each project stands on its own; they share one standard of proof.</p>
+    </section>
+    <p class="sec" id="projects"><span>Projects</span><i></i></p>
+    <div class="cards">
+      <a class="card" href="/nullius/">
+        <span class="name"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="7"/><line x1="15" y1="49" x2="49" y2="15" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>nullius</span>
+        <p><b>Evaluation.</b> Bring any benchmark, agent or feature. Run it. Prove it.</p>
+        <span class="meta"><span class="tag live">Live</span><span class="tag">7 benchmarks</span><span class="tag">7 agents</span></span>
+      </a>
+      <div class="card soon">
+        <span class="name"><span class="b">B</span>Belle</span>
+        <p><b>Co-worker.</b> An agent that works beside you, on your own machine.</p>
+        <span class="meta"><span class="tag">Coming soon</span></span>
+      </div>
+      <div class="card ghost">
+        <span class="name"><span class="b">+</span>Next</span>
+        <p>More instruments are in the lab.</p>
+        <span class="meta"><span class="tag">In the lab</span></span>
+      </div>
+    </div>
+    <footer><span>thinkflowlab.ai</span><span>© 2026 ThinkFlow Lab</span></footer>
+  </div>
+</div>
+<script>
+  const s = document.getElementById('stars'); let seed = 7;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) { const d = document.createElement('i'); d.style.left = (r() * 100) + '%'; d.style.top = (r() * 100) + '%'; d.style.animationDelay = (r() * 4) + 's'; d.style.opacity = .2 + r() * .5; s.appendChild(d); }
+</script>
 </body>
 </html>
