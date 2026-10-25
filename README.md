@@ -16,20 +16,18 @@ this repository.
 
 ## Editing the landing page
 
-Edit `public/index.html` and `public/style.css`. Every push to `main` deploys.
+Edit `public/index.html` and `public/style.css`. Preview locally with
+`npm run dev`; project paths need the secrets and only work deployed.
 
 ## Deploying
 
-The host builds and deploys from `main` through its GitHub integration,
-with `wrangler deploy`. By hand, logged in to the host:
+By hand, never on push: nothing deploys until someone runs, logged in to
+the host or with its token in the environment,
 
 ```bash
 npm install
 npm run deploy
 ```
-
-`npm run dev` serves the landing page locally; project paths need the
-secrets and only work deployed.
 
 ## Access
 
