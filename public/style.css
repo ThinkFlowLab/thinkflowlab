@@ -7,6 +7,8 @@ main { width: min(40rem, 92vw); padding: 3rem 0; }
 h1 { font-size: 2.2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
 .lead { margin: 0 0 2rem; color: var(--muted); }
 .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
-.projects a { display: grid; gap: 0.2rem; padding: 1rem 1.2rem; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 0.8rem; }
+.projects a { display: grid; gap: 0.35rem; padding: 1rem 1.2rem; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 0.8rem; }
 .projects a:hover { border-color: var(--muted); }
 .projects span { color: var(--muted); font-size: 0.95rem; }
+.projects .brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 500 1.6rem/1 "DM Sans", system-ui, sans-serif; letter-spacing: -0.04em; color: var(--fg); }
+.projects .brand svg { width: 1.7rem; height: 1.7rem; display: block; }
