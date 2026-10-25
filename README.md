@@ -6,8 +6,10 @@ project's own host, path unchanged, so the address bar stays on the domain.
 
 | Path | Served by |
 | --- | --- |
-| `/` and anything not a project | the files in `public/` |
-| `/nullius/*` | the Nullius documentation, from its host |
+| `/` | the landing page, `public/index.html` |
+| `/nullius/` | the Nullius page, `public/nullius/` (its source is kept in the Nullius site folder; copy it here to update) |
+| `/nullius/docs/*` | the Nullius documentation, from its host |
+| anything else | the files in `public/`, else 404 |
 
 A project is one line in `PROJECTS` in `src/worker.js`. Its host admits the
 router by a service token, which lives only on the host as the worker's

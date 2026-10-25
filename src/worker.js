@@ -1,21 +1,30 @@
-// thinkflowlab.ai: the landing page from public/, and each project under its
-// path, fetched from its own host with the path unchanged. A project is one
-// line in PROJECTS. Its host is reached with a service token kept as the
-// worker's secrets on the host (ACCESS_CLIENT_ID, ACCESS_CLIENT_SECRET), so
-// the host's own hostname can stay closed to everyone else.
+// thinkflowlab.ai: the pages from public/ (the landing page at /, the
+// Nullius page at /nullius/), and each hosted project under its path,
+// fetched from its own host with the path unchanged. A project is one line
+// in PROJECTS; the longest matching path wins. Its host is reached with a
+// service token kept as the worker's secrets on the host (ACCESS_CLIENT_ID,
+// ACCESS_CLIENT_SECRET), so the host's own hostname can stay closed to
+// everyone else.
 const PROJECTS = {
-  nullius: "https://nullius-docs.pages.dev",
+  "nullius/docs": "https://nullius-docs.pages.dev",
 };
+
+function projectOf(pathname) {
+  let best = null;
+  for (const [path, origin] of Object.entries(PROJECTS)) {
+    if ((pathname === `/${path}` || pathname.startsWith(`/${path}/`)) && (!best || path.length > best.path.length)) best = { path, origin };
+  }
+  return best;
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const [, first] = url.pathname.split("/");
-    const origin = PROJECTS[first];
-    if (!origin) return env.ASSETS.fetch(request);
-    if (url.pathname === `/${first}`) return Response.redirect(`${url.origin}/${first}/`, 301);
+    const project = projectOf(url.pathname);
+    if (!project) return env.ASSETS.fetch(request);
+    if (url.pathname === `/${project.path}`) return Response.redirect(`${url.origin}/${project.path}/`, 301);
 
-    const upstream = new URL(url.pathname + url.search, origin);
+    const upstream = new URL(url.pathname + url.search, project.origin);
     const headers = new Headers(request.headers);
     headers.set("CF-Access-Client-Id", env.ACCESS_CLIENT_ID);
     headers.set("CF-Access-Client-Secret", env.ACCESS_CLIENT_SECRET);
@@ -27,8 +36,8 @@ export default {
     const location = out.get("location");
     if (location) {
       try {
-        const l = new URL(location, origin);
-        if (l.origin === new URL(origin).origin) out.set("location", url.origin + l.pathname + l.search);
+        const l = new URL(location, project.origin);
+        if (l.origin === new URL(project.origin).origin) out.set("location", url.origin + l.pathname + l.search);
       } catch {}
     }
     return new Response(response.body, { status: response.status, headers: out });
