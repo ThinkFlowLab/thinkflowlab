@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ThinkFlow Lab - Nullius</title>
+<title>ThinkFlowLab - Nullius</title>
 <meta name="description" content="Bring any benchmark, agent or memory into one standard. Nullius checks that every pair fits, runs it on your machines and keeps the evidence of every call.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <script>
   // Before first paint: a stored choice wins, else the system's.
   (() => {
@@ -232,8 +233,8 @@ a { color: inherit; }
 .tip .pp i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 
 /* ---------- after the sky ---------- */
-.start { position: relative; z-index: 3; background: var(--bg); border-top: 1px solid var(--border-soft); padding: 120px max(24px, 5vw) 96px; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
-.start-in { width: 100%; }
+.start { position: relative; z-index: 3; background: var(--bg); border-top: 1px solid var(--border-soft); padding: 120px max(24px, 5vw) 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; }
+.start-in { width: 100%; flex: 1; }
 .start-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 90px); align-items: center; }
 .start .motto { font: 400 italic clamp(30px, 3vw, 44px)/1.05 var(--serif); color: var(--accent); margin: 0 0 6px; }
 .start h2 { font: 500 clamp(36px, 4vw, 58px)/1.02 var(--sans); letter-spacing: -.04em; margin: 0 0 18px; }
@@ -244,10 +245,13 @@ a { color: inherit; }
 .steps b { font-weight: 500; font-size: 17px; }
 .steps p { margin: 6px 0 0; font-size: 15px; color: var(--dim); }
 .code { position: relative; margin-top: 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); }
-.code pre { margin: 0 72px 0 0; padding: 12px 14px; font: 400 13px/1.6 var(--mono); white-space: pre; overflow-x: auto; color: var(--text); }
+.code pre { margin: 0 72px 0 0; padding: 12px 14px; font: 400 12px/1.6 var(--mono); white-space: pre; overflow-x: auto; scrollbar-width: none; color: var(--text); }
+.code pre::-webkit-scrollbar { display: none; }
+@media (max-width: 1279px) { .start-in { grid-template-columns: minmax(0, 1fr); } }
 .copy { position: absolute; top: 8px; right: 8px; height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 400 12px var(--mono); cursor: pointer; }
 .copy.done { background: var(--text); color: var(--on-text); }
 .foot { position: relative; z-index: 3; background: var(--bg); border-top: 1px solid var(--border-soft); padding: 40px max(24px, 5vw) calc(40px + env(safe-area-inset-bottom, 0px)); }
+.start > .foot { margin-top: 48px; padding: 32px 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
 .foot-in { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
 .foot .brand { font-size: 17px; }
 .foot .brand svg { width: 18px; height: 18px; }
@@ -274,7 +278,7 @@ a { color: inherit; }
   .ev li { font-size: 11.5px; padding: 4px 7px; }
   .hint, .cue { display: none; }
   .note { display: none; }
-  .start { padding: 88px 16px 72px; }
+  .start { padding: 88px 16px 0; }
   .start-in { grid-template-columns: minmax(0, 1fr); }
   .addcard { width: 300px; }
   .big { width: 220px; }
@@ -431,7 +435,6 @@ a { color: inherit; }
         <p class="hero-brand start-brand"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>Nullius</p>
         <p class="motto" lang="la">Nullius in verba.</p>
         <h2 id="start-h">Take nobody’s word for it.</h2>
-        <p>Python 3.12+ and <a href="https://docs.astral.sh/uv/">uv</a>. Docker and a model key, to run benchmarks.</p>
         <a class="btn ghost" href="https://github.com/agtai/nullius"><svg aria-hidden="true"><use href="#i-github"/></svg>Open on GitHub</a>
       </div>
       <ol class="steps">
@@ -441,10 +444,8 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
         <li><b>Open <a href="http://127.0.0.1:5057">127.0.0.1:5057</a></b><p>It opens on Runs. A first open offers a guided start.</p></li>
       </ol>
     </div>
-  </section>
-</main>
 
-<footer class="foot">
+<footer class="foot" role="contentinfo">
   <div class="foot-in">
     <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>nullius</a>
     <p class="motto" lang="la">Nullius in verba.<span lang="en">Take nobody’s word for it.</span></p>
@@ -452,6 +453,8 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     <p class="legal">Logos are trademarks of their respective owners; Nullius is not affiliated with them. Figures marked Illustrative are made up. The catalogue, its ports, its pairs and GSM8K’s proofs are the app’s own.</p>
   </div>
 </footer>
+  </section>
+</main>
 
 <script src="assets/facts.js"></script>
 <script src="assets/landing-logos.js"></script>
