@@ -8,6 +8,7 @@ project's own host, path unchanged, so the address bar stays on the domain.
 | --- | --- |
 | `/` | the landing page, `public/index.html` |
 | `/nullius/` | the Nullius page, `public/nullius/` (its source is kept in the Nullius site folder; copy it here to update) |
+| `/belle/` | the Belle page, `public/belle/index.html` (one self-contained file; copy it here to update) |
 | `/nullius/docs/*` | the Nullius documentation, from its host |
 | anything else | the files in `public/`, else 404 |
 
