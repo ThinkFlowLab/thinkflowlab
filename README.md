@@ -23,11 +23,16 @@ Edit `public/index.html` and `public/style.css`. Preview locally with
 
 ## Deploying
 
-By hand, never on push: nothing deploys until someone runs, logged in to
-the host or with its token in the environment,
+Deploy manually from **Actions → Deploy website → Run workflow**, selecting
+`main`. The workflow uses the repository Actions secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Pushes and pull requests
+do not deploy; concurrent deployment requests run one at a time.
+
+To deploy locally instead, log in to Cloudflare or provide those credentials
+in the environment, then run:
 
 ```bash
-npm install
+npm ci
 npm run deploy
 ```
 
