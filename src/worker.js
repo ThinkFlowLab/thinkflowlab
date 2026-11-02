@@ -1,7 +1,7 @@
 // thinkflowlab.ai: the pages from public/ (the landing page at /, the
-// Nullius page at /nullius/), and each hosted project under its path,
-// fetched from its own host with the path unchanged. A project is one line
-// in PROJECTS; the longest matching path wins. Its host is reached with a
+// Nullius page at /nullius/, the Belle page at /belle/), and each hosted
+// project under its path, fetched from its own host with the path unchanged.
+// A project is one line in PROJECTS; the longest matching path wins. Its host is reached with a
 // service token kept as the worker's secrets on the host (ACCESS_CLIENT_ID,
 // ACCESS_CLIENT_SECRET), so the host's own hostname can stay closed to
 // everyone else.
