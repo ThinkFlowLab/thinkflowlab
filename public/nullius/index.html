@@ -302,6 +302,20 @@ a { color: inherit; }
   .js .ch:not(.on) .k > i { transform: none; }
   .js .ch:not(.on) .fade { opacity: 1; transform: none; }
 }
+
+/* Keep the single original sky; let browser scrolling move the chapter text. */
+html { scroll-snap-type: none; scroll-behavior: auto; }
+.ch { height: auto; min-height: 100svh; padding-bottom: 100px; scroll-snap-align: none; }
+.txt { position: relative; top: auto; }
+.start { scroll-snap-align: none; }
+html.js .ch:not(.on) .k > i { transform: none; }
+html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
+@media (max-width: 959px) {
+  .ch, .ch:first-of-type { padding-top: 76px; padding-bottom: 440px; }
+  .txt, .ch:first-of-type .txt { top: auto; }
+  .nav-end .gh { display: none; }
+  .nav { gap: 10px; padding-left: 12px; padding-right: 12px; }
+}
 </style>
 </head>
 <body>
@@ -666,12 +680,19 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
 
   /* ---------- scroll: which chapter, and how far into the next ---------- */
   function coord() {
-    const top = sky.getBoundingClientRect().top, h = arts[0].offsetHeight || 1;
-    return clamp(-top / h, 0, N - 1);
+    // Use actual chapter positions so text size and mobile wrapping stay in sync.
+    const scroll = -sky.getBoundingClientRect().top;
+    const readingLine = W >= 960 ? H * .24 : 76;
+    const anchors = arts.map(a => a.offsetTop + a.querySelector('.txt').offsetTop - readingLine);
+    if (scroll <= anchors[0]) return 0;
+    for (let i = 0; i < N - 1; i++) {
+      if (scroll < anchors[i + 1]) return i + clamp((scroll - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]));
+    }
+    return N - 1;
   }
   function blendAt(s) {
     const i = Math.min(N - 1, Math.floor(s)), f = s - i;
-    const u = i >= N - 1 ? 0 : sstep(.5, .95, f);
+    const u = i >= N - 1 ? 0 : f;
     return { i, u };
   }
 
@@ -895,7 +916,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     const T = { x: lerp(Ta.x, Tb.x, e), y: lerp(Ta.y, Tb.y, e), z: Math.exp(lerp(Math.log(Ta.z), Math.log(Tb.z), e)), cx: lerp(Ta.cx, Tb.cx, e), cy: lerp(Ta.cy, Tb.cy, e) };
     if (!camReady || still) { Object.assign(cam, T); camReady = true; }
     else {
-      const k = 1 - Math.exp(-dt * 8);
+      const k = 1 - Math.exp(-dt * 16);
       cam.x += (T.x - cam.x) * k; cam.y += (T.y - cam.y) * k; cam.cx += (T.cx - cam.cx) * k; cam.cy += (T.cy - cam.cy) * k;
       cam.z = Math.exp(lerp(Math.log(cam.z), Math.log(T.z), k));
     }
