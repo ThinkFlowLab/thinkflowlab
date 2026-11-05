@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ThinkFlowLab - Nullius</title>
-<meta name="description" content="Bring any benchmark, agent or memory into one standard. Nullius checks that every pair fits, runs it on your machines and keeps the evidence of every call.">
+<meta name="description" content="Bring benchmarks, agents and capabilities into one standard. Run them, and trace every score back to its evidence.">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <script>
@@ -78,6 +78,8 @@ a { color: inherit; }
 .skip:focus { transform: none; }
 .mark { display: block; }
 
+[hidden] { display: none !important; }
+
 /* ---------- nav ---------- */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--nav); display: flex; align-items: center; gap: 22px;
   padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
@@ -98,9 +100,6 @@ a { color: inherit; }
 .btn.primary { background: var(--text); color: var(--on-text); }
 .btn.ghost { color: var(--text); border-color: var(--border); background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .btn.small { height: 40px; padding: 0 16px; font-size: 14.5px; }
-.btn.gh { padding-right: 8px; }
-.btn .stars { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 999px; font: 500 12.5px/1 var(--mono); background: color-mix(in srgb, var(--surface-2) 90%, transparent); color: var(--dim); }
-.btn.small .stars { height: 24px; }
 .start .hero-brand { display: flex; align-items: center; gap: 16px; margin: 0 0 28px; max-width: none; font: 500 48px/1 var(--sans); letter-spacing: -.045em; color: var(--text); }
 .start .hero-brand svg { width: 52px; height: 52px; }
 .txt .hero-brand { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; max-width: none; font: 500 48px/1 var(--sans); letter-spacing: -.045em; color: var(--text); }
@@ -303,6 +302,9 @@ a { color: inherit; }
   .js .ch:not(.on) .fade { opacity: 1; transform: none; }
 }
 
+.chip { max-width: min(540px, calc(60vw - 110px)); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 959px) { .chip, .tagi { max-width: calc(100vw - 16px); white-space: normal; overflow-wrap: anywhere; } }
+
 /* Keep the single original sky; let browser scrolling move the chapter text. */
 html { scroll-snap-type: none; scroll-behavior: auto; }
 .ch { height: auto; min-height: 100svh; padding-bottom: 100px; scroll-snap-align: none; }
@@ -315,6 +317,38 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
   .txt, .ch:first-of-type .txt { top: auto; }
   .nav-end .gh { display: none; }
   .nav { gap: 10px; padding-left: 12px; padding-right: 12px; }
+}
+
+/* A phone gets a focused figure rather than a scaled-down desktop constellation. */
+@media (max-width: 599px) {
+  .txt, .ch:first-of-type .txt { background: transparent; border: 0; border-radius: 0; padding: 0 4px; }
+  .ch, .ch:first-of-type { padding-top: 76px; padding-bottom: 380px; }
+  .txt .hero-brand { display: none; }
+  #top .ctas a[href$='/docs/'] { display: none; }
+  .txt h1 { font-size: clamp(32px, 8.8vw, 43px); margin-top: 0; }
+  .txt h2 { font-size: 29px; }
+  .txt p { font-size: 15px; line-height: 1.5; }
+  .txt .eyebrow { font-size: 11px; margin-bottom: 10px; }
+  html.js :is(#fit, #proofs, #run, #judge) .ev, html.js #read .ev li:not(.tag) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  #bring .ev { gap: 4px; }
+  #bring .ev li { font-size: 10px; }
+  #read .imports { font-size: 12px; color: var(--faint); margin-top: 10px; }
+  .counts { font-size: 11px; gap: 5px 12px; }
+  .btn.gh { padding-right: 20px; }
+  .nav .icon-btn { width: 44px; height: 44px; }
+  .nav .btn.small { height: 44px; }
+}
+@media (max-width: 359px) {
+  .nav-end { gap: 5px; }
+  .nav-end .btn.small { padding: 0 10px; font-size: 13px; }
+  .brand { font-size: 20px; gap: 6px; }
+  .txt h2 { font-size: 26px; }
+  .txt p { font-size: 14px; }
+  .ctas { gap: 6px; }
+  .ctas .btn { padding: 0 15px; font-size: 14px; }
 }
 </style>
 </head>
@@ -338,7 +372,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
   </nav>
   <div class="nav-end">
     <button class="icon-btn" id="theme" type="button" aria-label="Switch light and dark appearance"><svg class="only-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg class="only-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <a class="btn ghost small gh" href="https://github.com/agtai/nullius" aria-label="Nullius on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="gh-word">GitHub</span><b class="stars" data-stars>★ 0</b></a>
+    <a class="btn ghost small gh" href="https://github.com/agtai/nullius" aria-label="Nullius on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="gh-word">GitHub</span></a>
     <a class="btn ghost small" href="https://thinkflowlab.ai/nullius/docs/">Docs</a>
     <a class="btn primary small" href="#start">Get started</a>
   </div>
@@ -348,7 +382,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
   <li><a href="#top"><span>The sky</span><i></i></a></li>
   <li><a href="#bring"><span>Bring anything</span><i></i></a></li>
   <li><a href="#fit"><span>Prove it fits</span><i></i></a></li>
-  <li><a href="#proofs"><span>The benchmark proves itself</span><i></i></a></li>
+  <li><a href="#proofs"><span>Check the benchmark</span><i></i></a></li>
   <li><a href="#run"><span>Run it anywhere</span><i></i></a></li>
   <li><a href="#read"><span>Read it</span><i></i></a></li>
   <li><a href="#judge"><span>Ask the judge</span><i></i></a></li>
@@ -366,10 +400,10 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="hero-brand"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>Nullius</p>
         <h1 data-kw>Bring anything. Run it. <em>Prove it.</em></h1>
-        <p class="lede fade">Benchmarks, agents and features plug into one standard. Nullius checks that every pair fits and runs it on your machines.</p>
-        <div class="ctas fade"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="https://thinkflowlab.ai/nullius/docs/">Docs</a><a class="btn ghost gh" href="https://github.com/agtai/nullius"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub<b class="stars" data-stars>★ 0</b></a></div>
+        <p class="lede fade">Bring benchmarks, agents and capabilities into one standard. Run them, and trace every score back to its evidence.</p>
+        <div class="ctas fade"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="https://thinkflowlab.ai/nullius/docs/">Docs</a><a class="btn ghost gh" href="https://github.com/agtai/nullius"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
         <ul class="counts fade" aria-label="In the catalogue">
-          <li><b data-count="onStandard">7</b> benchmarks</li><li><b data-count="agents">7</b> agents</li><li><b data-count="features">2</b> features</li><li><b data-count="ports">5</b> ports, each proven by a kit</li>
+          <li><b data-count="onStandard">7</b> benchmarks</li><li><b data-count="agents">6</b> agents</li><li><b data-count="kits">5</b> conformance kits</li>
         </ul>
       </div>
     </article>
@@ -378,7 +412,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="eyebrow">Bring anything</p>
         <h2 data-kw>Add it with <em>one prompt.</em></h2>
-        <p class="fade">A name and a link become a prompt. Your coding assistant pins the source, wraps it and runs the kits.</p>
+        <p class="fade">Connect each component once. Your coding assistant pins the upstream code and records how to install, invoke and check it. Reuse the entry in later recipes.</p>
         <ul class="ev fade" aria-label="One import skill per catalogue">
           <li>Benchmarks <i>→</i> /import-benchmark</li><li>Agents <i>→</i> /import-agent</li><li>Features <i>→</i> /import-feature</li>
         </ul>
@@ -389,7 +423,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="eyebrow">Prove it fits</p>
         <h2 data-kw>Only pairs that fit <em>are offered.</em></h2>
-        <p class="fade">A benchmark needs ports. An agent proves them with kits. A pair fits when every port is proven, and a refusal says which one is not.</p>
+        <p class="fade">Kits record what an agent or feature can do. Nullius checks those results, versions and required skills against the benchmark’s requirements.</p>
         <ul class="ev fade" aria-label="Evidence">
           <li>OpenCode <i>·</i> agent.workspace/v1 <i>·</i> proven 2/2</li><li>HumanEval needs agent.workspace/v1</li>
         </ul>
@@ -398,13 +432,13 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
 
     <article class="ch" id="proofs" data-ch="3">
       <div class="txt">
-        <p class="eyebrow">The benchmark proves itself</p>
+        <p class="eyebrow">Check the benchmark</p>
         <h2 data-kw>Benchmarks get <em>checked</em> too.</h2>
-        <p class="fade">Run with no agent, nop must score nothing and oracle everything. Units come out the same twice, and no answer leaks into a prompt. The benchmark’s own code, at a pinned commit.</p>
-        <ul class="ev fade" aria-label="GSM8K's proofs">
-          <li>openai/grade-school-math <i>@</i> 3101c7d</li><li>nop 0/1319</li><li>oracle 1319/1319</li><li>stable</li><li>no leak</li>
+        <p class="fade">Check repeatable task generation, exposed reference answers, and the benchmark’s null and reference controls. Each control has its own expected result.</p>
+        <ul class="ev fade" aria-label="GSM8K test dataset: recorded controls">
+          <li>openai/grade-school-math <i>@</i> 3101c7d</li><li>nop 0/1319</li><li>oracle 1319/1319</li><li>repeatable task IDs</li><li>reference-string check passed</li>
         </ul>
-        <p class="note fade">Each benchmark runs as its paper did, with the paper’s model or yours, or with any agent or feature that fits.</p>
+        <p class="note fade">Run pinned benchmark code with the model or compatible participant you choose. This alone does not reproduce the paper’s experiment.</p>
       </div>
     </article>
 
@@ -412,7 +446,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="eyebrow">Run it anywhere</p>
         <h2 data-kw>One machine, a host, <em>or many.</em></h2>
-        <p class="fade">Split a run across machines, merge it back into one job. A relay per unit holds the key and records every call.</p>
+        <p class="fade">Run locally or over SSH. Split work across hosts and merge the results. Standard runs record configured model calls through a per-unit relay.</p>
         <ul class="ev fade" aria-label="How a run is split and sealed">
           <li>--shard 1/3</li><li>docker <i>·</i> one container per unit</li><li>the key stays in the relay</li>
         </ul>
@@ -423,10 +457,11 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="eyebrow">Read it, then prove the change</p>
         <h2 data-kw>See what failed, <em>and why.</em></h2>
-        <p class="fade">Every trial keeps its trajectory, its model calls and the verifier’s report. Rate limits are set apart from the agent’s own failures. Run again and read where the two runs disagree.</p>
+        <p class="fade">Open recorded conversations, model calls and verifier evidence. Separate infrastructure failures, then compare the same tasks across runs.</p>
         <ul class="ev fade" aria-label="What the figure shows">
           <li class="tag">Illustrative run</li><li>JiuwenSwarm × HumanEval</li>
         </ul>
+        <p class="imports fade">Read existing Harbor jobs, ATIF trajectories and OpenTelemetry exports.</p>
       </div>
     </article>
 
@@ -434,11 +469,11 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
       <div class="txt">
         <p class="eyebrow">Judge it</p>
         <h2 data-kw>Ask the trials <em>a question.</em></h2>
-        <p class="fade">A judge model answers fixed questions about every trial, beside the evidence and never in its place. It never changes a score.</p>
+        <p class="fade">Ask a judge about selected trials. Its answers sit beside the evidence and never change benchmark scores.</p>
         <ul class="ev fade" aria-label="Questions the judge is asked">
           <li>task_completed</li><li>failure_cause</li><li>7 behaviour flags</li>
         </ul>
-        <p class="note fade">System One or any LLM judge, with your key.</p>
+        <p class="note fade">Use your configured judge provider and model.</p>
       </div>
     </article>
   </section>
@@ -452,7 +487,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
         <a class="btn ghost" href="https://github.com/agtai/nullius"><svg aria-hidden="true"><use href="#i-github"/></svg>Open on GitHub</a>
       </div>
       <ol class="steps">
-        <li><b>Clone it</b><div class="code"><pre><code>git clone https://github.com/agtai/nullius.git
+        <li><b>Clone it</b><p>Repository access required. Python 3.12+ and uv.</p><div class="code"><pre><code>git clone https://github.com/agtai/nullius.git
 cd nullius</code></pre><button class="copy" type="button">Copy</button></div></li>
         <li><b>Start it</b><div class="code"><pre><code>uv run --with-requirements app/requirements.txt app/app.py --no-debug</code></pre><button class="copy" type="button">Copy</button></div></li>
         <li><b>Open <a href="http://127.0.0.1:5057">127.0.0.1:5057</a></b><p>It opens on Runs. A first open offers a guided start.</p></li>
@@ -464,12 +499,13 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>nullius</a>
     <p class="motto" lang="la">Nullius in verba.<span lang="en">Take nobody’s word for it.</span></p>
     <nav aria-label="More"><a href="#bring">Bring</a><a href="#run">Run</a><a href="#start">Get started</a><a href="https://thinkflowlab.ai/nullius/docs/">Docs</a><a href="https://github.com/agtai/nullius">GitHub</a></nav>
-    <p class="legal">Logos are trademarks of their respective owners; Nullius is not affiliated with them. Figures marked Illustrative are made up. The catalogue, its ports, its pairs and GSM8K’s proofs are the app’s own.</p>
+    <p class="legal">Logos belong to their respective owners; Nullius is not affiliated with them. Run and judge figures marked Illustrative use invented numbers. Catalogue links and GSM8K control results come from the recorded product baseline.</p>
   </div>
 </footer>
   </section>
 </main>
 
+<script src="assets/product-facts.js"></script>
 <script src="assets/facts.js"></script>
 <script src="assets/landing-logos.js"></script>
 <script>
@@ -508,7 +544,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   function readPalette() {
     const cs = getComputedStyle(root), g = n => cs.getPropertyValue(n).trim();
     P = {
-      dark: root.dataset.theme !== 'light',
+      dark: root.dataset.theme !== 'light', sans: g('--sans'),
       bg: g('--bg'), bg2: g('--bg-2'), surface: g('--surface'), surface2: g('--surface-2'), border: g('--border'),
       text: g('--text'), dim: g('--dim'), faint: g('--faint'), accent: g('--accent'), star: g('--star'),
       line: g('--line'), lineStrong: g('--line-strong'), grid: g('--grid'), warn: g('--warn'),
@@ -539,18 +575,18 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
 
   const ports = F.PORTS.map((p, i) => ({ kind: 'port', key: p.id, id: p.id, data: p, short: SHORT[p.id], a: PORT_ANG[p.id] * D, rad: R_PORT, size: 9, ph: i * 1.7 }));
   const portOf = Object.fromEntries(ports.map(p => [p.id, p]));
-  const agents = F.AGENTS.map((a, i) => ({ kind: 'agent', key: a.key, label: a.label, data: a, a: BODY_ANG[a.key] * D, rad: R_IN, size: 27, offers: a.offers, logo: a.logo, ph: i * 2.3 + 1 }));
+  const agents = F.AGENTS.filter(a => a.key !== 'jiuwenswarm').map((a, i) => ({ kind: 'agent', key: a.key, label: a.label, data: a, a: BODY_ANG[a.key] * D, rad: R_IN, size: 27, offers: Object.keys(a.proven), logo: a.logo, ph: i * 2.3 + 1 }));
   const features = F.FEATURES.map((f, i) => ({ kind: 'feature', key: f.key, label: f.label, data: f, a: BODY_ANG[f.key] * D, rad: R_IN, size: 24, offers: f.offers, ph: i + 4 }));
-  // JiuwenSwarm: the agent chapter 1 adds, re-enacted; its record is the catalogue's. All four kits pass.
-  const mine = { kind: 'agent', key: 'mine', label: 'JiuwenSwarm', mine: true, logo: 'jiuwen', a: BODY_ANG.mine * D, rad: R_IN, size: 27,
-    offers: ['agent.task/v1', 'agent.workspace/v1', 'agent.tools/v1', 'agent.conversation/v1'], claim: null, ph: 5.5,
-    data: { label: 'JiuwenSwarm', version: '0.2.7', via: 'ACP', summary: 'openJiuwen’s agent, driven over ACP. Added with one prompt; its kits proved all four ports and the three tools skills.' } };
+  // Re-enact the import using the same version and proof records as the catalogue.
+  const mineData = F.AGENTS.find(a => a.key === 'jiuwenswarm');
+  const mine = {kind:'agent', key:mineData.key, label:mineData.label, mine:true, logo:mineData.logo,
+    a:BODY_ANG.mine * D, rad:R_IN, size:27, offers:Object.keys(mineData.proven), claim:null, ph:5.5, data:mineData};
   const benches = F.BENCHMARKS.filter(b => b.needs).map((b, i) => ({ kind: 'bench', key: b.key, label: b.title, data: b, a: BENCH_ANG[b.key] * D, rad: R_OUT, size: 29, needs: b.needs, ph: i * 1.3 + .5 }));
   const benchOf = Object.fromEntries(benches.map(b => [b.key, b]));
   const bodyOf = Object.fromEntries([...agents, ...features].map(b => [b.key, b]));
   const core = { kind: 'core', key: 'core', x: 0, y: 0, size: R_CORE };
   const skyBodies = [...agents, ...features, mine, ...benches];
-  const fitsBody = (k, b) => F.fits(k.data, b.mine ? { offers: mine.offers } : b.data);
+  const fitsBody = (k, b) => F.fits(k.data, b.data);
 
   // links: a body offers a port; a benchmark needs one
   const offerLinks = [];
@@ -579,7 +615,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     W = stage.clientWidth; H = stage.clientHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     boxH = arts.map(a => a.querySelector('.txt').offsetHeight);
-    for (const e of ov.children) e._mw = null;
+    for (const e of ov.children) { e._mw = null; e._phoneHeight = null; }
     setRun(W >= 960);
     wake();
   }
@@ -643,7 +679,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
 
   /* ---------- chapters: framing, timing ---------- */
   const DUR = [0, 11.5, 10, 6.5, 13.5, 13, 6];          // a chapter's figure, in seconds
-  const LOOP = [false, false, true, false, true, true, false];
+  // Explanatory sequences finish once; ambient motion keeps the shared scene alive.
   const HOLD = [0, 11.5, 9.4, 6.5, 11.6, 10.6, 5];        // the still a reduced-motion reader sees
   const DIM = [1, 1, .9, .55, .42, .36, .36];               // how much of the sky shows behind a chapter's figure
   const chT = new Array(N).fill(0);
@@ -670,8 +706,14 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
         const e = ioCubic(seg(t, 1.3, 2.9));
         return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)), cx: lerp(a.cx, b.cx, e), cy: lerp(a.cy, b.cy, e) };
       }
-      case 5:
       case 6: {
+        if (!A.desk) {
+          const radius = Math.max(22, Math.min(95, (A.y1 - A.y0 - 270) / 2));
+          return {x:RUN.J.x, y:RUN.J.y, z:radius / 104, cx:(A.x0 + A.x1) / 2, cy:A.y0 + 54 + radius};
+        }
+      }
+      // The desktop judge shares the result-inspection framing.
+      case 5: {
         const J = RUN.J;
         return A.desk ? fitBox(ci, J.x - 190, J.y - 190, J.x + 470, J.y + 190, 30) : fitBox(ci, J.x - 170, J.y - 360, J.x + 170, J.y + 175, 16);
       }
@@ -767,7 +809,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   ];
   const kitChips = ['agent.task/v1', 'agent.workspace/v1', 'agent.tools/v1', 'agent.conversation/v1'].map(pid => {
     const p = portOf[pid], claim = pid === mine.claim;
-    const proven = { 'agent.task/v1': '3/3', 'agent.workspace/v1': '2/2', 'agent.tools/v1': '2/2', 'agent.conversation/v1': '2/2' }[pid];
+    const proven = mineData.proven[pid].passed;
     const e = mk(`chip small${claim ? ' dash warn' : ''}`, claim ? `<i></i>${p.short} 1/2 · a claim` : `<i></i>${p.short} ${proven} <span class="ok">✓</span>`);
     if (!claim) e.style.setProperty('--c', `var(--p-${p.short})`);
     return { pid, e, claim };
@@ -776,14 +818,14 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   // chapter 2
   const c2a = mk('chip', '<i></i>OpenCode · workspace <b>proven 2/2</b>'); c2a.style.setProperty('--c', 'var(--p-workspace)');
   const c2b = mk('chip', '<i></i>needs agent.workspace/v1 · <span class="ok">fits</span>'); c2b.style.setProperty('--c', 'var(--p-workspace)');
-  const c2c = mk('chip warn', '<i></i>Refused · Terminus 2 has not proven agent.tools/v1');
+  const c2c = mk('chip warn', `<i></i><span>Refused · ${esc(F.refusalReasons(benchOf['tau3-bench'].data, bodyOf['terminus-2'].data)[0])}</span>`);
   // chapter 3
   const g3up = mk('chip', `<b>GSM8K</b> · ${esc(benchOf.gsm8k.data.upstream)} @ ${esc(benchOf.gsm8k.data.pin)}`);
   const g3nop = mk('chip', '<i></i><span><b>nop</b> passed <span data-n>0</span>/1319</span>'); g3nop.style.setProperty('--c', 'var(--v-rl)');
   const g3ora = mk('chip', '<i></i><span><b>oracle</b> passed <span data-n>0</span>/1319</span>'); g3ora.style.setProperty('--c', 'var(--v-pass)');
   const g3nopN = g3nop.querySelector('[data-n]'), g3oraN = g3ora.querySelector('[data-n]');
-  const g3sub1 = mk('chip small', 'must score nothing <span class="ok">✓</span>'), g3sub2 = mk('chip small', 'must score everything <span class="ok">✓</span>');
-  const g3st = mk('chip small', 'stable <span class="ok">✓</span>'), g3lk = mk('chip small', 'no leak <span class="ok">✓</span>');
+  const g3sub1 = mk('chip small', 'null control <span class="ok">✓</span>'), g3sub2 = mk('chip small', 'reference control <span class="ok">✓</span>');
+  const g3st = mk('chip small', 'stable <span class="ok">✓</span>'), g3lk = mk('chip small', 'reference-string check <span class="ok">✓</span>');
   // chapter 4
   const r4R = mk('lb sys', '<b>JiuwenSwarm × HumanEval</b><small>one run · 164 units</small>');
   const r4tag = mk('tagi', 'Illustrative');
@@ -803,7 +845,9 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   const r5gain = mk('chip', '<i></i>same 164 tasks · <b>15 newly solved</b> · 3 no longer'); r5gain.style.setProperty('--c', 'var(--v-pass)');
   // chapter 6: the judge over run 2's unresolved trials. The question is the app's; the split is illustrative.
   const J6_UNRESOLVED = RING.filter(u => u.out !== 'rl' && ((u.gain || u.lost) ? u.out2 : u.out) !== 'pass').length;
-  const J6_ROWS = [['wrong approach', 12], ['stopped before finishing', 6], ['broke a stated prohibition', 3], ['other', J6_UNRESOLVED - 21]];
+  const J6_KEYS = ['agent_error', 'environment_error', 'verifier_disagrees', 'other'];
+  const J6_ROWS = J6_KEYS.map((key, i) => [key.replaceAll('_', ' '), [12, 6, 3, J6_UNRESOLVED - 21][i]]);
+  if (!J6_KEYS.every(key => key in F.VERIFIED.judgeChoices)) throw Error('Unknown judge choice');
   const j6max = Math.max(...J6_ROWS.map(r => r[1]));
   const j6q = mk('chip', `<i></i><b>failure_cause</b> · asked of ${J6_UNRESOLVED} unresolved trials`);
   const j6bars = mk('jbars', `<div class="h">What the judge answered</div>` + J6_ROWS.map(([l]) => `<div class="row"><span>${esc(l)}</span><b data-n>0</b><span class="bar"><i></i></span></div>`).join(''));
@@ -889,16 +933,13 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     cueEl.style.opacity = (w[0] * intro).toFixed(3);
     const newActive = u < .5 ? i : i + 1;
     if (newActive !== active) {
-      active = newActive; chT[active] = 0;
+      active = newActive;
       if (active >= 2) mineKeep = true;
-      if (active === 0) mineKeep = false;
       markRail();
     }
     if (still) chT.forEach((_, k) => { chT[k] = HOLD[k]; });
     else {
-      chT[active] += dt;
-      if (LOOP[active] && chT[active] > DUR[active]) chT[active] = 0;
-      if (!LOOP[active] && chT[active] > DUR[active]) chT[active] = DUR[active];
+      chT[active] = Math.min(DUR[active], chT[active] + dt);
     }
     time += dt;
     intro = still ? 1 : Math.min(1, intro + dt / 2.2);
@@ -925,10 +966,145 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     overlays(w);
   }
 
+  /* Phone composition: the same chapters and clocks, with fewer, larger objects.
+     Positions blend across chapters; no additional canvas or scroll interception. */
+  let phoneNodes = [], phoneMode = false;
+  const phoneLayouts = [
+    {core:[.5,.48], codex:[.2,.16], opencode:[.8,.16], gsm8k:[.2,.8], humaneval:[.8,.8]},
+    {jiuwenswarm:[.5,.22], core:[.5,.52]},
+    {opencode:[.15,.2], 'agent.workspace/v1':[.5,.2], humaneval:[.85,.2], 'terminus-2':[.15,.65], 'agent.tools/v1':[.5,.65], 'tau3-bench':[.85,.65]},
+    {gsm8k:[.5,.17]}, {}, {}, {},
+  ];
+  const phoneBodies = Object.fromEntries([core, ...skyBodies, ...ports].map(b => [b.key,b]));
+  function phoneArea(ci) {
+    return {x:24, y:76 + boxH[ci] + 20, width:W-48,
+      height:Math.min([340,320,360,320,340,320,310][ci], Math.max(170, H - (76 + boxH[ci] + 20) - 30))};
+  }
+  function phoneText(text,x,y,size=13,color=P.dim,align='center') {
+    ctx.font=`${size>=22?500:400} ${size}px ${P.sans}`;
+    ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='middle';ctx.fillText(text,x,y);
+  }
+  function phoneLine(a,b,color,alpha=1,dashed=false) {
+    ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.5;
+    ctx.setLineDash(dashed?[4,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+    if(!still && !dashed){const f=(time*.22)%1;glowDot(lerp(a.x,b.x,f),lerp(a.y,b.y,f),2.2,color,alpha);}
+  }
+  function drawPhone(w) {
+    const X=ctx, nodes=[];
+    for(const key of Object.keys(phoneBodies)) {
+      let alpha=0,x=0,y=0;
+      w.forEach((weight,ci)=>{const pos=phoneLayouts[ci][key];if(!pos)return;
+        const a=phoneArea(ci);alpha+=weight;x+=weight*(a.x+pos[0]*a.width);y+=weight*(a.y+pos[1]*a.height);
+      });
+      if(alpha>.001)nodes.push({b:phoneBodies[key],x:x/alpha,y:y/alpha,a:alpha*intro,r:key==='core'?29:21});
+    }
+    phoneNodes=nodes;
+    const point=key=>nodes.find(n=>n.b.key===key);
+    const line=(a,b,c,alpha,dash=false)=>{if(point(a)&&point(b))phoneLine(point(a),point(b),c,alpha,dash);};
+    for(const key of ['codex','opencode','gsm8k','humaneval'])line('core',key,P.accent,w[0]*.6);
+    line('jiuwenswarm','core',P.accent,w[1]*seg(chT[1],1,3));
+    line('opencode','agent.workspace/v1',P.port['agent.workspace/v1'],w[2]);
+    line('agent.workspace/v1','humaneval',P.port['agent.workspace/v1'],w[2]);
+    line('terminus-2','agent.tools/v1',P.warn,w[2],true);
+    line('agent.tools/v1','tau3-bench',P.faint,w[2]*.35,true);
+    for(const n of nodes) {
+      X.globalAlpha=n.a;X.fillStyle=P.surface;X.strokeStyle=n.b.kind==='port'?P.port[n.b.id]:P.lineStrong;X.lineWidth=1.5;
+      X.beginPath();X.arc(n.x,n.y,n.b.kind==='port'?6:n.r,0,TAU);X.fill();X.stroke();
+      if(n.b===core)phoneText('∅',n.x,n.y,40,P.text);
+      else if (!(n.b===mine && w[1]>.5)) phoneText(n.b.short||n.b.label,n.x,n.y+(n.b.kind==='port'?23:34),12,P.text);
+    }
+    w.forEach((alpha,ci)=>{
+      if(alpha<.001)return; X.globalAlpha=alpha;const a=phoneArea(ci),x=W/2,y=a.y,h=a.height,t=chT[ci];
+      if(ci===0){phoneText('One standard. Connected.',x,y+h*.48+47,12,P.dim);}
+      if(ci===1){
+        phoneText(t<3?'A name + a source link':t<7?'Pin the source. Run the kits.':'JiuwenSwarm · checks recorded',x,y+2,13,P.text);
+        ['task','workspace','tools','conversation'].forEach((name,k)=>{
+          const ready=t>=KIT_T['agent.'+name+'/v1'][1],cx=x+(k%2?1:-1)*a.width*.25,cy=y+h*(k<2?.78:.94);
+          phoneText((ready?'✓ ':'')+name,cx,cy,13,ready?P.v.pass:P.dim);
+        });
+      }
+      if(ci===2){
+        phoneText('✓ Workspace proven · HumanEval fits',x,y+h*.41,13,P.v.pass);
+        phoneText('Terminus 2 does not offer tools',x,y+h*.89,12,P.warn);
+      }
+      if(ci===3){
+        const p=still?1:oQuint(seg(t,1.1,3.9));
+        phoneText('Null control',x-a.width*.25,y+h*.48,13,P.dim);
+        phoneText('Reference control',x+a.width*.25,y+h*.48,13,P.dim);
+        phoneText('0',x-a.width*.25,y+h*.62,32,P.text);
+        phoneText(String(Math.round(1319*p)),x+a.width*.25,y+h*.62,32,P.v.pass);
+        phoneText('of 1,319',x-a.width*.25,y+h*.73,12,P.dim);
+        phoneText('of 1,319',x+a.width*.25,y+h*.73,12,P.dim);
+        phoneText('✓ Repeatable task IDs',x,y+h*.87,13,P.dim);
+        phoneText('✓ Reference-string check',x,y+h*.96,13,P.dim);
+      }
+      if(ci===4){
+        const start={x,y:y+35},end={x,y:y+h*.83},my=y+h*.48;
+        phoneText('JiuwenSwarm × HumanEval',x,y+3,14,P.text);
+        phoneText('164 tasks · your model',x,y+23,12,P.dim);
+        RUN.M.forEach((_,k)=>{
+          const mx=a.x+a.width*(k+.5)/3,top={x:mx,y:my-20},bottom={x:mx,y:my+20};
+          phoneLine(start,top,P.accent,alpha*.65);phoneLine(bottom,end,P.accent,alpha*.65);
+          X.globalAlpha=alpha;X.fillStyle=P.surface;X.strokeStyle=P.lineStrong;
+          roundRect(mx-36,my-20,72,40,8);X.fill();X.stroke();
+          const done=UNITS.filter(u=>u.shard===k && unitState(u,t)?.ph==='done').length;
+          phoneText(`${done}/${PER_SHARD[k]}`,mx,my,15,P.text);
+          phoneText(`Host ${k+1}`,mx,my+33,12,P.dim);
+        });
+        X.globalAlpha=alpha;X.fillStyle=P.bg;X.beginPath();X.arc(end.x,end.y,17,0,TAU);X.fill();X.strokeStyle=P.accent;X.stroke();
+        phoneText('↓',end.x,end.y,20,P.text);phoneText('Merged into one job',x,end.y+32,13,P.text);
+        phoneText('Illustrative',x,y+h+12,11,P.faint);
+      }
+      if(ci===5 || ci===6){
+        const isJudge=ci===6,r=isJudge?Math.min(48,h*.17):Math.min(78,h*.23),cy=y+(isJudge?r+22:r+24);
+        const second=ci===6||still||t>=5.8,adjusted=ci===6||still||t>=3;
+        const pass=ci===6||still?RUN2.pass:Math.round(lerp(RUN1.pass,RUN2.pass,oQuint(seg(t,5.9,8))));
+        const total=ci===6||still?RUN1.n-RUN1.infra:Math.round(lerp(RUN1.n,RUN1.n-RUN1.infra,oQuint(seg(t,3,4.2))));
+        const infra=total-(RUN1.n-RUN1.infra);
+        const values=[pass,total-pass-4-infra,4,...(infra?[infra]:[])];
+        let angle=-Math.PI/2;
+        values.forEach((n,k)=>{X.strokeStyle=[P.v.pass,P.v.fail,P.v.unknown,P.v.rl][k];X.lineWidth=isJudge?7:10;
+          const next=angle+TAU*n/total;X.beginPath();X.arc(x,cy,r,angle+.018,next-.018);X.stroke();angle=next;});
+        if(!isJudge){
+          phoneText(`${pct(pass,total)}%`,x,cy-8,Math.min(40,r*.7),P.text);phoneText(`${pass} / ${total}`,x,cy+23,13,P.dim);
+          phoneText(second?'Run 2 · same tasks':adjusted?'Run 1 · adjusted':'Run 1 · raw',x,y+2,13,P.text);
+          phoneText('Passed · failed · unknown',x,cy+r+24,12,P.dim);
+          phoneText(adjusted?'18 rate-limited trials set aside':'164 tasks in this run',x,cy+r+44,12,P.dim);
+          phoneText(second?'15 newly solved · 3 no longer':'Inspect the evidence. Compare runs.',x,cy+r+72,13,P.v.pass);
+          phoneText('Illustrative',x,cy+r+94,11,P.faint);
+        }else{
+          phoneText('22',x,cy-5,28,P.text);phoneText('unresolved',x,cy+17,11,P.dim);
+          const labels=['Agent error','Environment error','Verifier disagrees','Other'];
+          const top=cy+r+32,step=Math.min(35,(y+h-top)/4);
+          labels.forEach((label,k)=>{
+            const count=still?J6_ROWS[k][1]:J6_ROW_OF.filter((row,i)=>row===k&&t>=.5+i*.16+.95).length;
+            const yy=top+k*step;phoneText(label,a.x,yy,12,P.dim,'left');phoneText(String(count),W-a.x,yy,12,P.text,'right');
+            X.fillStyle=P.border;X.fillRect(a.x,yy+10,a.width,3);X.fillStyle=P.accent;X.fillRect(a.x,yy+10,a.width*count/12,3);
+          });
+          phoneText('Illustrative · failure_cause',x,y+h+12,11,P.faint);
+        }
+      }
+    });
+    X.globalAlpha=1;
+  }
+  function overlaysPhone() {
+    if (!phoneMode) { for(const el of ov.children)vis(el,0); phoneMode=true; }
+    const shown=new Set(phoneNodes.map(n=>n.b));
+    for(const b of skyBodies)if(!shown.has(b))vis(b.ic,0);
+    for(const n of phoneNodes){if(!n.b.ic)continue;put(n.b.ic,n.x,n.y,.5,.5,.9);vis(n.b.ic,n.a);}
+    const tappedNode=hover&&tapped?phoneNodes.find(p=>p.b===hover&&p.a>.35):null;
+    if(tappedNode){
+      if(tip._for!==hover){tip._for=hover;tip.innerHTML=tipHTML(hover);tip._phoneHeight=null;}
+      const th=tip._phoneHeight||(tip._phoneHeight=tip.offsetHeight||160);
+      put(tip,clamp(tappedNode.x-136,12,W-284),clamp(tappedNode.y+30,70,H-th-12),0,0);vis(tip,1);
+    }else vis(tip,0);
+  }
+
   function draw(w, dt) {
     const X = ctx;
     X.setTransform(DPR, 0, 0, DPR, 0, 0);
     X.fillStyle = P.bg; X.fillRect(0, 0, W, H);
+    if (W < 600) { drawPhone(w); return; }
     // a soft light behind the core
     const [ox, oy] = S(0, 0);
     const halo = X.createRadialGradient(ox, oy, 0, ox, oy, sr(900, 300));
@@ -1413,6 +1589,8 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   let clearA = null;
   const clear = (x, y) => clearA.desk ? clamp((x - clearA.x0 + 24) / 70) : clamp((y - clearA.y0 + 14) / 40);
   function overlays(w0) {
+    if (W < 600) { overlaysPhone(); return; }
+    phoneMode=false;
     clearA = area(active);
     bounds = clearA.desk ? { l: clearA.x0 - 16, t: 70, r: W - 76, b: H - 10 } : { l: 8, t: clearA.y0 + 2, r: W - 8, b: H - 8 };
     const w = w0.map(v => sstep(.5, 1, v));
@@ -1568,12 +1746,12 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
       const t = chT[6], wt = w[6];
       const J = RUN.J, [jx, jy] = S(J.x, J.y), desk6 = W >= 960, R = sr(104, 30);
       putIn(j6q, jx, jy - R - 30, .5, 1); vis(j6q, wt * seg(t, .3, .8));
-      if (desk6) put(j6bars, jx + R + 70, jy, 0, .5); else put(j6bars, jx, jy + R + 60, .5, 0);
+      if (desk6) put(j6bars, jx + R + 70, jy, 0, .5); else put(j6bars, jx, jy + R + 46, .5, 0);
       vis(j6bars, wt * seg(t, .2, .6));
       j6rows.forEach((r, k) => { const n = still ? r.n : Math.min(r.n, j6count[k]); if (r.el._v !== n) { r.el._v = n; r.el.textContent = n; r.bar.style.setProperty('--w', `${(100 * n / j6max).toFixed(1)}%`); } });
-      putIn(j6tag, jx, jy + R + 28, .5, 0); vis(j6tag, wt);
+      putIn(j6tag, jx, jy + R + (desk6 ? 28 : 16), .5, 0); vis(j6tag, wt);
       if (desk6) putIn(j6note, jx + R + 70, jy + 154, 0, 0); else putIn(j6note, jx, jy + R + 230, .5, 0);
-      vis(j6note, wt * seg(t, 4.6, 5.1));
+      vis(j6note, (desk6 ? 1 : 0) * wt * seg(t, 4.6, 5.1));
     }
 
     // a card for the body a reader points at
@@ -1599,16 +1777,17 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   /* ---------- the hover card ---------- */
   const portDot = pid => `<span class="pp" style="--c:var(--p-${SHORT[pid]})"><i></i>${SHORT[pid]}</span>`;
   function tipHTML(b) {
-    if (b.kind === 'core') return `<h4>The Nullius standard</h4><div class="sub">ports · kits · ACP · MCP · the relay</div><p>Agents are driven over ACP and handed tools over MCP; every model call goes through a relay that holds the key. A pair fits when every port the benchmark needs is proven.</p>`;
+    if (b.kind === 'core') return `<h4>The Nullius standard</h4><div class="sub">ports · kits · ACP · MCP · the relay</div><p>Agents run through ACP or their own command. The standard routes configured model calls through its relay and checks compatibility against proven ports.</p>`;
     if (b.kind === 'port') return `<h4>${esc(b.data.name)}</h4><div class="sub">${esc(b.id)}</div><p>${esc(b.data.what)}</p><dl><dt>Kit</dt><dd>${esc(b.data.kit)}</dd></dl>`;
     if (b.kind === 'bench') {
       const d = b.data;
       const fits = b.needs ? (F.isFeatureBench(d) ? features : [...agents, ...(mineBorn() ? [mine] : [])]).filter(o => fitsBody(b, o)).map(o => o.label) : [];
-      return `<h4>${esc(d.title)}</h4><div class="sub">${esc(d.category)} · ${esc(d.tasks)} tasks</div><dl>`
+      return `<h4>${esc(d.title)}</h4><div class="sub">${esc(d.category)} · ${esc(d.units)}</div><dl>`
         + (b.needs ? `<dt>Needs</dt><dd>${b.needs.map(portDot).join('')}</dd>` : '')
-        + (d.upstream ? `<dt>Runs</dt><dd>${esc(d.upstream)} @ ${esc(d.pin)}</dd>` : '')
+        + (d.upstream ? `<dt>Standard source</dt><dd>${esc(d.upstream)} @ ${esc(d.pin)}</dd>` : '')
         + `<dt>With</dt><dd>${d.runners.map(r => F.RUNNERS.find(x => x.key === r).label).join(', ')}</dd>`
-        + (fits.length ? `<dt>Fits</dt><dd>${fits.map(esc).join(', ')}</dd>` : '') + `</dl>`;
+        + (fits.length ? `<dt>Fits</dt><dd>${fits.map(esc).join(', ')}</dd>` : '')
+        + `<dt>Checks</dt><dd>${Object.keys(d.checks || {}).length ? 'Dataset-specific records; see Docs' : 'No saved benchmark-control record for this version'}</dd></dl>`;
     }
     const d = b.data;
     const fits = benches.filter(k => F.isFeatureBench(k.data) === (b.kind === 'feature') && fitsBody(k, b)).map(k => k.label);
@@ -1620,6 +1799,7 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
 
   /* ---------- pointing ---------- */
   function hitTest(px, py) {
+    if (W < 600) return phoneNodes.find(n => n.a > .35 && Math.hypot(px-n.x,py-n.y) < Math.max(22,n.r))?.b || null;
     let best = null, bd = Infinity;
     const born = mineBorn();
     const cands = [...ports, ...skyBodies.filter(b => !b.mine || born), core];
@@ -1643,10 +1823,11 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
     hover = h === hover && tapped ? null : h; tapped = !!hover; wake();
   });
 
+  const commands = $$('.steps code');
+  commands[0].textContent = F.QUICKSTART.slice(0, 2).join('\n');
+  commands[1].textContent = F.QUICKSTART[2];
+
   $$('[data-count]').forEach(e => { const v = F.COUNTS[e.dataset.count]; if (v != null) e.textContent = v; });
-  const showStars = n => $$('[data-stars]').forEach(e => { e.textContent = `★ ${n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : n}`; });
-  showStars(F.STARS);
-  fetch('https://api.github.com/repos/agtai/nullius', { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.stargazers_count === 'number') showStars(d.stargazers_count); }).catch(() => {});
 
   /* ---------- words that rise ---------- */
   $$('[data-kw]').forEach(h => {
