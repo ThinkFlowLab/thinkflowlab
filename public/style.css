@@ -77,3 +77,6 @@ header{justify-content:flex-end}
 @media(max-width:680px){.row{grid-template-columns:1fr}
 .description{grid-column:1}
 }
+
+.github-logo{width:18px;height:18px;flex:none}
+.links a,header a{gap:8px}
