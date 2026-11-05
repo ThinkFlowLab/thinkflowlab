@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ThinkFlowLab - Nullius</title>
+<title>Nullius - ThinkFlowLab</title>
 <meta name="description" content="Bring benchmarks, agents and capabilities into one standard. Run them, and trace every score back to its evidence.">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -340,6 +340,7 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
   .btn.gh { padding-right: 20px; }
   .nav .icon-btn { width: 44px; height: 44px; }
   .nav .btn.small { height: 44px; }
+  .code pre { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 56px; }
 }
 @media (max-width: 359px) {
   .nav-end { gap: 5px; }
@@ -487,10 +488,9 @@ html.js .ch:not(.on) .fade { opacity: 1; transform: none; }
         <a class="btn ghost" href="https://github.com/thinkflowlab/nullius"><svg aria-hidden="true"><use href="#i-github"/></svg>Open on GitHub</a>
       </div>
       <ol class="steps">
-        <li><b>Clone it</b><p>Repository access required. Python 3.12+ and uv.</p><div class="code"><pre><code>git clone https://github.com/thinkflowlab/nullius.git
-cd nullius</code></pre><button class="copy" type="button">Copy</button></div></li>
-        <li><b>Start it</b><div class="code"><pre><code>uv run --with-requirements app/requirements.txt app/app.py --no-debug</code></pre><button class="copy" type="button">Copy</button></div></li>
-        <li><b>Open <a href="http://127.0.0.1:5057">127.0.0.1:5057</a></b><p>It opens on Runs. A first open offers a guided start.</p></li>
+        <li><b>Install it</b><p>Python 3.12+ and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</p><div class="code"><pre><code>uv tool install nullius-eval</code></pre><button class="copy" type="button">Copy</button></div></li>
+        <li><b>Start it</b><div class="code"><pre><code>nullius serve</code></pre><button class="copy" type="button">Copy</button></div></li>
+        <li><b>Open <a href="http://127.0.0.1:5057">127.0.0.1:5057</a></b><p>It opens on Runs. A first launch offers a tour and a First steps checklist.</p><p>Update with <code>uv tool upgrade nullius-eval</code>.</p></li>
       </ol>
     </div>
 
@@ -1824,8 +1824,8 @@ cd nullius</code></pre><button class="copy" type="button">Copy</button></div></l
   });
 
   const commands = $$('.steps code');
-  commands[0].textContent = F.QUICKSTART.slice(0, 2).join('\n');
-  commands[1].textContent = F.QUICKSTART[2];
+  commands[0].textContent = F.QUICKSTART[0];
+  commands[1].textContent = F.QUICKSTART[1];
 
   $$('[data-count]').forEach(e => { const v = F.COUNTS[e.dataset.count]; if (v != null) e.textContent = v; });
 
