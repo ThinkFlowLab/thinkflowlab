@@ -74,8 +74,8 @@ window.NULLIUS_FACTS = (() => {
       'settings proven, what you could not do.',
     ],
     SKILLS: { benchmark: '/import-benchmark', standard: '/import-standard', agent: '/import-agent', feature: '/import-feature' },
-    QUICKSTART: ['git clone https://github.com/agtai/nullius.git', 'cd nullius', 'uv run --with-requirements app/requirements.txt app/app.py --no-debug'],
-    REPO: 'https://github.com/agtai/nullius',
+    QUICKSTART: ['git clone https://github.com/thinkflowlab/nullius.git', 'cd nullius', 'uv run --with-requirements app/requirements.txt app/app.py --no-debug'],
+    REPO: 'https://github.com/thinkflowlab/nullius',
     DOCS: 'https://thinkflowlab.ai/nullius/docs/',
     MOTTO: ['Nullius in verba.', 'Take nobody’s word for it.'],
   };
