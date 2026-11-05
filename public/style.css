@@ -10,34 +10,34 @@ svg{vertical-align:middle}
 :root{color-scheme:light}
 body{background:#fdfdfb;color:#171816}
 .page{max-width:1180px;margin:auto;padding:0 42px}
-header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:2px solid #171816;font-size:12px}
+header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:2px solid #171816;font-size:15px}
 header a{text-decoration:none}
 header span{color:#64665f}
 .hero{padding:48px 0 45px;display:grid;grid-template-columns:1.7fr 1fr;gap:30px;align-items:end}
 h1{font-size:clamp(70px,10.5vw,132px);line-height:.92;letter-spacing:-.075em;font-weight:500}
-.hero p{font-size:18px;line-height:1.5;max-width:22ch;padding-bottom:5px}
-.projects-label{font-size:12px;padding:15px 0;border-bottom:2px solid #171816;display:flex;justify-content:space-between}
+.hero p{font-size:20px;line-height:1.5;max-width:22ch;padding-bottom:5px}
+.projects-label{font-size:14px;padding:15px 0;border-bottom:2px solid #171816;display:flex;justify-content:space-between}
 .row{display:grid;grid-template-columns:46px 1.1fr 1.7fr;gap:20px;border-bottom:1px solid #b9bbb5;padding:28px 0 32px}
 .index{font-size:12px;padding-top:8px;color:#6d7066}
 .row h3{font-size:36px;line-height:1.2;font-weight:500;letter-spacing:-.045em}
 .state{font-size:12px;color:#3452a4;margin-top:12px}
 .state.muted{color:#6d7066}
-.description p{font-size:14px;max-width:43ch;color:#55594f}
-.links{display:flex;gap:24px;margin-top:23px;font-size:12px}
+.description p{font-size:17px;max-width:43ch;color:#55594f}
+.links{display:flex;gap:24px;margin-top:23px;font-size:15px}
 .links a:first-child{color:#3452a4}
 .links a{text-decoration-thickness:1px}
-footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 34px;font-size:11px;color:#66695e}
+footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 34px;font-size:14px;color:#66695e}
 @media(max-width:680px){.page{padding:0 24px}
 .hero{grid-template-columns:1fr;gap:28px;padding:36px 0}
 h1{font-size:clamp(70px,17vw,110px)}
-.hero p{font-size:16px;max-width:30ch}
+.hero p{font-size:18px;max-width:30ch}
 .row{grid-template-columns:28px 1fr;gap:12px}
 .description{grid-column:2}
 .row h3{font-size:31px}
 .state{margin-top:6px}
 .index{padding-top:5px}
 footer{flex-wrap:wrap;gap:8px}
-.projects-label{font-size:11px}
+.projects-label{font-size:14px}
 }
 
 
@@ -57,7 +57,7 @@ footer{flex-wrap:wrap;gap:8px}
 .upcoming{margin-top:22px}
 }
 
-.coming-note{padding:14px 0 32px;border-bottom:1px solid #b9bbb5;color:#55594f;font-size:15px;font-weight:400}
+.coming-note{padding:14px 0 32px;border-bottom:1px solid #b9bbb5;color:#55594f;font-size:17px;font-weight:400}
 
 header{justify-content:flex-end}
 
@@ -66,7 +66,7 @@ header{justify-content:flex-end}
 
 .links{gap:10px;flex-wrap:wrap}
 
-.links a,header a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;border:1px solid #b9bbb5;border-radius:4px;text-decoration:none;font-size:12px;line-height:1.4;background:transparent;color:#171816}
+.links a,header a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;border:1px solid #b9bbb5;border-radius:4px;text-decoration:none;font-size:15px;line-height:1.4;background:transparent;color:#171816}
 
 .links a:first-child{background:#171816;color:#fdfdfb;border-color:#171816}
 
