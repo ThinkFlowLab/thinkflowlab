@@ -1,13 +1,9 @@
-/* What the website may say about Nullius, as main has it (catalogue,
-   `cli list`, docs/standard.md and the Supported pages, read at d090cfcd on
-   2026-10-25). Every page draws its catalogue, its ports and its pairs from
-   here, so the five concepts say the same true things. Numbers a page invents
-   to illustrate a run are its own, and are marked illustrative there.
-
-   Left out on purpose: one memory of the catalogue that the website does not
-   name. The counts below still count it. JiuwenSwarm is not in AGENTS: the
-   page adds it itself, in chapter 1, from the catalogue's record. */
+/* Product baseline: Nullius main d1c14a18628e9a602ba84db3c2df387188283845.
+   Exported from bundled definitions with standard.match.fit; no personal overlays.
+   Integration procedure and branch-only exclusions: see the website README.
+   Scene numbers explicitly labelled Illustrative are not measured results. */
 window.NULLIUS_FACTS = (() => {
+  const VERIFIED = window.NULLIUS_PRODUCT_FACTS;
   const PORTS = [
     { id: 'agent.task/v1', name: 'One task', what: 'One prompt in, one turn; the answer is the agent’s final message.', kit: 'Reply with one exact word', checks: 3 },
     { id: 'agent.workspace/v1', name: 'Workspace files', what: 'The session’s working directory is the unit’s workspace; the agent reads and writes files there.', kit: 'Write a file; fix a one-line bug so a test passes', checks: 2 },
@@ -17,10 +13,9 @@ window.NULLIUS_FACTS = (() => {
     { id: 'feature.memory/v1', name: 'Memory', what: 'add a session, then recall for a question: the memory gives back what it kept.', kit: 'Six sessions, one fact among distractors: the recall must carry it', checks: 2 },
   ];
   const BROWSER = { id: 'agent.browser/v1', name: 'Browser', what: 'A browser, through an MCP server Nullius starts.', kit: null };
-  const FOUR = ['agent.task/v1', 'agent.workspace/v1', 'agent.tools/v1', 'agent.conversation/v1'];
 
   // the benchmarks: what each needs of an agent or a feature, the upstream it runs at a pin, what runs it.
-  // Every one is official and every one runs on the standard; three run with Harbor as well.
+  // Catalogue entries; runner coverage and saved checks differ by dataset/version.
   const BENCHMARKS = [
     { key: 'gsm8k', title: 'GSM8K', category: 'Math', tasks: '1,319', needs: ['agent.task/v1'], upstream: 'openai/grade-school-math', pin: '3101c7d', runners: ['nullius'], origin: 'official', scored: 'Exact final answer',
       proofs: { stable: true, leak: true, nop: '0/1319', oracle: '1319/1319' } },
@@ -32,33 +27,36 @@ window.NULLIUS_FACTS = (() => {
     { key: 'longmemeval', title: 'LongMemEval', category: 'Memory', tasks: '500 each', needs: ['feature.memory/v1'], upstream: 'xiaowu0162/LongMemEval', pin: '9e0b455', runners: ['nullius'], origin: 'official', scored: 'GPT-4o judge' },
   ];
 
-  // the agents the website draws, each with its mark (`logo`, a key of landing-logos.js); the example agent is not drawn
-  const AGENTS = [
-    { key: 'codex', label: 'Codex', version: '2.2.2', via: 'ACP', logo: 'codex', offers: FOUR, skills: ['decoys', 'chain', 'retry'], summary: 'OpenAI’s Codex, driven over ACP through its codex-acp adapter. Two versions in the catalogue, each with its own proofs.' },
-    { key: 'goose', label: 'Goose', version: '1.53.0', via: 'ACP', logo: 'goose', offers: FOUR, skills: ['decoys', 'chain', 'retry'], summary: 'The AAIF’s open-source agent, formerly Block’s, driven over ACP by its own goose acp.' },
-    { key: 'opencode', label: 'OpenCode', version: '1.18.35', via: 'ACP', logo: 'opencode', offers: FOUR, skills: ['decoys', 'chain', 'retry'], summary: 'OpenCode, the open-source terminal coding agent, driven over its own ACP server.',
-      proven: { 'agent.task/v1': '3/3', 'agent.workspace/v1': '2/2', 'agent.tools/v1': '2/2', 'agent.conversation/v1': '2/2' } },
-    { key: 'terminus-2', label: 'Terminus 2', version: '0.24.0', via: 'a command', logo: 'harbor', offers: ['agent.workspace/v1'], skills: [], summary: 'Harbor’s own terminal agent, the one Terminal-Bench publishes its scores with: a model typing into a tmux pane, one shell at a time.' },
-    { key: 'mini-swe-agent', label: 'mini-swe-agent', version: '2.4.6', via: 'a command', logo: 'princeton', offers: ['agent.workspace/v1'], skills: [], summary: 'Princeton’s 100-line agent, bash only, no tools of its own: run as a command on the task.' },
-  ];
-  // the two memories of the catalogue are not drawn: one is an example, the other is not named here
+  const UNITS = {
+    gsm8k: '1,319 problems', humaneval: '164 problems', 'swe-bench-verified': '500 tasks',
+    'tau3-bench': '375 catalogue tasks; alternative workflows overlap',
+    'terminal-bench': 'Harbor: 89 tasks; standard subsets: 8 or 53 tasks',
+    locomo: '10 conversations · 1,540 scored questions', longmemeval: '500 questions per dataset variant',
+  };
+  BENCHMARKS.forEach(b => {
+    const saved = VERIFIED.benchmarks.find(v => v.key === b.key);
+    b.units = UNITS[b.key]; b.upstream = saved.source.replace('https://github.com/', '');
+    b.pin = saved.pin.slice(0, 7); b.version = saved.version;
+    b.datasets = saved.datasets; b.checks = VERIFIED.benchmarkChecks[b.key];
+    if (b.key === 'humaneval') b.scored = 'Upstream tests';
+    delete b.tasks; delete b.proofs;
+  });
+  const LOGO = {codex:'codex',goose:'goose',opencode:'opencode','terminus-2':'harbor','mini-swe-agent':'princeton',jiuwenswarm:'jiuwen'};
+  const AGENTS = VERIFIED.agents.map(a => ({...a, logo: LOGO[a.key]}));
+  // Memory examples are not promoted as production integrations in this baseline.
   const FEATURES = [];
 
-  const fits = (bench, other) => !!bench.needs && bench.needs.every(p => other.offers.includes(p));
+  const refusalReasons = (bench, other) => VERIFIED.compatibility[bench.key]?.[other.key] ?? ['No compatibility record in this baseline'];
+  const fits = (bench, other) => refusalReasons(bench, other).length === 0;
   const isFeatureBench = b => !!b.needs && b.needs.every(p => p.startsWith('feature.'));
 
   return {
-    COUNTS: { benchmarks: 7, onStandard: 7, agents: 7, features: 2, kits: 5, ports: 5, runners: 2, bothWays: 3 },
-    PORTS, BROWSER, BENCHMARKS, AGENTS, FEATURES, fits, isFeatureBench,
+    COUNTS: { benchmarks: BENCHMARKS.length, onStandard: BENCHMARKS.length, agents: AGENTS.length, kits: PORTS.length, ports: PORTS.length, runners: 2, bothWays: 3 },
+    SOURCE: {schema: VERIFIED.schema, commit: VERIFIED.nulliusCommit, channel: VERIFIED.channel},
+    VERIFIED, PORTS, BROWSER, BENCHMARKS, AGENTS, FEATURES, fits, refusalReasons, isFeatureBench,
     RUNNERS: [
       { key: 'nullius', label: 'Nullius', summary: 'Any agent or feature that proved the ports a benchmark needs, over ACP, MCP and the relay; or the benchmark’s own scripts as published, its Original setup.' },
       { key: 'harbor', label: 'Harbor', summary: 'Task directories in containers, run by Harbor’s agents, with the oracle and nop bracket. Each recipe pins its Harbor.' },
-    ],
-    // how a benchmark on the standard runs (docs/standard.md, "Setups")
-    SETUPS: [
-      { key: 'original', label: 'As published', what: 'The upstream’s own answerer, prompts, settings and scorer, with the paper’s models. The only run that compares with the paper.' },
-      { key: 'model', label: 'As published, your model', what: 'The same pipeline, any model in the place of one of the paper’s.' },
-      { key: 'yours', label: 'Your agent or feature', what: 'It, through its port; the upstream around it.' },
     ],
     // the prompt the Add dialog writes (app/nullius/standard/howto.py), for the agent chapter 1 adds
     PROMPT_AGENT: [
@@ -79,7 +77,6 @@ window.NULLIUS_FACTS = (() => {
     QUICKSTART: ['git clone https://github.com/agtai/nullius.git', 'cd nullius', 'uv run --with-requirements app/requirements.txt app/app.py --no-debug'],
     REPO: 'https://github.com/agtai/nullius',
     DOCS: 'https://thinkflowlab.ai/nullius/docs/',
-    STARS: 0,   // shown until GitHub answers with the live count (it cannot while the repository is private)
     MOTTO: ['Nullius in verba.', 'Take nobody’s word for it.'],
   };
 })();
