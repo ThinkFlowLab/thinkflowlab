@@ -24,9 +24,13 @@ Edit `public/index.html` and `public/style.css`. Preview locally with
 
 Edit the Nullius landing page in `public/nullius/`. Nullius supplies catalogue facts and documentation; its documentation build is proxied at `/nullius/docs/`.
 
-`public/nullius/assets/facts.js` records the exact Nullius main commit used for its catalogue, conformance records, compatibility matrix and judge choices. Update these together from the bundled definitions and `standard.match.fit`, never personal catalogue overlays. Counts exclude example agents. Keep dataset coverage distinct from catalogue size, and keep illustrative run numbers labelled. Check the named commit and release status before adopting installer, builder or catalogue changes from an open PR. The documentation host deployment is independent; its commit must be checked separately.
+The landing is one self-contained file, `public/nullius/index.html`. It does not load the scripts in `public/nullius/assets/`; the agent, benchmark and port names, versions and pins in its figures are copied by hand from `assets/product-facts.js`, so update both together. The homepage still uses `assets/fonts.css`.
 
-The landing uses one continuous canvas with normal browser scrolling. Below 600px, the same chapter state drives focused phone diagrams with fewer objects and larger labels. Scene progress is retained on return, and completed explanatory sequences hold their results; do not add wheel interception, scroll snapping or periodic scene resets.
+`public/nullius/assets/facts.js` records the exact Nullius main commit used for its catalogue, conformance records, compatibility matrix and judge choices. Update these together from the bundled definitions and `standard.match.fit`, never personal catalogue overlays. Counts exclude example agents. Keep dataset coverage distinct from catalogue size, and keep illustrative run numbers labelled: the landing's footer says which figures are invented. Check the named commit and release status before adopting installer, builder or catalogue changes from an open PR. The documentation host deployment is independent; its commit must be checked separately.
+
+The landing is a normal scrolling page: a hero with an animated canvas, then one section per chapter, each with a figure that plays while it is on screen. Every figure sits in a box of fixed size, so nothing moves the layout while it animates. The hero canvas stops drawing when it is off screen or the tab is hidden, and shows one still frame under reduced motion. Do not add wheel interception or scroll snapping. Its fonts load from Fontshare and Google Fonts, not from `assets/fonts/`.
+
+The landing has a light and a dark appearance. The button in the nav stores the choice under the `theme` key; with none stored, the page follows the system. Every colour is a token defined twice at the top of the stylesheet, once per appearance. The hero canvas reads the `--ad-*` tokens and redraws when the appearance changes, so add a colour as a token, never as a literal in a rule or in the canvas code.
 
 ## Deploying
 
