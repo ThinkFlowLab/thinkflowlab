@@ -59,7 +59,7 @@ footer{flex-wrap:wrap;gap:8px}
 
 .coming-note{padding:14px 0 32px;border-bottom:1px solid #b9bbb5;color:#55594f;font-size:17px;font-weight:400}
 
-header{justify-content:flex-end}
+header{justify-content:flex-end;gap:10px}
 
 
 .row{grid-template-columns:1.1fr 1.7fr}
