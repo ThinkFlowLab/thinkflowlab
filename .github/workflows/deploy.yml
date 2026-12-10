@@ -1,7 +1,10 @@
 name: Deploy website
 
-# Production deploys are manual, never triggered by a push or a pull request.
+# Deploy automatically on pushes to main, and allow manual re-deploys.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

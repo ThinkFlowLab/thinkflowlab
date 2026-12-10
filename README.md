@@ -47,10 +47,11 @@ See [`content/blog/README.md`](content/blog/README.md) for the full authoring gu
 
 ## Deploying
 
-Deploy manually from **Actions → Deploy website → Run workflow**, selecting
-`main`. The workflow uses the repository Actions secrets
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Pushes and pull requests
-do not deploy; concurrent deployment requests run one at a time.
+Pushes and merges to `main` deploy automatically via `.github/workflows/deploy.yml`
+using the repository Actions secrets `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`. Pull requests do not deploy, and concurrent deployment
+requests run one at a time. You can also trigger a manual re-deploy from
+**Actions → Deploy website → Run workflow**, selecting `main`.
 
 To deploy locally instead, log in to Cloudflare or provide those credentials
 in the environment, then run:
