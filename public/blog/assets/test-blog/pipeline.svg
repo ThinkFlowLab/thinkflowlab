@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-label="ThinkFlow Lab blog build pipeline">
+  <rect width="760" height="210" fill="#fdfdfb"/>
+  <g font-family="DM Sans, system-ui, sans-serif" fill="#171816">
+    <!-- Step 1 -->
+    <rect x="24" y="48" width="186" height="106" rx="6" fill="#f7f7f2" stroke="#171816" stroke-width="1.5"/>
+    <text x="42" y="78" font-size="12" fill="#64665f" font-family="IBM Plex Mono, monospace">1. AUTHOR</text>
+    <text x="42" y="104" font-size="16" font-weight="500">content/blog/*.md</text>
+    <text x="42" y="128" font-size="13" fill="#55594f">YAML + Markdown + Math</text>
+
+    <!-- Arrow 1 -->
+    <line x1="210" y1="101" x2="268" y2="101" stroke="#171816" stroke-width="1.5"/>
+    <polygon points="268,96 278,101 268,106" fill="#171816"/>
+
+    <!-- Step 2 -->
+    <rect x="282" y="48" width="196" height="106" rx="6" fill="#171816"/>
+    <text x="300" y="78" font-size="12" fill="#b9bbb5" font-family="IBM Plex Mono, monospace">2. BUILD</text>
+    <text x="300" y="104" font-size="16" font-weight="500" fill="#fdfdfb">build-blog.mjs</text>
+    <text x="300" y="128" font-size="13" fill="#d5d7d0">Shiki · KaTeX · RSS</text>
+
+    <!-- Arrow 2 -->
+    <line x1="478" y1="101" x2="536" y2="101" stroke="#171816" stroke-width="1.5"/>
+    <polygon points="536,96 546,101 536,106" fill="#171816"/>
+
+    <!-- Step 3 -->
+    <rect x="550" y="48" width="186" height="106" rx="6" fill="#f7f7f2" stroke="#171816" stroke-width="1.5"/>
+    <text x="568" y="78" font-size="12" fill="#64665f" font-family="IBM Plex Mono, monospace">3. SERVE</text>
+    <text x="568" y="104" font-size="16" font-weight="500">public/blog/*</text>
+    <text x="568" y="128" font-size="13" fill="#55594f">Cloudflare Worker ASSETS</text>
+  </g>
+</svg>

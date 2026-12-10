@@ -2,3 +2,8 @@ node_modules/
 .wrangler/
 .dev.vars
 .env
+
+# Generated blog output (built by `npm run build:blog`)
+public/blog/*
+!public/blog/blog.css
+!public/blog/assets/
