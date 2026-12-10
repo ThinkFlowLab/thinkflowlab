@@ -1,5 +1,5 @@
 ---
-title: "Introducing the ThinkFlow Lab Blog (Test Post)"
+title: "ThinkFlow Lab Blog Template"
 date: 2026-12-10
 authors:
   - name: "ThinkFlow Lab"
@@ -7,18 +7,18 @@ authors:
 tags:
   - Lab
   - Engineering
-summary: "A test post verifying Markdown, syntax highlighting, callouts, diagrams, KaTeX math, and RSS — plus a quick guide on how to contribute."
+summary: "A live reference template demonstrating Markdown, syntax highlighting, callouts, diagrams, KaTeX math, and RSS — plus how to contribute a post."
 math: true
 draft: false
 ---
 
-Welcome to the ThinkFlow Lab blog. This is a **test post** exercising every authoring feature supported by our static blog pipeline, and showing contributors how easy it is to publish an engineering note or benchmark deep dive.
+Welcome to the ThinkFlow Lab blog. This **blog template** post demonstrates every authoring feature supported by our static blog pipeline, and shows contributors how easy it is to publish an engineering note or benchmark deep dive.
 
 ## How the Blog Works
 
 Posts live as plain Markdown files in `content/blog/` with YAML front matter. At build time, `scripts/build-blog.mjs` compiles them into static HTML under `public/blog/` and generates `/blog/rss.xml` — served directly by our existing Cloudflare Worker with zero runtime overhead.
 
-![ThinkFlow Lab blog build pipeline: Markdown to static HTML served by Cloudflare Worker](/blog/assets/test-blog/pipeline.svg)
+![ThinkFlow Lab blog build pipeline: Markdown to static HTML served by Cloudflare Worker](/blog/assets/blog-template/pipeline.svg)
 
 > [!NOTE]
 > Local preview works out of the box with `npm run dev` — no Cloudflare secrets required.
