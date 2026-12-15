@@ -94,6 +94,12 @@ test("withRange sends the whole new body when If-Range names an older version", 
   assert.equal(await withRange(get("bytes=0-1", { "if-range": '"old"' }), original), original);
 });
 
+test("withRange leaves a range request for an asset with no content type untouched", async () => {
+  const bare = new Response(BODY, { status: 200 });
+  bare.headers.delete("content-type");
+  assert.equal(await withRange(get("bytes=0-1"), bare), bare);
+});
+
 test("withRange leaves a range request for a text asset untouched", async () => {
   const page = new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
   assert.equal(await withRange(get("bytes=0-1"), page), page);

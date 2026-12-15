@@ -13,7 +13,8 @@ export function byteRange(header, size) {
 
 // Only media: text assets are served compressed, so byte offsets would not match the encoded body.
 function isMedia(response) {
-  return /^(video|audio)\//.test(response.headers.get("content-type") ?? "");
+  // A missing header reads as "null", which is not media.
+  return /^(video|audio)\//.test(String(response.headers.get("content-type")));
 }
 
 // ponytail: reads the whole asset into memory per range request, fine for clips under 1 MB; stream a slice if assets grow past a few MB.
