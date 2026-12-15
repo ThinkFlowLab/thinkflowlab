@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { INITIAL_STEP, STEP_COUNT, frameAt, nextStep } from "../public/openskydive/assets/demo-model.js";
+import { INITIAL_STEP, STEP_COUNT, frameAt, nextStep, osView, viewAt } from "../public/openskydive/assets/demo-model.js";
 
 const BLUE = "#9bd8ff";
 const AMBER = "#ffc566";
@@ -81,4 +81,42 @@ test("every frame has a caption, a pill label and a cursor position inside the s
       assert.ok(percent >= 0 && percent <= 100, `${percent} is outside 0 to 100`);
     }
   }
+});
+
+test("the view of the confirm frame shows the question and hides the thinking dots", () => {
+  const view = viewAt(2, true);
+  assert.deepEqual(view.vars, { "--ring": AMBER, "--cx": "62.6%", "--cy": "84.6%", "--mail-op": "1" });
+  assert.equal(view.text.pill, "Send this report to Mara?");
+  assert.equal(view.hidden.confirm, false);
+  assert.equal(view.hidden.thinking, true);
+  assert.equal(view.poseFile, "glide-hop.svg");
+  assert.deepEqual(view.taskSteps, frameAt(2).steps);
+});
+
+test("the view of the thinking frame shows the dots and keeps the mail closed", () => {
+  const view = viewAt(0, true);
+  assert.equal(view.hidden.thinking, false);
+  assert.equal(view.hidden.confirm, true);
+  assert.equal(view.vars["--mail-op"], "0");
+});
+
+test("the view marks only the current frame's chip as pressed", () => {
+  for (const step of allSteps) {
+    assert.deepEqual(viewAt(step, true).chipPressed, allSteps.map((other) => other === step));
+  }
+});
+
+test("while the demo plays the button offers pause, and while paused it offers play", () => {
+  const playing = viewAt(1, true);
+  assert.equal(playing.autoLabel, "Pause the demo");
+  assert.deepEqual([playing.hidden.pause, playing.hidden.play], [false, true]);
+  const paused = viewAt(1, false);
+  assert.equal(paused.autoLabel, "Play the demo");
+  assert.deepEqual([paused.hidden.pause, paused.hidden.play], [true, false]);
+});
+
+test("the shortcut list marks the chosen system and rejects an unknown one", () => {
+  assert.deepEqual(osView("mac"), { mac: true, win: false });
+  assert.deepEqual(osView("win"), { mac: false, win: true });
+  assert.throws(() => osView("linux"), { name: "RangeError", message: /mac or win, got linux/ });
 });

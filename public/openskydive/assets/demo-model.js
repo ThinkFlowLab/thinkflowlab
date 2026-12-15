@@ -39,3 +39,24 @@ export function frameAt(step) {
 export function nextStep(step) {
   return (checked(step) + 1) % STEP_COUNT;
 }
+
+// Everything the page shows for one frame, keyed by what the script writes: CSS variables, text and hidden flags.
+export function viewAt(step, auto) {
+  const frame = frameAt(step);
+  return {
+    vars: { "--ring": frame.ring, "--cx": `${frame.cursor.x}%`, "--cy": `${frame.cursor.y}%`, "--mail-op": frame.mailOpen ? "1" : "0" },
+    text: { pill: frame.pill, meta: frame.meta, caption: frame.caption },
+    hidden: { thinking: !frame.thinking, confirm: !frame.confirm, pause: !auto, play: auto },
+    poseFile: `glide-${frame.pose}.svg`,
+    taskSteps: frame.steps,
+    chipPressed: FRAMES.map((_, index) => index === step),
+    autoLabel: auto ? "Pause the demo" : "Play the demo",
+  };
+}
+
+const SYSTEMS = ["mac", "win"];
+
+export function osView(os) {
+  if (!SYSTEMS.includes(os)) throw new RangeError(`shortcut system must be mac or win, got ${String(os)}`);
+  return Object.fromEntries(SYSTEMS.map((name) => [name, name === os]));
+}

@@ -1,4 +1,4 @@
-import { INITIAL_STEP, frameAt, nextStep } from "./demo-model.js";
+import { INITIAL_STEP, nextStep, osView, viewAt } from "./demo-model.js";
 
 const AUTO_MS = 3600;
 const root = document.querySelector(".th");
@@ -13,36 +13,29 @@ let step = INITIAL_STEP;
 let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function render() {
-  const frame = frameAt(step);
-  root.style.setProperty("--ring", frame.ring);
-  root.style.setProperty("--cx", `${frame.cursor.x}%`);
-  root.style.setProperty("--cy", `${frame.cursor.y}%`);
-  root.style.setProperty("--mail-op", frame.mailOpen ? "1" : "0");
-  part("pill").textContent = frame.pill;
-  part("meta").textContent = frame.meta;
-  part("caption").textContent = frame.caption;
-  part("thinking").hidden = !frame.thinking;
-  part("confirm").hidden = !frame.confirm;
-  part("pose").src = new URL(`glide-${frame.pose}.svg`, import.meta.url).href;
-  taskSteps.forEach((row, index) => { row.dataset.state = frame.steps[index]; });
-  for (const chip of chips) chip.setAttribute("aria-pressed", String(Number(chip.dataset.demoStep) === step));
-  autoButton.setAttribute("aria-label", auto ? "Pause the demo" : "Play the demo");
-  autoButton.querySelector('[data-icon="pause"]').toggleAttribute("hidden", !auto);
-  autoButton.querySelector('[data-icon="play"]').toggleAttribute("hidden", auto);
+  const view = viewAt(step, auto);
+  for (const [name, value] of Object.entries(view.vars)) root.style.setProperty(name, value);
+  for (const [name, value] of Object.entries(view.text)) part(name).textContent = value;
+  for (const [name, value] of Object.entries(view.hidden)) part(name).toggleAttribute("hidden", value);
+  part("pose").src = new URL(view.poseFile, import.meta.url).href;
+  taskSteps.forEach((row, index) => { row.dataset.state = view.taskSteps[index]; });
+  chips.forEach((chip, index) => chip.setAttribute("aria-pressed", String(view.chipPressed[index])));
+  autoButton.setAttribute("aria-label", view.autoLabel);
 }
 
 function showKeys(os) {
-  for (const button of osButtons) button.setAttribute("aria-pressed", String(button.dataset.os === os));
+  const pressed = osView(os);
+  for (const button of osButtons) button.setAttribute("aria-pressed", String(pressed[button.dataset.os]));
   for (const combo of combos) combo.textContent = combo.dataset[os];
 }
 
-for (const chip of chips) {
+chips.forEach((chip, index) => {
   chip.addEventListener("click", () => {
-    step = Number(chip.dataset.demoStep);
+    step = index;
     auto = false;
     render();
   });
-}
+});
 autoButton.addEventListener("click", () => {
   auto = !auto;
   render();
