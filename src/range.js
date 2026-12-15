@@ -1,24 +1,27 @@
-// Byte-range answers for static assets. Safari plays a <video> only when its range requests get 206.
+// Byte-range answers for static media. Safari plays a <video> only when its range requests get 206.
 export const UNSATISFIABLE = "unsatisfiable";
 
 // One range from a Range header, or null for a header this does not read (the whole body is sent).
 export function byteRange(header, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
   if (!match || (match[1] === "" && match[2] === "")) return null;
-  if (match[1] === "") {
-    const suffix = Number(match[2]);
-    return suffix === 0 ? UNSATISFIABLE : { start: Math.max(0, size - suffix), end: size - 1 };
-  }
-  const start = Number(match[1]);
-  const end = match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1);
-  // end is at most size - 1, so a start at or past the size is after the end.
+  const suffix = match[1] === "";
+  const start = suffix ? Math.max(0, size - Number(match[2])) : Number(match[1]);
+  const end = suffix || match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1);
   return start > end ? UNSATISFIABLE : { start, end };
+}
+
+// Only media: text assets are served compressed, so byte offsets would not match the encoded body.
+function isMedia(response) {
+  return /^(video|audio)\//.test(response.headers.get("content-type") ?? "");
 }
 
 // ponytail: reads the whole asset into memory per range request, fine for clips under 1 MB; stream a slice if assets grow past a few MB.
 export async function withRange(request, response) {
   const header = request.headers.get("range");
-  if (!header || request.method !== "GET" || response.status !== 200) return response;
+  if (!header || request.method !== "GET" || response.status !== 200 || !isMedia(response)) return response;
+  const ifRange = request.headers.get("if-range");
+  if (ifRange !== null && ifRange !== response.headers.get("etag")) return response;
   const body = await response.arrayBuffer();
   const headers = new Headers(response.headers);
   headers.set("accept-ranges", "bytes");

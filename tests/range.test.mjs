@@ -8,8 +8,8 @@ function asset() {
   return new Response(BODY, { status: 200, headers: { "content-type": "video/mp4", etag: '"abc"' } });
 }
 
-function get(range) {
-  return new Request("https://thinkflowlab.ai/openskydive/assets/demo.mp4", { headers: range ? { range } : {} });
+function get(range, extra = {}) {
+  return new Request("https://thinkflowlab.ai/openskydive/assets/demo.mp4", { headers: { ...(range ? { range } : {}), ...extra } });
 }
 
 test("byteRange reads a start and an end", () => {
@@ -32,6 +32,11 @@ test("byteRange marks a start past the size or after the end as unsatisfiable", 
   assert.equal(byteRange("bytes=10-", 10), UNSATISFIABLE);
   assert.equal(byteRange("bytes=5-2", 10), UNSATISFIABLE);
   assert.equal(byteRange("bytes=-0", 10), UNSATISFIABLE);
+});
+
+test("byteRange marks any range on an empty body as unsatisfiable", () => {
+  assert.equal(byteRange("bytes=-5", 0), UNSATISFIABLE);
+  assert.equal(byteRange("bytes=0-", 0), UNSATISFIABLE);
 });
 
 test("byteRange ignores a header it does not read, so the whole body is sent", () => {
@@ -77,4 +82,19 @@ test("withRange returns a HEAD response untouched", async () => {
   const head = new Request("https://thinkflowlab.ai/openskydive/assets/demo.mp4", { method: "HEAD", headers: { range: "bytes=0-1" } });
   const original = asset();
   assert.equal(await withRange(head, original), original);
+});
+
+test("withRange answers a range whose If-Range matches the ETag with 206", async () => {
+  const response = await withRange(get("bytes=0-1", { "if-range": '"abc"' }), asset());
+  assert.equal(response.status, 206);
+});
+
+test("withRange sends the whole new body when If-Range names an older version", async () => {
+  const original = asset();
+  assert.equal(await withRange(get("bytes=0-1", { "if-range": '"old"' }), original), original);
+});
+
+test("withRange leaves a range request for a text asset untouched", async () => {
+  const page = new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+  assert.equal(await withRange(get("bytes=0-1"), page), page);
 });
