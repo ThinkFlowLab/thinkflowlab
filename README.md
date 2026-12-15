@@ -8,7 +8,7 @@ The landing page and domain router for **ThinkFlow Lab**. A single Cloudflare Wo
 | --- | --- | --- |
 | **Belle** | An AI coworker for a team's chat that stays quiet until it can help, serves the whole team, and respects who can see what. | [Page](https://thinkflowlab.ai/belle/) · [GitHub](https://github.com/ThinkFlowLab/belle) |
 | **Nullius** | One standard for benchmarks, agents, and capabilities—run them and trace every score back to its evidence. | [Page](https://thinkflowlab.ai/nullius/) · [Docs](https://thinkflowlab.ai/nullius/docs/) · [GitHub](https://github.com/ThinkFlowLab/nullius) |
-| **openSkydive** | A glass overlay for macOS and Windows. Say or type a task. An agent does it in your apps while you watch. | [Page](https://thinkflowlab.ai/openskydive/) · [GitHub](https://github.com/ThinkFlowLab/openSkydive) |
+| **openSkydive** | A glass overlay for macOS, Windows and Linux. Say or type a task. An agent does it in your apps while you watch. | [Page](https://thinkflowlab.ai/openskydive/) · [GitHub](https://github.com/ThinkFlowLab/openSkydive) |
 | **OpenDirector** | Make videos with your AI agent—an agent-native workflow for video creation, powered by vLLM-Omni. | [Site](https://thinkflowlab.github.io/OpenDirector/en/) · [GitHub](https://github.com/ThinkFlowLab/OpenDirector) |
 | **OpenVoice** | Open-source, local-first voice input method and agent-native voice personal assistant, powered by vLLM / vLLM-Omni. | [GitHub](https://github.com/ThinkFlowLab/OpenVoice) |
 
@@ -72,6 +72,8 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 Edit `public/openskydive/index.html`. The sky sections take their colours from CSS variables on the `.th` rule at the top of the page's stylesheet. The demo screen and the light section at the bottom use literal colours. The page loads its fonts from Google Fonts.
 
 The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's tone, pill text, mascot pose, cursor position and step states. The stylesheet maps each tone to a glow colour. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the model's tests in `tests/`.
+
+The Demos section plays four clips, `public/openskydive/assets/demo-*.mp4`, each with a poster image `demo-*.jpg`. The clips are converted from the openSkydive README demo GIFs with `ffmpeg -i <name>.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -preset slow -crf 22 -an demo-<name>.mp4`. The page script starts them at load, and leaves them paused when the visitor's system asks for reduced motion.
 
 ## Contributing a blog post
 

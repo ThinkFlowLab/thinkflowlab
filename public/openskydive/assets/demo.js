@@ -1,4 +1,4 @@
-import { INITIAL_STEP, advance, osView, viewAt } from "./demo-model.js";
+import { INITIAL_STEP, advance, clipAction, osView, viewAt } from "./demo-model.js";
 
 const AUTO_MS = 3600;
 const root = document.querySelector(".th");
@@ -8,6 +8,7 @@ const chips = [...root.querySelectorAll("[data-demo-step]")];
 const autoButton = part("auto");
 const osButtons = [...root.querySelectorAll("[data-os]")];
 const combos = [...root.querySelectorAll("[data-mac]")];
+const clips = [...root.querySelectorAll("[data-clip]")];
 
 let step = INITIAL_STEP;
 let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,5 +55,7 @@ function restartTimer() {
   }, AUTO_MS);
 }
 
+// At load, auto is true exactly when the visitor allows motion.
+for (const clip of clips) clip[clipAction(auto)]();
 restartTimer();
 render();
