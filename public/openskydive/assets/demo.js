@@ -1,4 +1,4 @@
-import { INITIAL_STEP, advance, clipAction, osView, viewAt } from "./demo-model.js";
+import { INITIAL_STEP, advance, osView, viewAt } from "./demo-model.js";
 
 const AUTO_MS = 3600;
 const root = document.querySelector(".th");
@@ -11,7 +11,8 @@ const combos = [...root.querySelectorAll("[data-mac]")];
 const clips = [...root.querySelectorAll("[data-clip]")];
 
 let step = INITIAL_STEP;
-let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let auto = motionAllowed;
 let timer;
 
 function render() {
@@ -55,7 +56,15 @@ function restartTimer() {
   }, AUTO_MS);
 }
 
-// At load, auto is true exactly when the visitor allows motion.
-for (const clip of clips) clip[clipAction(auto)]();
+// A clip starts when it first scrolls into view. A blocked autoplay leaves its poster and controls.
+const clipWatcher = new IntersectionObserver((entries) => {
+  for (const entry of entries.filter((e) => e.isIntersecting)) {
+    clipWatcher.unobserve(entry.target);
+    entry.target.play().catch((error) => {
+      if (error.name !== "NotAllowedError") throw error;
+    });
+  }
+});
+if (motionAllowed) for (const clip of clips) clipWatcher.observe(clip);
 restartTimer();
 render();

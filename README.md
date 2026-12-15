@@ -69,11 +69,11 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 
 ### openSkydive
 
-Edit `public/openskydive/index.html`. The sky sections take their colours from CSS variables on the `.th` rule at the top of the page's stylesheet. The demo screen and the light section at the bottom use literal colours. The page loads its fonts from Google Fonts.
+Edit `public/openskydive/index.html`. Most colours are CSS variables on the `.th` rule at the top of the page's stylesheet. The hero demo screen uses literal colours. The page loads its fonts from Google Fonts.
 
-The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's tone, pill text, mascot pose, cursor position and step states. The stylesheet maps each tone to a glow colour. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the model's tests in `tests/`.
+The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's tone, pill text, mascot pose, cursor position and step states. The stylesheet maps each tone to a glow colour. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the tests in `tests/`.
 
-The Demos section plays four clips, `public/openskydive/assets/demo-*.mp4`, each with a poster image `demo-*.jpg`. The clips are converted from the openSkydive README demo GIFs with `ffmpeg -i <name>.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -preset slow -crf 22 -an demo-<name>.mp4`. The page script starts them at load, and leaves them paused when the visitor's system asks for reduced motion.
+The Demos section plays four clips, `public/openskydive/assets/demo-*.mp4`, each with a poster image `demo-*.jpg`. The clips are converted from the openSkydive README demo GIFs with `ffmpeg -i <name>.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -preset slow -crf 22 -an demo-<name>.mp4`. The page script starts each clip when it first scrolls into view, and leaves the clips paused when the visitor's system asks for reduced motion. `src/range.js` answers byte-range requests with 206, which Safari needs to play a `<video>`.
 
 ## Contributing a blog post
 

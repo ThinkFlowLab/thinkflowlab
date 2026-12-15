@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { INITIAL_STEP, STEP_COUNT, advance, clipAction, frameAt, nextStep, osView, viewAt } from "../public/openskydive/assets/demo-model.js";
+import { INITIAL_STEP, STEP_COUNT, advance, frameAt, nextStep, osView, viewAt } from "../public/openskydive/assets/demo-model.js";
 
 const allSteps = Array.from({ length: STEP_COUNT }, (_, step) => step);
 
@@ -124,9 +124,4 @@ test("the timer advances a playing demo in a visible tab and leaves a paused or 
   assert.equal(advance(STEP_COUNT - 1, true, false), 0);
   assert.equal(advance(1, false, false), 1);
   assert.equal(advance(1, true, true), 1);
-});
-
-test("demo clips play when motion is allowed and stay paused under reduced motion", () => {
-  assert.equal(clipAction(true), "play");
-  assert.equal(clipAction(false), "pause");
 });

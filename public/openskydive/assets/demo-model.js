@@ -57,11 +57,6 @@ export function viewAt(step, auto) {
   };
 }
 
-// The video method the page calls on each demo clip at load.
-export function clipAction(motionAllowed) {
-  return motionAllowed ? "play" : "pause";
-}
-
 const SYSTEMS = ["mac", "win"];
 
 export function osView(os) {
