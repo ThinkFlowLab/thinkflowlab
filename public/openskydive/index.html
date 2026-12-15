@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openSkydive - ThinkFlowLab</title>
+<meta name="description" content="openSkydive is an open-source glass overlay for macOS and Windows. Say or type a task. An agent does it in your apps while you watch.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="openSkydive">
+<meta property="og:description" content="An agent uses your apps while you watch. Open source, for macOS and Windows, with any model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thinkflowlab.ai/openskydive/">
+<link rel="canonical" href="https://thinkflowlab.ai/openskydive/">
+<link rel="icon" href="/openskydive/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#050608}
+.th{--tx:#f4f5f8;--hi:#ffffff;--mut:#d3d8e4;--dim:#9aa3b8;--acc:#8fb0ff;--acc2:#8fb0ff;--cta:#f4f5f8;--on-cta:#0a0c12;--cta-glow:rgba(143,176,255,0.45);--w:255,255,255;--card:rgba(255,255,255,0.06);--well:rgba(0,0,0,0.35);--hl:rgba(143,176,255,0.12);--inv:#f4f5f8;--inv-tx:#0a0c12;--amber-tx:#ffc566;--green-tx:#8be6a8;--red-tx:#ffc9c4;--warn-h:#ffe2b0;--warn-p:#f2e6cf;--code-bg:rgba(0,0,0,0.55);--stars:visible;--cloud-op:0.07;--top:#050608;--sky:linear-gradient(180deg, #050608 0px, #0a0c12 700px, #10141f 2600px, #171d2d 5200px, #1f2940 100%);--cloud1:#8fb0ff;--cloud2:#d3d8e4;--cloud-back:#c9cfdd;--land:#f4f5f7;--land-ink:#12151c;--land-mut:#454c5c;--land-acc:#2f55c9;--land-card:#ffffff;--land-line:#d8dce6;--land-line2:#c2c8d6;--land-dark:#0a0c12;--land-word:#dfe3ec}
+a{color:var(--acc)}a:hover{color:var(--hi)}
+.land a{color:var(--land-acc)}.land a:hover{color:var(--land-ink)}
+.glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.lift:hover{transform:translateY(-4px);border-color:rgba(155,216,255,.55)!important;box-shadow:0 24px 60px -24px rgba(90,140,243,.55)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.sm{transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.cur{transition:left .9s cubic-bezier(.3,.9,.2,1),top .9s cubic-bezier(.3,.9,.2,1)}
+.bob{animation:bob 3.2s ease-in-out infinite alternate}
+.bob2{animation:bob 3.8s ease-in-out -1.4s infinite alternate}
+.drift{animation:drift 46s ease-in-out infinite alternate}
+.drift2{animation:drift 62s ease-in-out -20s infinite alternate-reverse}
+.ping{animation:ping 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.ping2{animation:ping 3.6s cubic-bezier(.2,.6,.3,1) -1.2s infinite}
+.ping3{animation:ping 3.6s cubic-bezier(.2,.6,.3,1) -2.4s infinite}
+.marq{animation:marq 48s linear infinite}
+.flowr path{animation:flow 1.1s linear infinite}
+.flowl path{animation:flow 1.1s linear infinite reverse}
+.tw{animation:tw 5s ease-in-out infinite alternate}
+.key1{animation:press 2.4s ease-in-out infinite}
+.key2{animation:press 2.4s ease-in-out .28s infinite}
+.dots i{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:currentColor;animation:tw 1s ease-in-out infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
+@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-12px) rotate(2deg)} }
+@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)} }
+@keyframes ping{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0} }
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)} }
+@keyframes flow{from{stroke-dashoffset:16}to{stroke-dashoffset:0} }
+@keyframes tw{from{opacity:.25}to{opacity:1} }
+@keyframes press{0%,18%,100%{transform:translateY(0);box-shadow:0 6px 0 #0a1436}9%{transform:translateY(5px);box-shadow:0 1px 0 #0a1436} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} }
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.th{--ring:#9bd8ff;--cx:59.6%;--cy:23.4%;--mail-op:0}
+.step{opacity:.6}.step .dot{background:rgba(255,255,255,.35)}
+.step[data-state=done],.step[data-state=current]{opacity:1}
+.step[data-state=done] .dot{background:#8be6a8}.step[data-state=current] .dot{background:var(--ring)}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(var(--w),.28);background:var(--card);color:var(--mut);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ring);background:var(--ring);color:#06102e}
+.os{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:500;cursor:pointer}
+.os[aria-pressed=true]{background:var(--inv);color:var(--inv-tx)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="th" style="font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: var(--tx); background: var(--top)">
+
+<div style="position: relative; overflow: hidden; background: var(--sky)">
+
+<div aria-hidden="true" class="tw" style="visibility: var(--stars); position: absolute; left: 0; right: 0; top: 0; height: 1100px; background-image: radial-gradient(1.4px 1.4px at 24px 36px, #ffffff 50%, transparent 52%), radial-gradient(1px 1px at 150px 90px, #cfe2ff 50%, transparent 52%), radial-gradient(1.6px 1.6px at 260px 190px, #ffffff 50%, transparent 52%), radial-gradient(1px 1px at 90px 250px, #9bd8ff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 310px 40px, #ffffff 50%, transparent 52%), radial-gradient(1px 1px at 200px 300px, #cfe2ff 50%, transparent 52%); background-size: 360px 340px; -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 100%); mask-image: linear-gradient(180deg, #000 0, transparent 100%)"></div>
+<div aria-hidden="true" class="drift" style="position: absolute; left: -10%; top: 520px; width: 70%; height: 220px; border-radius: 50%; background: var(--cloud1); opacity: var(--cloud-op); filter: blur(60px)"></div>
+<div aria-hidden="true" class="drift2" style="position: absolute; right: -15%; top: 900px; width: 80%; height: 260px; border-radius: 50%; background: var(--cloud2); opacity: var(--cloud-op); filter: blur(70px)"></div>
+
+<header style="position: relative; max-width: 1220px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color:var(--hi); font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.02em; min-height: 44px"><img src="/openskydive/assets/logo.svg" alt="" style="width: 36px; height: 36px">openSkydive</a>
+<nav class="glass" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 5px 6px 5px 20px; border-radius: 28px; background: var(--card); border: 1px solid rgba(var(--w),0.14); font-size: 15px">
+<a href="#task" style="color:var(--mut); text-decoration: none; padding: 10px 10px">How a task runs</a>
+<a href="#features" style="color:var(--mut); text-decoration: none; padding: 10px 10px">Features</a>
+<a href="#compare" style="color:var(--mut); text-decoration: none; padding: 10px 10px">Compare</a>
+<a href="#built" style="color:var(--mut); text-decoration: none; padding: 10px 10px">Architecture</a>
+<a href="/blog/" style="color:var(--mut); text-decoration: none; padding: 10px 10px">Blog</a>
+<a href="https://github.com/ThinkFlowLab/openSkydive" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--inv); color:var(--inv-tx); text-decoration: none; font-weight: 500">GitHub</a>
+</nav>
+</header>
+
+<section id="top" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.16); font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--mut); letter-spacing: 0.03em"><span class="tw" style="width: 8px; height: 8px; border-radius: 50%; background: #8be6a8"></span>Apache-2.0 · alpha 0.1.0 · macOS and Windows · any model</div>
+<h1 style="margin: 26px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(50px, 8.2vw, 116px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600; max-width: 12ch">An agent uses your apps <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--acc2)">while you watch.</span></h1>
+<p style="margin: 26px 0 0; font-size: 21px; line-height: 1.5; color:var(--mut); max-width: 46ch">Press ⌥Space and say or type a task. A glass pill at the top of the screen names each step. Esc Esc stops the agent at any time.</p>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="#install" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--cta); color: var(--on-cta); text-decoration: none; font-weight: 600; box-shadow: 0 12px 40px -10px var(--cta-glow)">Get started<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 V13 M3.5 8.5 L8 13 L12.5 8.5"/></svg></a>
+<a href="#task" class="glass" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.22); color:var(--hi); text-decoration: none">See how a task runs</a>
+</div>
+<div style="margin-top: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--dim)"><span style="color:var(--green-tx)">$</span> scripts/start.sh --demo <span style="color:var(--dim)"># no key, nothing is clicked</span></div>
+
+<div style="position: relative; width: 100%; max-width: 1080px; margin-top: 64px">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 58%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(0.3); pointer-events: none">
+<div class="sm" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ring); opacity: 0.22"></div>
+<div class="sm" style="position: absolute; inset: 14%; border-radius: 50%; border: 2px solid var(--ring); opacity: 0.3"></div>
+<div class="sm" style="position: absolute; inset: 28%; border-radius: 50%; border: 3px solid var(--ring); opacity: 0.4"></div>
+<div class="sm" style="position: absolute; inset: 40%; border-radius: 50%; background: var(--ring); opacity: 0.16"></div>
+<div class="ping sm" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--ring)"></div>
+<div class="ping2 sm" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--ring)"></div>
+<div class="ping3 sm" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--ring)"></div>
+</div>
+
+<div class="sm" style="position: relative; container-type: inline-size; aspect-ratio: 16 / 10; border-radius: 18px; background: #0c1740; overflow: hidden; text-align: left; transform: perspective(2000px) rotateX(5deg); transform-origin: 50% 0; box-shadow: 0 50px 140px -30px color-mix(in srgb, var(--ring) 40%, transparent), 0 0 0 1px rgba(255,255,255,0.14)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 120%, #2546c2 0, transparent 55%), radial-gradient(circle at 85% -10%, #1b2f8f 0, transparent 50%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 4.6%; min-height: 18px; display: flex; align-items: center; gap: 1.296cqw; padding: 0 1.296cqw; background: rgba(4,8,23,0.55); font-size: 1.019cqw; color: #dbe6ff"><b style="font-weight: 600">Numbers</b><span>File</span><span>Edit</span><span>View</span><img src="/openskydive/assets/logo.svg" alt="" style="margin-left: auto; width: 1.204cqw; height: 1.204cqw; border-radius: 0.278cqw"><span style="font-family: 'IBM Plex Mono', monospace">Tue 14:02</span></div>
+
+<div style="position: absolute; left: 5%; top: 19%; width: 58%; height: 73%; border-radius: 0.926cqw; background: #f7f9ff; color: #0d1a4a; display: flex; flex-direction: column; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 0.556cqw; padding: 0.833cqw 1.111cqw; border-bottom: 1px solid #d5ddf2">
+<span style="width: 0.833cqw; height: 0.833cqw; border-radius: 50%; background: #ff8f86"></span><span style="width: 0.833cqw; height: 0.833cqw; border-radius: 50%; background: #ffc566"></span><span style="width: 0.833cqw; height: 0.833cqw; border-radius: 50%; background: #8be6a8"></span>
+<span style="margin-left: 0.741cqw; font-size: 1.111cqw; color: #46527a">Quarterly report</span>
+<span style="margin-left: auto; font-size: 1.019cqw; padding: 0.278cqw 0.833cqw; border-radius: 0.370cqw; border: 1px solid #c3cce6; color: #46527a">Share</span>
+<span style="font-size: 1.019cqw; padding: 0.278cqw 0.833cqw; border-radius: 0.370cqw; background: #2546c2; color: #ffffff">Export</span>
+</div>
+<div style="flex: 1; display: flex; gap: 1.296cqw; padding: 1.481cqw">
+<div style="flex: 1.1; display: flex; flex-direction: column; gap: 0.833cqw">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 2.04cqw; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">Q4 revenue grew in all four regions</span>
+<span style="height: 0.648cqw; width: 94%; border-radius: 0.278cqw; background: #dbe2f4"></span><span style="height: 0.648cqw; width: 88%; border-radius: 0.278cqw; background: #dbe2f4"></span><span style="height: 0.648cqw; width: 72%; border-radius: 0.278cqw; background: #dbe2f4"></span><span style="height: 0.648cqw; width: 90%; border-radius: 0.278cqw; background: #dbe2f4"></span><span style="height: 0.648cqw; width: 58%; border-radius: 0.278cqw; background: #dbe2f4"></span>
+</div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 0.741cqw; padding: 0 0.370cqw 0.370cqw; border-bottom: 1px solid #c3cce6">
+<span style="flex: 1; height: 38%; background: #98bfff; border-radius: 0.278cqw 0.278cqw 0 0"></span><span style="flex: 1; height: 56%; background: #98bfff; border-radius: 0.278cqw 0.278cqw 0 0"></span><span style="flex: 1; height: 48%; background: #98bfff; border-radius: 0.278cqw 0.278cqw 0 0"></span><span style="flex: 1; height: 84%; background: #2546c2; border-radius: 0.278cqw 0.278cqw 0 0"></span>
+</div>
+</div>
+</div>
+
+<div class="sm" style="position: absolute; left: 33%; top: 52%; width: 34%; height: 38%; border-radius: 0.926cqw; background: #ffffff; color: #0d1a4a; display: flex; flex-direction: column; gap: 0.648cqw; padding: 1.111cqw 1.296cqw; box-sizing: border-box; box-shadow: 0 30px 60px -16px rgba(0,0,0,0.7); font-size: 1.111cqw; opacity: var(--mail-op); transform: translateY(calc((1 - var(--mail-op)) * 18px))">
+<b style="font-weight: 600">New message</b>
+<span style="padding-bottom: 0.556cqw; border-bottom: 1px solid #d5ddf2; color: #46527a">To: Mara</span>
+<span style="padding-bottom: 0.556cqw; border-bottom: 1px solid #d5ddf2; color: #46527a">Subject: Q4 report</span>
+<span style="align-self: flex-start; padding: 0.278cqw 0.833cqw; border-radius: 0.370cqw; background: #eaf2ff; color: #1b2f8f">Q4-report.pdf</span>
+<span style="margin-top: auto; align-self: flex-end; padding: 0.370cqw 1.296cqw; border-radius: 0.370cqw; background: #2546c2; color: #ffffff">Send</span>
+</div>
+
+<div class="glass" style="position: absolute; right: 3.5%; top: 19%; width: 27%; border-radius: 1.296cqw; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); padding: 1.296cqw; box-sizing: border-box; color: #ffffff; font-size: 1.157cqw; line-height: 1.4; display: flex; flex-direction: column; gap: 0.833cqw">
+<div style="font-size: 1.019cqw; color: rgba(255,255,255,0.75); font-family: 'IBM Plex Mono', monospace">YOU SAID</div>
+<div style="font-weight: 500; padding-bottom: 0.833cqw; border-bottom: 1px solid rgba(255,255,255,0.2)">Export this report as a PDF and send it to Mara</div>
+<div class="sm step" data-demo-task-step data-state="done" style="display: flex; align-items: center; gap: 0.833cqw"><span class="sm dot" style="flex: none; width: 0.833cqw; height: 0.833cqw; border-radius: 50%"></span><span>Open the report</span></div>
+<div class="sm step" data-demo-task-step data-state="current" style="display: flex; align-items: center; gap: 0.833cqw"><span class="sm dot" style="flex: none; width: 0.833cqw; height: 0.833cqw; border-radius: 50%"></span><span>Click Export</span></div>
+<div class="sm step" data-demo-task-step data-state="todo" style="display: flex; align-items: center; gap: 0.833cqw"><span class="sm dot" style="flex: none; width: 0.833cqw; height: 0.833cqw; border-radius: 50%"></span><span>Choose PDF</span></div>
+<div class="sm step" data-demo-task-step data-state="todo" style="display: flex; align-items: center; gap: 0.833cqw"><span class="sm dot" style="flex: none; width: 0.833cqw; height: 0.833cqw; border-radius: 50%"></span><span>Send to Mara</span></div>
+</div>
+
+<div class="glass" style="position: absolute; left: 50%; top: 7.5%; transform: translateX(-50%); max-width: 86%; box-sizing: border-box; display: flex; align-items: center; gap: 0.926cqw; padding: 0.833cqw 1.667cqw; border-radius: 2.222cqw; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.42); color: #ffffff; font-size: 1.296cqw; white-space: nowrap; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6)">
+<span class="sm" style="width: 0.833cqw; height: 0.833cqw; border-radius: 50%; background: var(--ring); flex: none; box-shadow: 0 0 12px var(--ring)"></span>
+<span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0" data-demo="pill">Clicking Export</span>
+<span class="dots" aria-hidden="true" data-demo="thinking" hidden><i></i><i></i><i></i></span>
+<span data-demo="meta" style="color: rgba(255,255,255,0.8); font-size: 1.204cqw">Step 2 of 4</span>
+<span data-demo="confirm" hidden style="display: flex; gap: 0.556cqw"><span style="padding: 0.185cqw 1.019cqw; border-radius: 1.111cqw; background: #ffc566; color: #0d1a4a; font-size: 1.111cqw; font-weight: 600">Allow</span><span style="padding: 0.185cqw 1.019cqw; border-radius: 1.111cqw; border: 1px solid rgba(255,255,255,0.5); font-size: 1.111cqw">Skip</span></span>
+</div>
+
+<div class="cur" aria-hidden="true" style="position: absolute; left: var(--cx); top: var(--cy); width: 0; height: 0">
+<span class="ping" style="position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ring)"></span>
+<svg width="26" height="26" viewBox="0 0 26 26" style="position: absolute; left: -3px; top: -2px"><path d="M3 2 L22 9 L13 13 L9 22 Z" fill="#ffffff" stroke="#0d1a4a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="sm" style="position: absolute; inset: 0; border-radius: 18px; border: 3px solid var(--ring); box-shadow: inset 0 0 46px var(--ring); opacity: 0.85; pointer-events: none"></div>
+</div>
+
+<img class="bob" src="/openskydive/assets/glide-laptop.svg" data-demo="pose" alt="Glide, the owl mascot, in its pose for this state" style="position: absolute; left: -4%; top: -11%; width: 13%; min-width: 72px; height: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,0.5))">
+</div>
+
+<div style="position: relative; margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px">
+<button type="button" class="sm chip" data-demo-step="0" aria-pressed="false">Thinking</button>
+<button type="button" class="sm chip" data-demo-step="1" aria-pressed="true">Working</button>
+<button type="button" class="sm chip" data-demo-step="2" aria-pressed="false">Confirm</button>
+<button type="button" class="sm chip" data-demo-step="3" aria-pressed="false">Done</button>
+<button type="button" data-demo="auto" aria-label="Pause the demo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(var(--w),0.3); background: transparent; color:var(--hi); cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+<svg data-icon="pause" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+<svg data-icon="play" hidden aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1 L12 7 L3 13 Z"/></svg>
+</button>
+</div>
+<p style="position: relative; margin: 16px 0 0; min-height: 54px; max-width: 70ch; font-size: 17px; color:var(--mut)" data-demo="caption">The edge of the screen glows blue while the agent works. The pill names the current step.</p>
+</section>
+
+<section aria-label="Example tasks" style="position: relative; margin-top: 72px; padding: 22px 0; border-top: 1px solid rgba(var(--w),0.1); border-bottom: 1px solid rgba(var(--w),0.1); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)">
+<div class="marq" style="display: flex; gap: 14px; width: max-content">
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Export this report as a PDF and send it to Mara</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #cfe2ff; color: #06102e">Background</span>Rename these screenshots by date</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #ffc566; color: #06102e">Guide</span>Show me how to share this folder</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Fill in this form from the invoice</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #dbe6ff; color: #06102e">Dry run</span>Plan the steps to archive last year’s mail</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Open last week’s budget sheet</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #ffc566; color: #06102e">Guide</span>Where do I turn on dark mode in this app?</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Reply to Mara that Friday works</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Export this report as a PDF and send it to Mara</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #cfe2ff; color: #06102e">Background</span>Rename these screenshots by date</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #ffc566; color: #06102e">Guide</span>Show me how to share this folder</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Fill in this form from the invoice</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #dbe6ff; color: #06102e">Dry run</span>Plan the steps to archive last year’s mail</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Open last week’s budget sheet</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #ffc566; color: #06102e">Guide</span>Where do I turn on dark mode in this app?</span>
+<span aria-hidden="true" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.14); white-space: nowrap; font-size: 16px; color:var(--mut)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #9bd8ff; color: #06102e">Act</span>Reply to Mara that Friday works</span>
+</div>
+</section>
+<p style="position: relative; margin: 12px 0 0; text-align: center; font-size: 13px; color:var(--dim)">Example tasks. How well each one goes depends on the model you choose.</p>
+
+<section id="task" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 120px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">HOW A TASK RUNS</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 18ch">One task runs from exit to landing in five stages.</h2>
+<div style="margin-top: 48px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid rgba(var(--w),0.16)">
+<div style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--acc)">13,000 ft<br><span style="color:var(--dim)">exit</span></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">You say the task.</h3><p style="margin: 6px 0 0; color:var(--mut); max-width: 48ch">Press ⌥Space and speak or type. The microphone listens while the bar is open. ⌃⌥M turns it off.</p></div>
+<div style="flex: 0 1 330px; display: flex; justify-content: flex-start"><span class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 24px; background: rgba(var(--w),0.1); border: 1px solid rgba(var(--w),0.3); font-size: 14px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="1" width="4" height="7" rx="2"/><path d="M2.5 6.5 a4.5 4.5 0 0 0 9 0 M7 11 V13"/></svg>Listening<span style="color: rgba(var(--w),0.75)">Export this report…</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid rgba(var(--w),0.16)">
+<div style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--acc)">10,000 ft<br><span style="color:var(--dim)">freefall</span></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">The agent reads the app.</h3><p style="margin: 6px 0 0; color:var(--mut); max-width: 48ch">The agent watches the screen as live video and reads the app's accessibility tree, then picks the first step.</p></div>
+<div style="flex: 0 1 330px; display: flex; justify-content: flex-start"><span class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 24px; background: rgba(var(--w),0.1); border: 1px solid rgba(var(--w),0.3); font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #9bd8ff"></span>Thinking<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid rgba(var(--w),0.16)">
+<div style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--acc)">7,000 ft<br><span style="color:var(--dim)">tracking</span></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">The pill names each step.</h3><p style="margin: 6px 0 0; color:var(--mut); max-width: 48ch">The edge of the screen glows blue while the agent clicks and types. The pill keeps one steady line and one width.</p></div>
+<div style="flex: 0 1 330px; display: flex; justify-content: flex-start"><span class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 24px; background: rgba(var(--w),0.1); border: 1px solid var(--acc); box-shadow: 0 0 24px -4px #9bd8ff; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #9bd8ff"></span>Clicking Export<span style="color: rgba(var(--w),0.75)">Step 2 of 4</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid rgba(var(--w),0.16)">
+<div style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--amber-tx)">4,000 ft<br><span style="color:var(--dim)">pull</span></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">It tries to ask before it sends.</h3><p style="margin: 6px 0 0; color:var(--mut); max-width: 48ch">Before most steps that send, delete or pay, the edge turns amber and the task waits for Allow or Skip.</p></div>
+<div style="flex: 0 1 330px; display: flex; justify-content: flex-start"><span class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px 10px 18px; border-radius: 24px; background: rgba(var(--w),0.1); border: 1px solid #ffc566; box-shadow: 0 0 24px -4px #ffc566; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #ffc566"></span>Send to Mara?<span style="padding: 2px 11px; border-radius: 12px; background: #ffc566; color: #0d1a4a; font-size: 12px; font-weight: 600">Allow</span><span style="padding: 2px 11px; border-radius: 12px; border: 1px solid rgba(var(--w),0.5); font-size: 12px">Skip</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid rgba(var(--w),0.16); border-bottom: 1px solid rgba(var(--w),0.16)">
+<div style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--green-tx)">0 ft<br><span style="color:var(--dim)">landed</span></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em">The edge turns green.</h3><p style="margin: 6px 0 0; color:var(--mut); max-width: 48ch">The pill shows a summary. The panel has a box for a follow-up.</p></div>
+<div style="flex: 0 1 330px; display: flex; justify-content: flex-start"><span class="glass" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 24px; background: rgba(var(--w),0.1); border: 1px solid #8be6a8; box-shadow: 0 0 24px -4px #8be6a8; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #8be6a8"></span>Done<span style="color: rgba(var(--w),0.75)">Report sent to Mara</span></span></div>
+</div>
+</div>
+</section>
+
+<section id="features" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">FEATURES</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 18ch">You choose how much the agent may do.</h2>
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px">
+
+<div class="glass lift" style="flex: 1.5 1 520px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">The agent has four modes.</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.12)"><span style="flex: 0 0 180px; display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 20px; background: #9bd8ff; color: #06102e; font-size: 13px; font-weight: 500">Clicking Export</span></span><span style="flex: 1 1 240px; min-width: 0"><b style="font-weight: 600">Act</b> <span style="color:var(--mut)">does the task and tries to ask before it sends, deletes or pays.</span></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--dim)">⌃⌥1</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.12)"><span style="flex: 0 0 180px; display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 20px; background: var(--hl); border: 1px solid var(--acc); font-size: 13px; font-weight: 500"><span class="tw" style="width: 7px; height: 7px; border-radius: 50%; background: #9bd8ff"></span>In the background</span></span><span style="flex: 1 1 240px; min-width: 0"><b style="font-weight: 600">Background</b> <span style="color:var(--mut)">does the task without taking your mouse or keyboard. [CONFIRM]</span></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--dim)">[TBD]</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.12)"><span style="flex: 0 0 180px; display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; border: 1px dashed var(--acc); color:var(--mut); font-size: 13px">Would click Export</span></span><span style="flex: 1 1 240px; min-width: 0"><b style="font-weight: 600">Dry run</b> <span style="color:var(--mut)">plans and shows each step. Nothing is clicked or typed.</span></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--dim)">⌃⌥2</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.12)"><span style="flex: 0 0 180px; display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 20px; border: 2px solid #ffc566; color:var(--warn-h); font-size: 13px; font-weight: 500">1 · Click here</span></span><span style="flex: 1 1 240px; min-width: 0"><b style="font-weight: 600">Guide</b> <span style="color:var(--mut)">circles and labels each step on screen. You do the clicking.</span></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--dim)">⌃⌥3</span></div>
+</div>
+
+<div class="glass lift" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; padding: 10px 0 6px"><span class="key1" style="display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 72px; border-radius: 14px; background: var(--inv); color:var(--inv-tx); font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 500; box-shadow: 0 6px 0 #0a1436">esc</span><span class="key2" style="display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 72px; border-radius: 14px; background: var(--inv); color:var(--inv-tx); font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 500; box-shadow: 0 6px 0 #0a1436">esc</span></div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Esc Esc stops the task.</h3>
+<p style="margin: 0; color:var(--mut)">Two presses within one second cancel it. The Stop button in the bar does the same.</p>
+</div>
+
+<div class="glass lift" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 24px; background: rgba(255,197,102,0.14); border: 1px solid #ffc566; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #ffc566"></span>Paused<span style="color: rgba(var(--w),0.8)">you moved the mouse</span></span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">The agent pauses when you touch the mouse or keyboard.</h3>
+<p style="margin: 0; color:var(--mut)">If you touch the mouse or keyboard just before the agent clicks or types, it pauses. Resume, or ⌃⌥P, continues the task.</p>
+</div>
+
+<div class="glass lift" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px"><span style="padding: 5px 12px; border-radius: 999px; background: #9bd8ff; color: #06102e">openrouter</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">anthropic</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">openai</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">google</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">ollama</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">lmstudio</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(var(--w),0.3)">custom</span></div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">You can pick a model from 7 providers.</h3>
+<p style="margin: 0; color:var(--mut)">The default is Claude Haiku 5.5 on OpenRouter. Ollama and LM Studio run a model on your machine. Your key is stored in the system keychain.</p>
+</div>
+
+<div class="glass lift" style="flex: 1.5 1 520px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="color: #f2f6ff; background: var(--code-bg); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; line-height: 1.7; overflow-x: auto">
+<div style="color: #8fa0d6"># register openSkydive with Claude Code</div>
+<div style="white-space: nowrap"><span style="color: #8be6a8">$</span> claude mcp add openskydive -- "$PWD/bridge/.venv/bin/openskydive-mcp"</div>
+<div style="margin-top: 8px; color: #9bd8ff">run_task · task_status · stop · set_mode</div>
+</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Other agents can start a task through MCP.</h3>
+<p style="margin: 0; color:var(--mut)">The MCP server is off until you turn it on in Settings. A task started by Claude Code, Codex or Cursor shows in the overlay like your own. You answer its confirmations in the overlay.</p>
+</div>
+
+<div class="glass lift" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #ff8f86; color: #0d1a4a; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500"><span class="tw" style="width: 7px; height: 7px; border-radius: 50%; background: #0d1a4a; animation-duration: 1s"></span>LIVE</span>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 6px"><span class="tw" style="flex: 1; aspect-ratio: 16 / 10; border-radius: 6px; background: var(--hl); border: 1px solid var(--acc); animation-duration: 1.6s; animation-delay: -0.0s"></span><span class="tw" style="flex: 1; aspect-ratio: 16 / 10; border-radius: 6px; background: var(--hl); border: 1px solid var(--acc); animation-duration: 1.6s; animation-delay: -0.3s"></span><span class="tw" style="flex: 1; aspect-ratio: 16 / 10; border-radius: 6px; background: var(--hl); border: 1px solid var(--acc); animation-duration: 1.6s; animation-delay: -0.6s"></span><span class="tw" style="flex: 1; aspect-ratio: 16 / 10; border-radius: 6px; background: var(--hl); border: 1px solid var(--acc); animation-duration: 1.6s; animation-delay: -0.9s"></span><span class="tw" style="flex: 1; aspect-ratio: 16 / 10; border-radius: 6px; background: var(--hl); border: 1px solid var(--acc); animation-duration: 1.6s; animation-delay: -1.2s"></span></div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">The agent sees the screen as live video.</h3>
+<p style="margin: 0; color:var(--mut)">OpenAI Skydive reads the desktop as live video. openSkydive reads it the same way and adds the app's accessibility tree.</p>
+</div>
+
+<div class="glass" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; border-radius: 22px; background: rgba(255,197,102,0.08); border: 1px solid rgba(255,197,102,0.6); padding: 26px 30px; display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center">
+<h3 style="flex: 0 1 340px; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color:var(--warn-h)">The risk check misses some risky steps.</h3>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; color:var(--warn-p)">The risk check reads only the agent's description of a step. The setting "Ask before every click or keystroke" makes every step that changes something wait for you.</p>
+</div>
+</div>
+</section>
+
+<section id="compare" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">WHY</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 18ch">Live computer use shipped as a closed product.</h2>
+<p style="margin: 20px 0 0; max-width: 62ch; color:var(--mut); font-size: 19px">OpenAI released Skydive on 14 December 2026. It runs on macOS, with GPT-6 models, on ChatGPT Pro plans from $100 a month. openSkydive gives the same kind of overlay to any model on macOS and Windows.</p>
+<div class="glass" style="margin-top: 36px; overflow-x: auto; border-radius: 22px; background: var(--card); border: 1px solid rgba(var(--w),0.14)">
+<table class="t" style="width: 100%; min-width: 780px; font-size: 15.5px">
+<thead><tr>
+<th scope="col" style="width: 19%; text-align: left; padding: 20px 22px; border-bottom: 1px solid rgba(var(--w),0.2); font-weight: 500"><br></th><th scope="col" style="width: 28%; text-align: left; padding: 20px 22px; border-bottom: 1px solid var(--acc); font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600; background: var(--hl); color:var(--acc)">openSkydive</th><th scope="col" style="width: 26%; text-align: left; padding: 20px 22px; border-bottom: 1px solid rgba(var(--w),0.2); font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600">Skydive</th><th scope="col" style="width: 27%; text-align: left; padding: 20px 22px; border-bottom: 1px solid rgba(var(--w),0.2); font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600">freefall</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Source</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Open, Apache-2.0</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Closed</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Open, MIT</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Models</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Any, cloud or local</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">GPT-6 family</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Any, cloud or local</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Platforms</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">macOS 14 or later, and Windows x64</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">macOS. Windows announced</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">macOS 14 or later</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Price</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Free. You pay your model usage</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">ChatGPT Pro, from $100 a month</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Free. You pay your model usage</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Reads the screen by</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Live video, plus the accessibility tree</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Live video of the whole desktop</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Changed frames, plus the accessibility tree of one app</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">Modes</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Act, Background, Dry run, Guide</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Act</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Dry-run, Background, Drive, Guide</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); font-weight: 500; color:var(--dim)">MCP server</th><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1); background: var(--hl)">Yes, off until you turn it on</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Not stated</td><td style="padding: 15px 22px; border-bottom: 1px solid rgba(var(--w),0.1)">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color:var(--dim)">Sources: openSkydive README. OpenAI, "Meet Skydive", 14 December 2026. freefall README, December 2026.</p>
+</section>
+
+<section id="built" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">ARCHITECTURE</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 20ch">Four parts exchange JSON lines between you and your apps.</h2>
+<p style="margin: 20px 0 0; max-width: 62ch; color:var(--mut); font-size: 19px">Commands travel right and events travel left. Each event is one JSON object on one line. The TypeScript, Rust and Python suites all test against the same fixture file.</p>
+<div class="glass" style="margin-top: 40px; overflow-x: auto; border-radius: 22px; background: var(--well); border: 1px solid rgba(var(--w),0.14); padding: 28px">
+<div style="position: relative; width: 1100px; height: 320px; margin: 0 auto; font-size: 14px; line-height: 1.35">
+<svg class="flowr" role="img" aria-label="From You to Overlay, your task" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 180px; top: 92px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 0 4 L 45 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg class="flowl" role="img" aria-label="From Overlay back to You, the current step" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 181px; top: 124px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--amber-tx); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#ffc566" stroke="none" style="stroke: none; fill: #ffc566; fill: context-stroke"/></marker></defs><path d="M 49 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg class="flowr" role="img" aria-label="From Overlay to Rust core, commands" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 410px; top: 92px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 0 4 L 45 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg class="flowl" role="img" aria-label="From Rust core back to Overlay, events" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 411px; top: 124px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--amber-tx); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#ffc566" stroke="none" style="stroke: none; fill: #ffc566; fill: context-stroke"/></marker></defs><path d="M 49 4 L 4 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg class="flowr" role="img" aria-label="From Rust core to Python bridge, commands" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 640px; top: 92px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 0 4 L 45 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg class="flowl" role="img" aria-label="From Python bridge back to Rust core, events" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 641px; top: 124px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--amber-tx); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#ffc566" stroke="none" style="stroke: none; fill: #ffc566; fill: context-stroke"/></marker></defs><path d="M 49 4 L 4 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg class="flowr" role="img" aria-label="From Python bridge to computer-use, tool calls" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 870px; top: 92px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 0 4 L 45 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg class="flowl" role="img" aria-label="From computer-use back to Python bridge, what the agent did" width="49" height="8" viewBox="0 0 49 8" preserveAspectRatio="none" style="position: absolute; left: 871px; top: 124px; width: 49px; height: 8px; overflow: visible; fill: none; stroke: var(--amber-tx); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#ffc566" stroke="none" style="stroke: none; fill: #ffc566; fill: context-stroke"/></marker></defs><path d="M 49 4 L 4 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg class="flowl" role="img" aria-label="From Other agents up to Python bridge, over MCP" width="8" height="71" viewBox="0 0 8 71" preserveAspectRatio="none" style="position: absolute; left: 776px; top: 161px; width: 8px; height: 71px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 4 71 L 4 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+<svg class="flowr" role="img" aria-label="From computer-use down to Your apps, clicks and keys" width="8" height="71" viewBox="0 0 8 71" preserveAspectRatio="none" style="position: absolute; left: 1006px; top: 160px; width: 8px; height: 71px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9bd8ff" stroke="none" style="stroke: none; fill: #9bd8ff; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 67" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<div style="position: absolute; left: 0px; top: 64px; width: 180px; height: 96px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--inv); color:var(--inv-tx); border-radius: 14px"><span><b>You</b><br>voice or text, after ⌥Space</span></div>
+<div style="position: absolute; left: 230px; top: 64px; width: 180px; height: 96px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--card); border: 1px solid rgba(var(--w),0.3); border-radius: 14px"><span><b>Overlay</b><br>TypeScript. Pill, panel, screen ink</span></div>
+<div style="position: absolute; left: 460px; top: 64px; width: 180px; height: 96px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--card); border: 1px solid rgba(var(--w),0.3); border-radius: 14px"><span><b>Rust core</b><br>Tauri 2. Hotkeys, tray, keychain</span></div>
+<div style="position: absolute; left: 690px; top: 64px; width: 180px; height: 96px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--card); border: 1px solid rgba(var(--w),0.3); border-radius: 14px"><span><b>Python bridge</b><br>Modes, confirmations, MCP server</span></div>
+<div style="position: absolute; left: 920px; top: 64px; width: 180px; height: 96px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--hl); border: 1px solid var(--acc); border-radius: 14px"><span><b>computer-use</b><br>openJiuwen agent and native drivers</span></div>
+<div style="position: absolute; left: 690px; top: 232px; width: 180px; height: 80px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed rgba(var(--w),0.5); border-radius: 14px"><span><b>Other agents</b><br>Claude Code, Codex, Cursor</span></div>
+<div style="position: absolute; left: 920px; top: 232px; width: 180px; height: 80px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--inv); color:var(--inv-tx); border-radius: 14px"><span><b>Your apps</b><br>clicks, keys, text</span></div>
+<div style="position: absolute; left: 0px; top: 12px; width: 660px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 16px; color:var(--acc)">dashes: commands (start, follow_up, stop, pause, resume, answer, set_mode)</div>
+<div style="position: absolute; left: 0px; top: 34px; width: 660px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 16px; color:var(--amber-tx)">dots: events (heard, thinking, step, guide, confirm, paused, done, failed)</div>
+<div style="position: absolute; left: 796px; top: 188px; width: 40px; font-size: 13px; line-height: 16px; color:var(--mut)">MCP</div>
+</div>
+</div>
+<div style="margin-top: 16px; color: #f2f6ff; background: var(--code-bg); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 20px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; line-height: 1.8; overflow-x: auto">
+<div style="color: #8fa0d6"># protocol/fixtures.jsonl</div>
+<div style="white-space: nowrap">{<span style="color: #9bd8ff">"type"</span>:<span style="color: #8be6a8">"thinking"</span>,<span style="color: #9bd8ff">"task"</span>:<span style="color: #8be6a8">"t1"</span>}</div>
+<div style="white-space: nowrap">{<span style="color: #9bd8ff">"type"</span>:<span style="color: #8be6a8">"step"</span>,<span style="color: #9bd8ff">"task"</span>:<span style="color: #8be6a8">"t1"</span>,<span style="color: #9bd8ff">"n"</span>:1,<span style="color: #9bd8ff">"title"</span>:<span style="color: #8be6a8">"Clicking Export"</span>,<span style="color: #9bd8ff">"dry"</span>:false}</div>
+<div style="white-space: nowrap">{<span style="color: #9bd8ff">"type"</span>:<span style="color: #ffc566">"confirm"</span>,<span style="color: #9bd8ff">"task"</span>:<span style="color: #8be6a8">"t1"</span>,<span style="color: #9bd8ff">"id"</span>:<span style="color: #8be6a8">"c1"</span>,<span style="color: #9bd8ff">"question"</span>:<span style="color: #8be6a8">"Send this reply to Mara?"</span>,<span style="color: #9bd8ff">"allow"</span>:<span style="color: #8be6a8">"Send"</span>}</div>
+</div>
+</section>
+
+<section id="glide" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">APPEARANCE</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 20ch">In Mascot style, Glide's pose shows the task status.</h2>
+<p style="margin: 20px 0 0; max-width: 62ch; color:var(--mut); font-size: 19px">The overlay appears as a top pill, a menu bar popover or a mascot. In Mascot style Glide the owl sits in a corner, and the bar appears only when the agent needs you.</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div class="glass lift" style="border-radius: 20px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 18px 14px 20px; text-align: center"><img class="bob" src="/openskydive/assets/glide-sitting.svg" alt="Glide sitting" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--mut); margin-top: 8px">IDLE</div><div style="font-size: 15px; margin-top: 2px">Sits and waits</div></div>
+<div class="glass lift" style="border-radius: 20px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 18px 14px 20px; text-align: center"><img class="bob2" src="/openskydive/assets/glide-peek.svg" alt="Glide peeking" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--acc); margin-top: 8px">PROMPT</div><div style="font-size: 15px; margin-top: 2px">Peeks in</div></div>
+<div class="glass lift" style="border-radius: 20px; background: var(--card); border: 1px solid rgba(var(--w),0.14); padding: 18px 14px 20px; text-align: center"><img class="bob" src="/openskydive/assets/glide-left.svg" alt="Glide looking left" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--acc); margin-top: 8px">THINKING</div><div style="font-size: 15px; margin-top: 2px">Looks to the side</div></div>
+<div class="glass lift" style="border-radius: 20px; background: var(--hl); border: 1px solid var(--acc); padding: 18px 14px 20px; text-align: center"><img class="bob2" src="/openskydive/assets/glide-laptop.svg" alt="Glide with a laptop" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--acc); margin-top: 8px">WORKING</div><div style="font-size: 15px; margin-top: 2px">Works on a laptop</div></div>
+<div class="glass lift" style="border-radius: 20px; background: rgba(255,197,102,0.1); border: 1px solid rgba(255,197,102,0.55); padding: 18px 14px 20px; text-align: center"><img class="bob" src="/openskydive/assets/glide-hop.svg" alt="Glide hopping" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--amber-tx); margin-top: 8px">NEEDS YOU</div><div style="font-size: 15px; margin-top: 2px">Hops for attention</div></div>
+<div class="glass lift" style="border-radius: 20px; background: rgba(139,230,168,0.1); border: 1px solid rgba(139,230,168,0.5); padding: 18px 14px 20px; text-align: center"><img class="bob2" src="/openskydive/assets/glide-happy.svg" alt="Glide happy" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--green-tx); margin-top: 8px">DONE</div><div style="font-size: 15px; margin-top: 2px">Celebrates</div></div>
+<div class="glass lift" style="border-radius: 20px; background: rgba(255,143,134,0.1); border: 1px solid rgba(255,143,134,0.5); padding: 18px 14px 20px; text-align: center"><img class="bob" src="/openskydive/assets/glide-sleepy.svg" alt="Glide sleepy" style="width: 100%; max-width: 120px; height: auto"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color:var(--red-tx); margin-top: 8px">FAILED</div><div style="font-size: 15px; margin-top: 2px">Looks sleepy</div></div>
+</div>
+</section>
+
+<section id="keys" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--acc); letter-spacing: 0.08em">SHORTCUTS</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600">The main controls have global shortcuts.</h2>
+<p style="margin: 20px 0 0; color:var(--mut); font-size: 19px; max-width: 36ch">All of them can be changed in Settings → Shortcuts.</p>
+<div style="margin-top: 26px; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid rgba(var(--w),0.16)">
+<button type="button" class="sm os" data-os="mac" aria-pressed="true">macOS</button>
+<button type="button" class="sm os" data-os="win" aria-pressed="false">Windows</button>
+</div>
+</div>
+<div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Open the panel and type</span><span data-mac="⌥ Space" data-win="Ctrl Shift Space" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌥ Space</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Stop the task</span><span data-mac="Esc Esc" data-win="Esc Esc" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">Esc Esc</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Pause or resume</span><span data-mac="⌃ ⌥ P" data-win="Alt Shift P" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ P</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Microphone on or off</span><span data-mac="⌃ ⌥ M" data-win="Alt Shift M" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ M</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Act, Dry run or Guide</span><span data-mac="⌃ ⌥ 1 / 2 / 3" data-win="Alt Shift 1 / 2 / 3" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ 1 / 2 / 3</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Allow a confirmation</span><span data-mac="⌃ ⌥ ↩" data-win="Alt Shift Enter" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ ↩</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Skip a confirmation</span><span data-mac="⌃ ⌥ ⌫" data-win="Alt Shift Backspace" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ ⌫</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Switch pill and panel</span><span data-mac="⌃ ⌥ S" data-win="Alt Shift S" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ S</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>Run the last task again</span><span data-mac="⌃ ⌥ R" data-win="Alt Shift R" style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ R</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(var(--w),0.18)"><span>History and Settings</span><span data-mac="⌃ ⌥ H  and  ⌃ ⌥ ," data-win="Alt Shift H  and  Alt Shift ," style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(var(--w),0.12); border: 1px solid rgba(var(--w),0.26); box-shadow: 0 2px 0 rgba(4,8,23,0.6)">⌃ ⌥ H  and  ⌃ ⌥ ,</span></div>
+</div>
+</section>
+
+<section id="results" style="position: relative; max-width: 1220px; margin: 0 auto; padding: 130px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color:var(--mut); letter-spacing: 0.08em">RESULTS AND ROADMAP</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 18ch">Speed and accuracy are not measured yet.</h2>
+<p style="margin: 20px 0 0; max-width: 62ch; color:var(--mut); font-size: 19px">These three numbers are the ones OpenAI published for Skydive. The openSkydive values are placeholders until the runs exist.</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div class="glass" style="border-radius: 22px; background: var(--well); border: 1px dashed rgba(var(--w),0.5); padding: 28px"><div style="font-size: 15px; color:var(--mut)">Action response time</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin-top: 6px">[TBD ms]</div><div style="font-size: 15px; color:var(--mut); margin-top: 12px">Skydive: 17 times faster than its screenshot loop on the Default tier.</div></div>
+<div class="glass" style="border-radius: 22px; background: var(--well); border: 1px dashed rgba(var(--w),0.5); padding: 28px"><div style="font-size: 15px; color:var(--mut)">Time per OSWorld 2.1 task</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin-top: 6px">[TBD min]</div><div style="font-size: 15px; color:var(--mut); margin-top: 12px">Skydive: about 2 minutes, down from 11.</div></div>
+<div class="glass" style="border-radius: 22px; background: var(--well); border: 1px dashed rgba(var(--w),0.5); padding: 28px"><div style="font-size: 15px; color:var(--mut)">OSWorld 2.1 accuracy</div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin-top: 6px">[TBD %]</div><div style="font-size: 15px; color:var(--mut); margin-top: 12px">Skydive: "similar" to GPT-6.1 Terra's existing computer use. No figure published.</div></div>
+</div>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 20px 48px">
+<h3 style="flex: 0 1 300px; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">Five planned features are not built yet.</h3>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.26)"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--mut)">01</span><span><b style="font-weight: 600">Duplex voice.</b> <span style="color:var(--mut)">The agent listens while it speaks and works. You can interrupt it by talking.</span></span></div>
+<div style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.26)"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--mut)">02</span><span><b style="font-weight: 600">vLLM-Omni support.</b> <span style="color:var(--mut)">Serve a model that takes speech, images and text with vLLM-Omni, and point openSkydive at it.</span></span></div>
+<div style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.26)"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--mut)">03</span><span><b style="font-weight: 600">Local inference.</b> <span style="color:var(--mut)">A model runs inside openSkydive with no key, no network and no separate server.</span></span></div>
+<div style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.26)"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--mut)">04</span><span><b style="font-weight: 600">Undo of the last step.</b> <span style="color:var(--mut)">The protocol already has an "undone" event.</span></span></div>
+<div style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(var(--w),0.26); border-bottom: 1px solid rgba(var(--w),0.26)"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color:var(--mut)">05</span><span><b style="font-weight: 600">Instant commands.</b> <span style="color:var(--mut)">Simple commands would run with no model call.</span></span></div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: relative; margin-top: 110px; height: 150px">
+<svg class="drift" viewBox="0 0 1440 150" preserveAspectRatio="none" style="position: absolute; left: -10%; bottom: 0; width: 120%; height: 150px; opacity: 0.45"><path d="M0 150 V70 Q80 20 170 58 Q250 0 360 44 Q450 6 540 50 Q640 12 730 52 Q820 0 930 46 Q1020 10 1110 52 Q1200 14 1290 50 Q1370 22 1440 60 V150 Z" style="fill: var(--cloud-back)"/></svg>
+<svg viewBox="0 0 1440 150" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 110px"><path d="M0 150 V90 Q60 40 140 72 Q210 18 300 56 Q380 8 470 52 Q540 24 620 62 Q700 14 800 54 Q880 20 960 60 Q1040 10 1140 52 Q1220 24 1300 62 Q1370 32 1440 72 V150 Z" style="fill: var(--land)"/></svg>
+</div>
+</div>
+
+<div class="land" style="background: var(--land); color: var(--land-ink)">
+<section id="install" style="max-width: 1220px; margin: 0 auto; padding: 72px 32px 0">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-acc); letter-spacing: 0.08em">INSTALL</div>
+<h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 16ch">One command starts it.</h2>
+<p style="margin: 20px 0 0; max-width: 60ch; color: var(--land-mut); font-size: 19px">The first run sets up the agent in a few minutes. Then a window asks for two macOS permissions and a model key, and skips any you already have.</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div class="lift" style="border-radius: 22px; background: var(--land-dark); color: #f2f6ff; border: 1px solid var(--land-dark); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9bd8ff">FROM SOURCE</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Run it from the checkout</h3>
+<div style="background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px"><span style="color: #8be6a8">$</span> scripts/start.sh</div>
+<div style="background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px"><span style="color: #8be6a8">$</span> scripts/start.sh --demo</div>
+<p style="margin: 0; font-size: 15px; color: #c5d4ff">The demo flag plays a scripted agent. It needs no key and clicks nothing.</p>
+</div>
+<div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">MACOS</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Build the Mac app</h3>
+<div style="background: var(--land); border-radius: 10px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px"><span style="color: var(--land-acc)">$</span> scripts/build-dmg.sh</div>
+<p style="margin: 0; font-size: 15px; color: var(--land-mut)">Builds openSkydive.app and a disk image. Add --universal for one build that runs on Apple silicon and Intel. The build is unsigned. Open it the first time with right-click, then Open.</p>
+</div>
+<div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">WINDOWS</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Build the installer</h3>
+<div style="background: var(--land); border-radius: 10px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px"><span style="color: var(--land-acc)">&gt;</span> scripts\setup-agent.ps1</div>
+<div style="background: var(--land); border-radius: 10px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px"><span style="color: var(--land-acc)">&gt;</span> scripts\build-exe.ps1 -Install</div>
+<p style="margin: 0; font-size: 15px; color: var(--land-mut)">The first script installs the agent. The second builds the setup .exe and installs it for the current user. The installer is unsigned, and SmartScreen warns the first time: choose More info, then Run anyway.</p>
+</div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 15px; color: var(--land-mut)"><span>You need</span><span style="padding: 4px 12px; border-radius: 999px; background: var(--land-card); border: 1px solid var(--land-line); font-family: 'IBM Plex Mono', monospace; font-size: 13px">uv</span><span style="padding: 4px 12px; border-radius: 999px; background: var(--land-card); border: 1px solid var(--land-line); font-family: 'IBM Plex Mono', monospace; font-size: 13px">Rust</span><span style="padding: 4px 12px; border-radius: 999px; background: var(--land-card); border: 1px solid var(--land-line); font-family: 'IBM Plex Mono', monospace; font-size: 13px">Node.js</span><span style="padding: 4px 12px; border-radius: 999px; background: var(--land-card); border: 1px solid var(--land-line); font-family: 'IBM Plex Mono', monospace; font-size: 13px">Xcode Command Line Tools on macOS</span><span>start.sh names the one that is missing.</span></div>
+</section>
+
+<section id="faq" style="max-width: 1220px; margin: 0 auto; padding: 110px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 300px; margin: 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600">Setup and safety questions</h2>
+<div style="flex: 1.6 1 480px; min-width: 0; display: flex; flex-direction: column">
+<details open style="border-top: 2px solid var(--land-ink); padding: 20px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Can I try it without a model key?<svg class="pm" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><path d="M9 3 V15 M3 9 H15"/></svg></summary><p style="margin: 8px 0 0; color: var(--land-mut); max-width: 60ch">Yes. scripts/start.sh --demo plays a scripted agent. It needs no key and clicks nothing.</p></details>
+<details style="border-top: 1px solid var(--land-line2); padding: 20px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Which permissions does it need on macOS?<svg class="pm" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><path d="M9 3 V15 M3 9 H15"/></svg></summary><p style="margin: 8px 0 0; color: var(--land-mut); max-width: 60ch">Accessibility and Screen Recording, both for Jiuwen CUA, the helper that sees and clicks. The setup window opens System Settings at the right place and moves on once each one is on.</p></details>
+<details style="border-top: 1px solid var(--land-line2); padding: 20px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Does it always ask before a risky step?<svg class="pm" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><path d="M9 3 V15 M3 9 H15"/></svg></summary><p style="margin: 8px 0 0; color: var(--land-mut); max-width: 60ch">No. It catches most sending, deleting and paying steps and misses some, because it judges risk from the agent's own description of the step. Turn on "Ask before every click or keystroke" to make every changing step wait.</p></details>
+<details style="border-top: 1px solid var(--land-line2); padding: 20px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Which model does it use?<svg class="pm" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><path d="M9 3 V15 M3 9 H15"/></svg></summary><p style="margin: 8px 0 0; color: var(--land-mut); max-width: 60ch">The default is openrouter/anthropic/claude-haiku-5.5, which needs an OpenRouter key. Settings accepts any provider/model pair from the seven providers.</p></details>
+<details style="border-top: 1px solid var(--land-line2); border-bottom: 1px solid var(--land-line2); padding: 20px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Is the code tested?<svg class="pm" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><path d="M9 3 V15 M3 9 H15"/></svg></summary><p style="margin: 8px 0 0; color: var(--land-mut); max-width: 60ch">scripts/test.sh runs the TypeScript, Rust and Python suites. scripts/test-live.sh runs the real agent against the real model in Dry run, where nothing is clicked.</p></details>
+</div>
+</section>
+
+<section style="max-width: 1220px; margin: 0 auto; padding: 110px 32px 0">
+<div style="position: relative; overflow: hidden; border-radius: 28px; background: var(--land-dark); color: #f2f6ff; padding: clamp(36px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
+<div aria-hidden="true" style="position: absolute; right: -120px; top: 50%; width: 620px; height: 620px; transform: translateY(-50%)">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #0f2a86"></div>
+<div style="position: absolute; left: 6%; top: 6%; width: 74%; height: 74%; border-radius: 50%; background: #2546c2"></div>
+<div style="position: absolute; left: 11%; top: 11%; width: 50%; height: 50%; border-radius: 50%; background: #5a8cf3"></div>
+<div style="position: absolute; left: 15%; top: 15%; width: 28%; height: 28%; border-radius: 50%; background: #9bd8ff"></div>
+<div class="ping" style="position: absolute; inset: 0; border-radius: 50%; border: 3px solid #9bd8ff"></div>
+<svg class="bob" width="120" height="120" viewBox="0 0 26 26" style="position: absolute; left: 34%; top: 36%"><path d="M3 2 L22 9 L13 13 L9 22 Z" fill="#ffffff" stroke="#07102e" stroke-width="1.2" stroke-linejoin="round"/></svg>
+</div>
+<div style="position: relative; flex: 1 1 420px; min-width: 0; max-width: 640px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(36px, 5.2vw, 72px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600">The demo runs with no model key.</h2>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://github.com/ThinkFlowLab/openSkydive" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #9bd8ff; color: #06102e; text-decoration: none; font-weight: 600">Get the code on GitHub</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1220px; margin: 0 auto; padding: 56px 32px 0; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 15px; color: var(--land-mut)">
+<span>openSkydive, a ThinkFlow Lab project</span>
+<span style="display: flex; flex-wrap: wrap; gap: 22px"><a href="/blog/">Blog</a><a href="https://github.com/ThinkFlowLab/openSkydive">GitHub</a><a href="/">ThinkFlow Lab</a></span>
+</div>
+<div aria-hidden="true" style="margin: 24px 0 -0.16em; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(64px, 15.6vw, 208px); line-height: 0.9; letter-spacing: -0.06em; color: var(--land-word); white-space: nowrap; text-align: center">openSkydive</div>
+</footer>
+</div>
+
+</div>
+<script type="module" src="/openskydive/assets/demo.js"></script>
+</body>
+</html>

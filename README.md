@@ -8,6 +8,7 @@ The landing page and domain router for **ThinkFlow Lab**. A single Cloudflare Wo
 | --- | --- | --- |
 | **Belle** | An AI coworker for a team's chat that stays quiet until it can help, serves the whole team, and respects who can see what. | [Page](https://thinkflowlab.ai/belle/) · [GitHub](https://github.com/ThinkFlowLab/belle) |
 | **Nullius** | One standard for benchmarks, agents, and capabilities—run them and trace every score back to its evidence. | [Page](https://thinkflowlab.ai/nullius/) · [Docs](https://thinkflowlab.ai/nullius/docs/) · [GitHub](https://github.com/ThinkFlowLab/nullius) |
+| **openSkydive** | A glass overlay for macOS and Windows. Say or type a task. An agent does it in your apps while you watch. | [Page](https://thinkflowlab.ai/openskydive/) · [GitHub](https://github.com/ThinkFlowLab/openSkydive) |
 | **OpenDirector** | Make videos with your AI agent—an agent-native workflow for video creation, powered by vLLM-Omni. | [Site](https://thinkflowlab.github.io/OpenDirector/en/) · [GitHub](https://github.com/ThinkFlowLab/OpenDirector) |
 | **OpenVoice** | Open-source, local-first voice input method and agent-native voice personal assistant, powered by vLLM / vLLM-Omni. | [GitHub](https://github.com/ThinkFlowLab/OpenVoice) |
 
@@ -19,6 +20,7 @@ The landing page and domain router for **ThinkFlow Lab**. A single Cloudflare Wo
 | `/blog/` | Blog index, posts (`/blog/<slug>/`), and RSS (`/blog/rss.xml`), built from `content/blog/` |
 | `/belle/` | Self-contained Belle page (`public/belle/index.html`) |
 | `/nullius/` | Canonical Nullius landing page (`public/nullius/index.html`) |
+| `/openskydive/` | openSkydive page (`public/openskydive/index.html`) and its hero demo script (`public/openskydive/assets/`) |
 | `/nullius/docs/*` | Proxied from the Nullius docs host (`PROJECTS` in `src/worker.js`) |
 | Anything else | Matching static file in `public/`, otherwise 404 |
 
@@ -28,7 +30,8 @@ Each proxied project is one entry in `PROJECTS` in `src/worker.js` (longest matc
 
 ```text
 src/worker.js            Cloudflare Worker router and Access proxy
-public/                  Static site root (index.html, style.css, belle/, nullius/, blog/)
+public/                  Static site root (index.html, style.css, belle/, nullius/, openskydive/, blog/)
+tests/                   Node tests (`npm test`)
 content/blog/            Markdown blog posts, _template.md, and authoring guide
 scripts/build-blog.mjs   Static blog & RSS builder (Marked, Shiki, KaTeX)
 wrangler.jsonc           Cloudflare Worker & static assets configuration
@@ -43,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` builds the blog (`npm run build:blog`) and starts Wrangler locally (default `http://localhost:8787`). Static routes (`/`, `/blog/`, `/belle/`, `/nullius/`) work without secrets; proxied routes such as `/nullius/docs/*` require the deployed Access secrets.
+`npm run dev` builds the blog (`npm run build:blog`) and starts Wrangler locally (default `http://localhost:8787`). Static routes (`/`, `/blog/`, `/belle/`, `/nullius/`, `/openskydive/`) work without secrets; proxied routes such as `/nullius/docs/*` require the deployed Access secrets.
 
 ## Editing pages
 
@@ -63,6 +66,12 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 - **Catalogue accuracy:** `public/nullius/assets/facts.js` records the exact Nullius `main` commit behind its catalogue, conformance records, compatibility matrix, and judge choices. Update these together from the bundled definitions and `standard.match.fit` (never personal overlays). Exclude example agents from counts, keep dataset coverage distinct from catalogue size, and keep illustrative run numbers labelled in the footer. Check commit and release status before adopting changes from open PRs; check the docs host commit separately.
 - **Layout, motion, and fonts:** Normal scrolling page only—do not add wheel interception or scroll snapping. Each figure sits in a fixed-size box so animation never shifts layout. The hero canvas pauses when off-screen or in a hidden tab, and renders a single still frame under `prefers-reduced-motion`. Fonts load from Fontshare and Google Fonts (not `assets/fonts/`).
 - **Light and dark themes:** The nav toggle persists the choice in `localStorage` under `theme` (defaulting to system preference). Define every colour as a token once per appearance at the top of the stylesheet; the hero canvas reads `--ad-*` tokens and redraws on theme change, so never hardcode colour literals in CSS rules or canvas code.
+
+### openSkydive
+
+Edit `public/openskydive/index.html`. Colours are CSS variables on the `.th` rule at the top of the page's stylesheet. The page loads its fonts from Google Fonts.
+
+The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's glow colour, pill text, mascot pose, cursor position and step states. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the model's tests in `tests/`.
 
 ## Contributing a blog post
 
