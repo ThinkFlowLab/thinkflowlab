@@ -11,7 +11,8 @@ export function byteRange(header, size) {
   }
   const start = Number(match[1]);
   const end = match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1);
-  return start >= size || start > end ? UNSATISFIABLE : { start, end };
+  // end is at most size - 1, so a start at or past the size is after the end.
+  return start > end ? UNSATISFIABLE : { start, end };
 }
 
 // ponytail: reads the whole asset into memory per range request, fine for clips under 1 MB; stream a slice if assets grow past a few MB.

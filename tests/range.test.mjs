@@ -15,6 +15,7 @@ function get(range) {
 test("byteRange reads a start and an end", () => {
   assert.deepEqual(byteRange("bytes=0-1", 10), { start: 0, end: 1 });
   assert.deepEqual(byteRange("bytes=2-5", 10), { start: 2, end: 5 });
+  assert.deepEqual(byteRange("bytes=3-3", 10), { start: 3, end: 3 });
 });
 
 test("byteRange reads an open end and clamps an end past the size", () => {
