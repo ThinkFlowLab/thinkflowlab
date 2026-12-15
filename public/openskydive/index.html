@@ -56,6 +56,8 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 @keyframes seq{0%,24%{opacity:1}25%,100%{opacity:.38} }
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)} }
 @keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)} }
+.dl{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.dl{grid-template-columns:1fr} }
 .cta-tx{max-width:640px}
 @media (min-width:900px){.cta-tx{max-width:52%} }
 @media (max-width:899px){.cta-art{opacity:.22} }
@@ -448,7 +450,7 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-acc); letter-spacing: 0.08em">INSTALL</div>
 <h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 20ch">openSkydive has installers for macOS, Windows and Linux.</h2>
 <p style="margin: 20px 0 0; max-width: 60ch; color: var(--land-mut); font-size: 19px">The first run sets up the agent in a few minutes. Then a window asks for a model key and, on macOS, two permissions. It skips any you already have.</p>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div class="dl" style="margin-top: 40px">
 <div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">MACOS</div>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Mac app</h3>
