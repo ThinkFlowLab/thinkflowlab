@@ -2,16 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { INITIAL_STEP, STEP_COUNT, frameAt, nextStep, osView, viewAt } from "../public/openskydive/assets/demo-model.js";
+import { INITIAL_STEP, STEP_COUNT, advance, frameAt, nextStep, osView, viewAt } from "../public/openskydive/assets/demo-model.js";
 
-const BLUE = "#9bd8ff";
-const AMBER = "#ffc566";
-const GREEN = "#8be6a8";
 const allSteps = Array.from({ length: STEP_COUNT }, (_, step) => step);
 
-test("the thinking frame is blue and has no finished step", () => {
+test("the thinking frame has the working tone and has no finished step", () => {
   const frame = frameAt(0);
-  assert.equal(frame.ring, BLUE);
+  assert.equal(frame.tone, "working");
   assert.equal(frame.thinking, true);
   assert.deepEqual(frame.steps, ["current", "todo", "todo", "todo"]);
   assert.equal(frame.mailOpen, false);
@@ -19,23 +16,23 @@ test("the thinking frame is blue and has no finished step", () => {
 
 test("the working frame names the step it is on", () => {
   const frame = frameAt(1);
-  assert.equal(frame.ring, BLUE);
+  assert.equal(frame.tone, "working");
   assert.equal(frame.pill, "Clicking Export");
   assert.deepEqual(frame.steps, ["done", "current", "todo", "todo"]);
   assert.equal(frame.mailOpen, false);
 });
 
-test("the confirm frame is amber, shows the mail and waits on the send step", () => {
+test("the confirm frame has the needs-you tone, shows the mail and waits on the send step", () => {
   const frame = frameAt(2);
-  assert.equal(frame.ring, AMBER);
+  assert.equal(frame.tone, "needsYou");
   assert.equal(frame.confirm, true);
   assert.equal(frame.mailOpen, true);
   assert.deepEqual(frame.steps, ["done", "done", "done", "current"]);
 });
 
-test("the done frame is green with every step finished", () => {
+test("the done frame has the done tone with every step finished", () => {
   const frame = frameAt(3);
-  assert.equal(frame.ring, GREEN);
+  assert.equal(frame.tone, "done");
   assert.deepEqual(frame.steps, ["done", "done", "done", "done"]);
   assert.equal(frame.confirm, false);
 });
@@ -85,7 +82,8 @@ test("every frame has a caption, a pill label and a cursor position inside the s
 
 test("the view of the confirm frame shows the question and hides the thinking dots", () => {
   const view = viewAt(2, true);
-  assert.deepEqual(view.vars, { "--ring": AMBER, "--cx": "62.6%", "--cy": "84.6%", "--mail-op": "1" });
+  assert.equal(view.tone, "needsYou");
+  assert.deepEqual(view.vars, { "--cx": "62.6%", "--cy": "84.6%", "--mail-op": "1" });
   assert.equal(view.text.pill, "Send this report to Mara?");
   assert.equal(view.hidden.confirm, false);
   assert.equal(view.hidden.thinking, true);
@@ -119,4 +117,11 @@ test("the shortcut list marks the chosen system and rejects an unknown one", () 
   assert.deepEqual(osView("mac"), { mac: true, win: false });
   assert.deepEqual(osView("win"), { mac: false, win: true });
   assert.throws(() => osView("linux"), { name: "RangeError", message: /mac or win, got linux/ });
+});
+
+test("the timer advances a playing demo in a visible tab and leaves a paused or hidden one where it is", () => {
+  assert.equal(advance(1, true, false), 2);
+  assert.equal(advance(STEP_COUNT - 1, true, false), 0);
+  assert.equal(advance(1, false, false), 1);
+  assert.equal(advance(1, true, true), 1);
 });

@@ -6,7 +6,7 @@
     "build:blog": "node scripts/build-blog.mjs",
     "dev": "npm run build:blog && wrangler dev",
     "deploy": "npm run build:blog && wrangler deploy",
-    "test": "node --test"
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",

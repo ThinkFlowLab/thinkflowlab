@@ -1,4 +1,4 @@
-import { INITIAL_STEP, nextStep, osView, viewAt } from "./demo-model.js";
+import { INITIAL_STEP, advance, osView, viewAt } from "./demo-model.js";
 
 const AUTO_MS = 3600;
 const root = document.querySelector(".th");
@@ -11,9 +11,11 @@ const combos = [...root.querySelectorAll("[data-mac]")];
 
 let step = INITIAL_STEP;
 let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timer;
 
 function render() {
   const view = viewAt(step, auto);
+  root.dataset.tone = view.tone;
   for (const [name, value] of Object.entries(view.vars)) root.style.setProperty(name, value);
   for (const [name, value] of Object.entries(view.text)) part(name).textContent = value;
   for (const [name, value] of Object.entries(view.hidden)) part(name).toggleAttribute("hidden", value);
@@ -38,14 +40,19 @@ chips.forEach((chip, index) => {
 });
 autoButton.addEventListener("click", () => {
   auto = !auto;
+  restartTimer();
   render();
 });
 for (const button of osButtons) button.addEventListener("click", () => showKeys(button.dataset.os));
 
-setInterval(() => {
-  if (!auto || document.hidden) return;
-  step = nextStep(step);
-  render();
-}, AUTO_MS);
+// Starting again on Play gives the first frame its full time.
+function restartTimer() {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    step = advance(step, auto, document.hidden);
+    render();
+  }, AUTO_MS);
+}
 
+restartTimer();
 render();

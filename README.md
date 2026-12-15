@@ -69,9 +69,9 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 
 ### openSkydive
 
-Edit `public/openskydive/index.html`. Colours are CSS variables on the `.th` rule at the top of the page's stylesheet. The page loads its fonts from Google Fonts.
+Edit `public/openskydive/index.html`. The sky sections take their colours from CSS variables on the `.th` rule at the top of the page's stylesheet. The demo screen and the light section at the bottom use literal colours. The page loads its fonts from Google Fonts.
 
-The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's glow colour, pill text, mascot pose, cursor position and step states. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the model's tests in `tests/`.
+The hero demo shows one task at four moments: Thinking, Working, Confirm and Done. `public/openskydive/assets/demo-model.js` defines each moment's tone, pill text, mascot pose, cursor position and step states. The stylesheet maps each tone to a glow colour. `public/openskydive/assets/demo.js` writes those values into the page and moves to the next moment every 3.6 seconds. Under `prefers-reduced-motion` the demo starts paused. `npm test` runs the model's tests in `tests/`.
 
 ## Contributing a blog post
 

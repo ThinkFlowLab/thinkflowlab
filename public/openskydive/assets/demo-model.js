@@ -1,13 +1,11 @@
 // The hero demo's frames: one task shown at four moments.
 
-const RING = { working: "#9bd8ff", needsYou: "#ffc566", done: "#8be6a8" };
-
 // `finished` counts the task's steps that are complete; the next one is current.
 const FRAMES = [
-  { name: "Thinking", tone: "working", pill: "Thinking", meta: "", pose: "left", cursor: { x: 50, y: 62 }, finished: 0, thinking: true, confirm: false, mailOpen: false, caption: "You said or typed the task. The agent reads the app before its first step." },
-  { name: "Working", tone: "working", pill: "Clicking Export", meta: "Step 2 of 4", pose: "laptop", cursor: { x: 59.6, y: 23.4 }, finished: 1, thinking: false, confirm: false, mailOpen: false, caption: "The edge of the screen glows blue while the agent works. The pill names the current step." },
-  { name: "Confirm", tone: "needsYou", pill: "Send this report to Mara?", meta: "", pose: "hop", cursor: { x: 62.6, y: 84.6 }, finished: 3, thinking: false, confirm: true, mailOpen: true, caption: "Amber means the agent needs you. The agent waits for Allow or Skip before it sends." },
-  { name: "Done", tone: "done", pill: "Done", meta: "Report sent to Mara", pose: "happy", cursor: { x: 78, y: 74 }, finished: 4, thinking: false, confirm: false, mailOpen: true, caption: "Green means finished. The panel has a box for a follow-up." },
+  { tone: "working", pill: "Thinking", meta: "", pose: "left", cursor: { x: 50, y: 62 }, finished: 0, thinking: true, confirm: false, mailOpen: false, caption: "You said or typed the task. The agent reads the app before its first step." },
+  { tone: "working", pill: "Clicking Export", meta: "Step 2 of 4", pose: "laptop", cursor: { x: 59.6, y: 23.4 }, finished: 1, thinking: false, confirm: false, mailOpen: false, caption: "The edge of the screen glows blue while the agent works. The pill names the current step." },
+  { tone: "needsYou", pill: "Send this report to Mara?", meta: "", pose: "hop", cursor: { x: 62.6, y: 84.6 }, finished: 3, thinking: false, confirm: true, mailOpen: true, caption: "Amber means the agent needs you. The agent waits for Allow or Skip before it sends." },
+  { tone: "done", pill: "Done", meta: "Report sent to Mara", pose: "happy", cursor: { x: 78, y: 74 }, finished: 4, thinking: false, confirm: false, mailOpen: true, caption: "Green means finished. The panel has a box for a follow-up." },
 ];
 
 const TASK_STEPS = 4;
@@ -28,10 +26,9 @@ function stepState(index, finished) {
 }
 
 export function frameAt(step) {
-  const { tone, finished, ...frame } = FRAMES[checked(step)];
+  const { finished, ...frame } = FRAMES[checked(step)];
   return {
     ...frame,
-    ring: RING[tone],
     steps: Array.from({ length: TASK_STEPS }, (_, index) => stepState(index, finished)),
   };
 }
@@ -40,11 +37,17 @@ export function nextStep(step) {
   return (checked(step) + 1) % STEP_COUNT;
 }
 
-// Everything the page shows for one frame, keyed by what the script writes: CSS variables, text and hidden flags.
+// The step after one timer tick: a paused demo or a hidden tab stays where it is.
+export function advance(step, auto, tabHidden) {
+  return auto && !tabHidden ? nextStep(step) : checked(step);
+}
+
+// Everything the page shows for one frame, keyed by what the script writes: tone, CSS variables, text and hidden flags.
 export function viewAt(step, auto) {
   const frame = frameAt(step);
   return {
-    vars: { "--ring": frame.ring, "--cx": `${frame.cursor.x}%`, "--cy": `${frame.cursor.y}%`, "--mail-op": frame.mailOpen ? "1" : "0" },
+    tone: frame.tone,
+    vars: { "--cx": `${frame.cursor.x}%`, "--cy": `${frame.cursor.y}%`, "--mail-op": frame.mailOpen ? "1" : "0" },
     text: { pill: frame.pill, meta: frame.meta, caption: frame.caption },
     hidden: { thinking: !frame.thinking, confirm: !frame.confirm, pause: !auto, play: auto },
     poseFile: `glide-${frame.pose}.svg`,
