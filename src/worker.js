@@ -5,6 +5,8 @@
 // service token kept as the worker's secrets on the host (ACCESS_CLIENT_ID,
 // ACCESS_CLIENT_SECRET), so the host's own hostname can stay closed to
 // everyone else.
+import { withRange } from "./range.js";
+
 const PROJECTS = {
   "nullius/docs": "https://nullius-docs.pages.dev",
 };
@@ -21,7 +23,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const project = projectOf(url.pathname);
-    if (!project) return env.ASSETS.fetch(request);
+    if (!project) return withRange(request, await env.ASSETS.fetch(request));
     if (url.pathname === `/${project.path}`) return Response.redirect(`${url.origin}/${project.path}/`, 301);
 
     const upstream = new URL(url.pathname + url.search, project.origin);
