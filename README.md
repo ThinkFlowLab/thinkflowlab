@@ -70,7 +70,8 @@ npm run dev
 
 ### Root landing page
 
-Edit `public/index.html` and `public/style.css`. The homepage loads its fonts from `public/nullius/assets/fonts.css`.
+Edit `public/index.html` and `public/home/home.css`. The homepage loads its fonts from `public/nullius/assets/fonts.css`.
+The blog and logo pages share `public/style.css`. See [the design guide](AGENTS.md) for new projects.
 
 ### Belle
 
