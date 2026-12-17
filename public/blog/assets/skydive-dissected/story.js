@@ -4,9 +4,9 @@
 
   // ponytail: indicative values, not a benchmark run; replace with the run's output before publishing.
   const RESULTS = {
-    run: "indicative, not measured", // "2027-01-12, MacBook Air M5, commit abc1234"
+    run: "indicative, not measured", // always a string: "indicative, ..." or the run, e.g. "2027-01-12, MacBook Air M5"
     wordToActionS: 0.33,    // deciding word to its action, median, seconds
-    firstActionS: 0.3,      // end of speech to first action after it, median, seconds
+    firstActionS: 0.33,     // end of speech to first action after it, median, seconds
     clicksPerMin: 312,      // correct clicks a minute on the grid test
     reactionMs: 186,        // screen change to click, mean
     clickAccuracyPct: 99.1, // clicks on target
@@ -49,9 +49,9 @@
     const early = RESULTS.wordToActionS === null ? [] : [DECIDING[0][0] + RESULTS.wordToActionS];
     return {
       name: "openSkydive v3",
-      note: RESULTS.run === null ? "measured" : RESULTS.run,
+      note: RESULTS.run,
       seeBand: [0, CLOCK_SECONDS],
-      act: early.concat([start], seq(start + 60 / pace, CLOCK_SECONDS, 60 / pace))
+      [INDICATIVE ? "hollow" : "act"]: early.concat([start], seq(start + 60 / pace, CLOCK_SECONDS, 60 / pace))
     };
   }
 
@@ -157,8 +157,10 @@
   }
 
   /* A chart with every row visible and no playback. */
-  function staticClock(host) {
-    const keys = host.dataset.keys.split(",");
+  function staticClock(root) {
+    const keys = root.dataset.keys.split(",");
+    const host = root.querySelector(".sd-clock");
+    if (!host) throw new Error("A [data-sd-clock] figure needs a .sd-clock child");
     const draw = () => {
       host.innerHTML = clockSvg(host.clientWidth, keys);
       showRows(host, keys, null);
@@ -263,7 +265,7 @@
         { label: "You", sub: "audio, as it arrives", type: "wave", tone: "voice", spans: SAY },
         { label: "Words", sub: "live transcript, word by word", type: "ticks", tone: "voice", times: [0.25, 0.6, 0.9, 1.3, 1.5, 2, 5.25, 5.5, 5.8] },
         { label: "Agent voice", sub: "the live model talks", type: "wave", tone: "speak", spans: [[2.3, 3.2, "“Archiving them”"], [6.1, 7, "“Skipping that one”"]] },
-        { label: "Actions", sub: "indicative timing", type: "dots", tone: "act", times: [0.95].concat(seq(2.33, 4.95, 0.2), seq(6.13, 10, 0.2)) }
+        { label: "Actions", sub: "indicative timing", type: "dots", tone: "act", times: [0.93].concat(seq(2.33, 4.95, 0.2), seq(6.13, 10, 0.2)) }
       ],
       cols: [
         [{ id: "ears", tone: "io", k: "Ears", title: "Voice detector and live transcript", text: "On your machine. Turns audio into words as they arrive, and tells the gate the moment you start talking.", on: [[0, 2], [5, 5.8]] }],
@@ -274,14 +276,14 @@
         ],
         [
           { id: "gate", tone: "code", k: "One gate", title: "Arbiter and authorizer", text: "Every action passes here. It stops the hands when you speak and asks before risky steps.", on: [[0.9, 1], [2.3, 5.05], [6.1, 10]] },
-          { id: "driver", tone: "code", k: "openJiuwen driver", title: "Clicks and types", text: "macOS, Windows and Linux.", on: [[0.95, 1.1], [2.33, 4.95], [6.13, 10]] }
+          { id: "driver", tone: "code", k: "openJiuwen driver", title: "Clicks and types", text: "macOS, Windows and Linux.", on: [[0.93, 1.1], [2.33, 4.95], [6.13, 10]] }
         ]
       ],
       links: ["words as they arrive", "steps"],
       captions: [
         [0, "You say “Open Mail, archive the newsletters”. Ears on your machine turn the audio into words as they arrive."],
         [0.6, "“Mail” decides the first step. The small model picks it from the words so far."],
-        [0.95, "Mail opens 0.35 s after the word, while you are still speaking. Opening an app can be undone, so it may run early."],
+        [0.93, "Mail opens 0.33 s after the word, while you are still speaking. Opening an app can be undone, so it may run early."],
         [2, "“newsletters” decides the archive step. The fast layer found the targets while you talked."],
         [2.33, "Archiving starts 0.33 s after you stop, then about 300 clicks a minute."],
         [2.6, "The live model says what is happening. The clicks never wait for it."],
@@ -370,7 +372,7 @@
 
   function flowHtml(spec) {
     const box = (b) =>
-      `<div class="sd-box sd-box-${b.tone}" data-id="${b.id}"><div class="sd-box-k">${esc(b.k)}${b.tag ? `<span class="sd-tag${b.tag === "not built" ? " sd-tag-open" : ""}">${esc(b.tag)}</span>` : ""}</div><div class="sd-box-t">${esc(b.title)}</div><div class="sd-box-x">${esc(b.text)}</div></div>`;
+      `<div class="sd-box sd-box-${b.tone}" data-id="${b.id}"><div class="sd-box-k">${esc(b.k)}</div><div class="sd-box-t">${esc(b.title)}</div><div class="sd-box-x">${esc(b.text)}</div></div>`;
     return spec.cols
       .map((col, i) => `<div class="sd-col">${col.map(box).join("")}</div>${i < spec.links.length ? `<div class="sd-link"><span>${esc(spec.links[i])}</span></div>` : ""}`)
       .join("");
