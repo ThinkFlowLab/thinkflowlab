@@ -104,3 +104,86 @@ test("withRange leaves a range request for a text asset untouched", async () => 
   const page = new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
   assert.equal(await withRange(get("bytes=0-1"), page), page);
 });
+
+// A 1000-byte video in ten 100-byte chunks that records how many bytes the handler pulls.
+function streamedAsset() {
+  const read = { bytes: 0 };
+  let next = 0;
+  const body = new ReadableStream({
+    pull(controller) {
+      if (next === 10) return controller.close();
+      const chunk = Uint8Array.from({ length: 100 }, (_, i) => (next * 100 + i) % 256);
+      next += 1;
+      read.bytes += chunk.byteLength;
+      controller.enqueue(chunk);
+    },
+  }, { highWaterMark: 0 });
+  const response = new Response(body, { status: 200, headers: { "content-type": "video/mp4", "content-length": "1000" } });
+  return { response, read };
+}
+
+const expected = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => (start + i) % 256);
+
+test("withRange stops reading a sized asset once the range ends", async () => {
+  const { response: original, read } = streamedAsset();
+  const response = await withRange(get("bytes=0-149"), original);
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("content-range"), "bytes 0-149/1000");
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(0, 149));
+  assert.ok(read.bytes <= 200, `read ${read.bytes} of 1000 bytes for a 150-byte range`);
+});
+
+test("withRange slices a range that starts and ends inside chunks", async () => {
+  const { response: original } = streamedAsset();
+  const response = await withRange(get("bytes=250-449"), original);
+  assert.equal(response.headers.get("content-length"), "200");
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(250, 449));
+});
+
+test("withRange answers a suffix range on a sized asset with its last bytes", async () => {
+  const { response: original } = streamedAsset();
+  const response = await withRange(get("bytes=-50"), original);
+  assert.equal(response.headers.get("content-range"), "bytes 950-999/1000");
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(950, 999));
+});
+
+test("withRange answers an unsatisfiable range on a sized asset without reading it", async () => {
+  const { response: original, read } = streamedAsset();
+  const response = await withRange(get("bytes=1000-"), original);
+  assert.equal(response.status, 416);
+  assert.equal(response.headers.get("content-range"), "bytes */1000");
+  assert.equal(read.bytes, 0);
+});
+
+test("withRange answers a range on an empty sized asset with 416", async () => {
+  const empty = new Response(null, { status: 200, headers: { "content-type": "video/mp4", "content-length": "0" } });
+  const response = await withRange(get("bytes=0-"), empty);
+  assert.equal(response.status, 416);
+  assert.equal(response.headers.get("content-range"), "bytes */0");
+});
+
+test("withRange stops reading the asset when the client cancels the range", async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    pull(controller) { controller.enqueue(new Uint8Array(100)); },
+    cancel() { cancelled = true; },
+  }, { highWaterMark: 0 });
+  const original = new Response(body, { status: 200, headers: { "content-type": "video/mp4", "content-length": "1000" } });
+  const response = await withRange(get("bytes=0-899"), original);
+  const reader = response.body.getReader();
+  await reader.read();
+  await reader.cancel();
+  assert.equal(cancelled, true);
+});
+
+test("withRange ends the range when the asset is shorter than its Content-Length", async () => {
+  const short = new Response(new Uint8Array(300), { status: 200, headers: { "content-type": "video/mp4", "content-length": "1000" } });
+  const response = await withRange(get("bytes=200-499"), short);
+  assert.equal((await response.arrayBuffer()).byteLength, 100);
+});
+
+test("withRange includes the first byte of the next chunk when the range ends there", async () => {
+  const { response: original } = streamedAsset();
+  const response = await withRange(get("bytes=0-100"), original);
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(0, 100));
+});
