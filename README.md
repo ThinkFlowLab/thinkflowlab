@@ -1,6 +1,16 @@
+[![ThinkFlow Lab](public/brand/social/banner.png)](https://thinkflowlab.ai/brand/)
+
 # thinkflowlab.ai
 
 The landing page and domain router for **ThinkFlow Lab**. A single Cloudflare Worker (`src/worker.js`) serves static pages from `public/` and proxies each hosted project under its path on `thinkflowlab.ai`, keeping the address bar on the main domain.
+
+## ThinkFlow Lab logos
+
+[Browse the logos](https://thinkflowlab.ai/brand/) or [download the complete ZIP](https://thinkflowlab.ai/brand/thinkflowlab.zip).
+The [source directory](public/brand/) includes SVG and PNG logos, icons and social previews.
+After editing an asset, rebuild the archive from `public/brand/` with
+`find marks lockups social web -type f ! -name '.*' | LC_ALL=C sort | zip -X -FS thinkflowlab.zip -@`.
+Keep the root favicon and touch icon copies in sync with `public/brand/web/`.
 
 ## Projects
 

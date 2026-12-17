@@ -10,6 +10,10 @@ const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "content", "blog");
 const OUT_DIR = path.join(ROOT, "public", "blog");
 const SITE_ORIGIN = "https://thinkflowlab.ai";
+const LAB_HOME = '<a class="brand" href="/"><img src="/brand/marks/thinkflowlab.svg" width="32" height="32" alt="">ThinkFlow Lab</a>';
+const LAB_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="${SITE_ORIGIN}/brand/social/og.png">`;
 const INCLUDE_DRAFTS = process.argv.includes("--drafts");
 const PRESERVED_ENTRIES = new Set(["blog.css", "assets"]);
 
@@ -230,7 +234,7 @@ function renderIndexPage(posts) {
 <meta property="og:title" content="Blog — ThinkFlow Lab">
 <meta property="og:description" content="Engineering notes, benchmark deep dives, and project updates from ThinkFlow Lab.">
 <meta property="og:url" content="${SITE_ORIGIN}/blog/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${LAB_ICONS}
 <link rel="alternate" type="application/rss+xml" title="ThinkFlow Lab Blog" href="/blog/rss.xml">
 <link rel="stylesheet" href="/nullius/assets/fonts.css">
 <link rel="stylesheet" href="/style.css">
@@ -239,7 +243,7 @@ function renderIndexPage(posts) {
 <body>
 <div class="page">
 <header class="blog-header">
-  <a class="brand" href="/">ThinkFlow Lab</a>
+  ${LAB_HOME}
   <nav class="header-nav" aria-label="Primary">
     <a href="/blog/rss.xml">RSS</a>
     <a href="https://github.com/thinkflowlab">GitHub</a>
@@ -315,7 +319,7 @@ function renderPostPage(post, prevPost, nextPost) {
 <meta property="og:url" content="${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/">
 <meta property="article:published_time" content="${post.date.iso}">
 <link rel="canonical" href="${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${LAB_ICONS}
 <link rel="alternate" type="application/rss+xml" title="ThinkFlow Lab Blog" href="/blog/rss.xml">
 <link rel="stylesheet" href="/nullius/assets/fonts.css">
 <link rel="stylesheet" href="/style.css">
@@ -325,7 +329,7 @@ ${katexCss}
 <body>
 <div class="page">
 <header class="blog-header">
-  <a class="brand" href="/">ThinkFlow Lab</a>
+  ${LAB_HOME}
   <nav class="header-nav" aria-label="Primary">
     <a href="/blog/">← All posts</a>
     <a href="https://github.com/thinkflowlab">GitHub</a>
