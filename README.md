@@ -1,4 +1,9 @@
-[![ThinkFlow Lab](public/brand/social/banner.png)](https://thinkflowlab.ai/brand/)
+<a href="https://thinkflowlab.ai/brand/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/social/banner-on-dark.png">
+    <img alt="ThinkFlow Lab logo downloads" src="public/brand/social/banner.png">
+  </picture>
+</a>
 
 # thinkflowlab.ai
 
