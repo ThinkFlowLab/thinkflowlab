@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ThinkFlow Lab</title>
-<meta name="description" content="Tools for working with AI agents. Explore openSkydive, an agent that uses your apps while you watch, Belle, an AI coworker for a team's chat, and Nullius, one standard for benchmarks, agents and capabilities.">
+<meta name="description" content="Explore ThinkFlow Lab’s open-source AI agents for desktop apps, team chat and video editing. Find tools to test agents and improve their prompts.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://thinkflowlab.ai/brand/social/og.png">
@@ -14,92 +14,116 @@
 <link rel="stylesheet" href="/nullius/assets/fonts.css">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body id="top" class="home">
 <div class="page">
-<header>
-<img class="lab-mark" src="/brand/marks/thinkflowlab.svg" alt="ThinkFlow Lab" width="48" height="48">
-<a href="/blog/"><span>Blog</span></a>
-<a href="https://github.com/thinkflowlab"><svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<header class="site-nav">
+<img src="/brand/marks/thinkflowlab.svg" alt="ThinkFlow Lab" width="44" height="44">
+<nav aria-label="Project categories">
+<a href="#assistants">Assistants</a>
+<a href="#teams">Teams</a>
+<a href="#creative">Creative</a>
+<a href="#research">Research</a>
+<a href="#evaluation">Evaluation</a>
+</nav>
+<a href="/blog/">Blog</a>
+<a href="https://github.com/ThinkFlowLab" aria-label="ThinkFlow Lab on GitHub"><svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> GitHub</a>
 </header>
 <main>
 <section class="hero">
 <h1>ThinkFlow<br>Lab.</h1>
-<p>We build tools for working with AI agents.</p>
+<p>We build open-source AI agents and tools for people who use, develop and evaluate them.</p>
 </section>
 <section aria-labelledby="projects-title">
-<div class="projects-label">
-<h2 id="projects-title">Projects</h2>
-<span>2026</span>
-</div>
-<article class="row">
+<div class="projects-label"><h2 id="projects-title">Projects</h2><span>2026</span></div>
+<div id="assistants" class="category">
+<h3>Personal assistants</h3>
 <div>
-<h3>
-<svg class="project-logo" viewBox="0 0 64 64" aria-hidden="true">
-<circle cx="27" cy="27" r="19" fill="none" stroke="currentColor" stroke-width="6"/>
-<circle cx="27" cy="27" r="6" fill="currentColor"/>
-<path d="M37 37L60 43Q51 46.5 48.5 49Q46 51.5 45.5 57L37 37Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-</svg>
-<span>openSkydive</span>
-</h3>
-</div>
-<div class="description">
-<p>Talk to your computer and watch the work get done. Open source, for macOS, Windows and Linux, with any model.</p>
-<div class="links">
-<a href="/openskydive/">Explore openSkydive ↗</a>
-<a href="https://github.com/thinkflowlab/openSkydive"><svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<div class="project">
+<h4><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="27" cy="27" r="6" fill="currentColor"/><path d="M37 37L60 43Q51 46.5 48.5 49Q46 51.5 45.5 57L37 37Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg> openSkydive</h4>
+<p>Tell an agent what to do by voice or text. Watch it work in your desktop apps.</p>
+<div class="project-links">
+<a href="/openskydive/" aria-label="openSkydive website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/openSkydive" aria-label="openSkydive on GitHub">GitHub ↗</a>
 </div>
 </div>
-</article>
-<article class="row">
+<div class="project">
+<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></svg>OpenVoice</h4>
+<p>Dictate into any app. OpenVoice can add punctuation or translate your text.</p>
+<div class="project-links">
+<a href="https://thinkflowlab.github.io/OpenVoice/" aria-label="OpenVoice website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/OpenVoice" aria-label="OpenVoice on GitHub">GitHub ↗</a>
+</div>
+</div>
+</div>
+</div>
+<div id="teams" class="category">
+<h3>Team collaboration</h3>
 <div>
-<h3>
-<svg class="project-logo" viewBox="2 3 60 56" aria-hidden="true">
-<mask id="belle-eyes"><rect width="64" height="64" fill="#fff"/><circle cx="23.6" cy="35.5" r="5.9"/><circle cx="40.4" cy="35.5" r="5.9"/></mask>
-<g fill="currentColor">
-<rect x="6" y="47" width="52" height="8.5" rx="4"/>
-<path d="M10 44C10 26 20 18.5 32 18.5C44 18.5 54 26 54 44Z" mask="url(#belle-eyes)"/>
-<rect x="29" y="11" width="6" height="8.5"/>
-<rect x="23" y="6" width="18" height="7.5" rx="3.75"/>
-</g>
-</svg>
-<span>Belle</span>
-</h3>
-</div>
-<div class="description">
-<p>An AI coworker for a team's chat. It stays quiet until it can help, serves the whole team, and respects who can see what.</p>
-<div class="links">
-<a href="/belle/">Explore Belle ↗</a>
-<a href="https://github.com/thinkflowlab/belle"><svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<div class="project">
+<h4><svg viewBox="2 3 60 56" aria-hidden="true"><mask id="belle-eyes"><rect width="64" height="64" fill="#fff"/><circle cx="23.6" cy="35.5" r="5.9"/><circle cx="40.4" cy="35.5" r="5.9"/></mask><g fill="currentColor"><rect x="6" y="47" width="52" height="8.5" rx="4"/><path d="M10 44C10 26 20 18.5 32 18.5C44 18.5 54 26 54 44Z" mask="url(#belle-eyes)"/><rect x="29" y="11" width="6" height="8.5"/><rect x="23" y="6" width="18" height="7.5" rx="3.75"/></g></svg> Belle</h4>
+<p>Ask questions in team chat and get summaries of articles your teammates share.</p>
+<div class="project-links">
+<a href="/belle/" aria-label="Belle website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/belle" aria-label="Belle on GitHub">GitHub ↗</a>
 </div>
 </div>
-</article>
-<article class="row">
+<div class="project">
+<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></svg>FlyBot</h4>
+<p>Host a workspace where people and agents can chat and share their work.</p>
+<div class="project-links">
+<a href="https://github.com/ThinkFlowLab/FlyBot" aria-label="FlyBot on GitHub">GitHub ↗</a>
+</div>
+</div>
+</div>
+</div>
+<div id="creative" class="category">
+<h3>Creative tools</h3>
+<div class="project">
+<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 0L2 6l18-4 1 4Zm4-5 3 3m3-4 3 3"/></svg>OpenDirector</h4>
+<p>Generate clips with an agent. Choose your takes and edit the timeline before you export a video.</p>
+<div class="project-links">
+<a href="https://thinkflowlab.github.io/OpenDirector/en/" aria-label="OpenDirector website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/OpenDirector" aria-label="OpenDirector on GitHub">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div id="research" class="category">
+<h3>Agent research</h3>
 <div>
-<h3>
-<svg class="project-logo" viewBox="0 0 64 64" aria-hidden="true">
-<circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="7"/>
-<path d="M15 49L49 15" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-</svg>
-<span>Nullius</span>
-</h3>
-</div>
-<div class="description">
-<p>Bring benchmarks, agents and capabilities into one standard. Run them, and trace every score back to its evidence.</p>
-<div class="links">
-<a href="/nullius/">Explore Nullius ↗</a>
-<a href="https://github.com/thinkflowlab/nullius"><svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+<div class="project">
+<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14 9 8l4 4 8-9M4 20v-2m5 2v-6m5 6v-4m5 4v-9"/></svg>AgentDescent</h4>
+<p>Use your examples to test and refine an agent’s prompts and skills.</p>
+<div class="project-links">
+<a href="https://thinkflowlab.github.io/agentdescent/" aria-label="AgentDescent website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/agentdescent" aria-label="AgentDescent on GitHub">GitHub ↗</a>
 </div>
 </div>
-</article>
-</section>
-<section class="upcoming" aria-labelledby="upcoming-title">
-<h2 id="upcoming-title" class="coming-note">More projects are coming!</h2>
+<div class="project">
+<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M3 12q9-12 18 0-9 12-18 0Z"/><circle cx="12" cy="12" r="2"/></svg>system1-agents</h4>
+<p>Try agents that navigate browsers, play games or control robots.</p>
+<div class="project-links">
+<a href="https://github.com/ThinkFlowLab/system1-agents" aria-label="system1-agents on GitHub">GitHub ↗</a>
+</div>
+</div>
+</div>
+</div>
+<div id="evaluation" class="category">
+<h3>Evaluation</h3>
+<div class="project">
+<h4><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="7"/><path d="M15 49L49 15" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg> Nullius</h4>
+<p>Run agent benchmarks on your machines. Trace each score back to the evidence from the run.</p>
+<div class="project-links">
+<a href="/nullius/" aria-label="Nullius website">Website ↗</a>
+<a href="https://github.com/ThinkFlowLab/nullius" aria-label="Nullius on GitHub">GitHub ↗</a>
+</div>
+</div>
+</div>
 </section>
 </main>
 <footer>
-<span>ThinkFlow Lab</span>
-<a href="/brand/">Logo downloads</a>
-<span>Software for running and evaluating agents.</span>
+<a href="#top">Back to top ↑</a>
+<a href="/brand/">Logo downloads ↗</a>
+<a href="https://github.com/orgs/ThinkFlowLab/repositories">All repositories ↗</a>
 </footer>
 </div>
 </body>
