@@ -1,0 +1,29 @@
+# openSkydive
+
+> openSkydive is a free, open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Say or type a task, and an agent clicks and types through your apps to do it. It works with any model, including one that runs on your own computer.
+
+openSkydive is an independent ThinkFlow Lab project under the Apache-2.0 license. It is not affiliated with OpenAI. It needs no account. You pay only the model provider you pick; a model on your own computer through Ollama or LM Studio costs nothing.
+
+## Get started
+
+- [Website](https://thinkflowlab.ai/openskydive/): demos, how a task runs, features, shortcuts and questions.
+- [Downloads](https://github.com/ThinkFlowLab/openSkydive/releases/latest): a disk image for Macs with Apple silicon on macOS 14 or later, a setup program for Windows x64, and a .deb package for Linux x64 with an X11 session. The installers are not signed yet.
+- [Quick start](https://github.com/ThinkFlowLab/openSkydive#quick-start): install, grant the permissions, paste a model key, then press Option+Space on macOS or Ctrl+Shift+Space on Windows and Linux. Esc twice stops a task.
+- [Source code](https://github.com/ThinkFlowLab/openSkydive)
+
+## What it does
+
+- Voice or text: speak while the bar is open, or type.
+- Three modes: Act does the task, Dry run shows each step and clicks nothing, Guide shows you each step to do yourself.
+- It tries to ask before sending, deleting or paying. This check misses some risky steps. "Ask before every click or keystroke" makes every changing step wait.
+- Any model: OpenRouter, Anthropic, OpenAI, Google, Ollama, LM Studio or any OpenAI-compatible server.
+- Private mode: the agent sees and acts in one app you pick.
+- MCP server: Claude Code, Codex, Cursor and other MCP clients can start tasks that show in the overlay. It is off until you turn it on.
+
+## Reference
+
+- [Models and keys](https://github.com/ThinkFlowLab/openSkydive#models)
+- [Use it from other agents (MCP)](https://github.com/ThinkFlowLab/openSkydive#use-it-from-other-agents-mcp)
+- [What leaves your computer](https://github.com/ThinkFlowLab/openSkydive#what-leaves-your-computer)
+- [Frequently asked questions](https://thinkflowlab.ai/openskydive/#faq)
+- [License](https://github.com/ThinkFlowLab/openSkydive/blob/main/LICENSE)
