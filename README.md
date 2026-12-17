@@ -21,11 +21,14 @@ Keep the root favicon and touch icon copies in sync with `public/brand/web/`.
 
 | Project | Description | Links |
 | --- | --- | --- |
-| **Belle** | An AI coworker for a team's chat that stays quiet until it can help, serves the whole team, and respects who can see what. | [Page](https://thinkflowlab.ai/belle/) · [GitHub](https://github.com/ThinkFlowLab/belle) |
-| **Nullius** | One standard for benchmarks, agents, and capabilities—run them and trace every score back to its evidence. | [Page](https://thinkflowlab.ai/nullius/) · [Docs](https://thinkflowlab.ai/nullius/docs/) · [GitHub](https://github.com/ThinkFlowLab/nullius) |
-| **openSkydive** | A glass overlay for macOS, Windows and Linux. Say or type a task. An agent does it in your apps while you watch. | [Page](https://thinkflowlab.ai/openskydive/) · [GitHub](https://github.com/ThinkFlowLab/openSkydive) |
-| **OpenDirector** | Make videos with your AI agent—an agent-native workflow for video creation, powered by vLLM-Omni. | [Site](https://thinkflowlab.github.io/OpenDirector/en/) · [GitHub](https://github.com/ThinkFlowLab/OpenDirector) |
-| **OpenVoice** | Open-source, local-first voice input method and agent-native voice personal assistant, powered by vLLM / vLLM-Omni. | [GitHub](https://github.com/ThinkFlowLab/OpenVoice) |
+| **openSkydive** | Control desktop apps by voice or text. | [Website](https://thinkflowlab.ai/openskydive/) · [GitHub](https://github.com/ThinkFlowLab/openSkydive) |
+| **OpenVoice** | Dictate into any app. | [Website](https://thinkflowlab.github.io/OpenVoice/) · [GitHub](https://github.com/ThinkFlowLab/OpenVoice) |
+| **Belle** | Ask questions in team chat. | [Website](https://thinkflowlab.ai/belle/) · [GitHub](https://github.com/ThinkFlowLab/belle) |
+| **FlyBot** | Host a shared workspace for people and agents. | [GitHub](https://github.com/ThinkFlowLab/FlyBot) |
+| **OpenDirector** | Generate and edit video clips. | [Website](https://thinkflowlab.github.io/OpenDirector/en/) · [GitHub](https://github.com/ThinkFlowLab/OpenDirector) |
+| **AgentDescent** | Test changes to prompts and skills. | [Website](https://thinkflowlab.github.io/agentdescent/) · [GitHub](https://github.com/ThinkFlowLab/agentdescent) |
+| **system1-agents** | Try agents for browsers, games and robots. | [GitHub](https://github.com/ThinkFlowLab/system1-agents) |
+| **Nullius** | Run benchmarks and inspect the evidence behind each score. | [Website](https://thinkflowlab.ai/nullius/) · [GitHub](https://github.com/ThinkFlowLab/nullius) · [Docs](https://thinkflowlab.ai/nullius/docs/) |
 
 ## Routing
 
