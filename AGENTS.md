@@ -26,7 +26,10 @@ toward a school of fish among stars and small planets. Give each project a disti
 
 Start with a pale wash that fades into white at the top. Use translucent cyan, cobalt and
 violet strokes to suggest movement. Let a few shapes become recognizable halfway down.
-Concentrate the darkest ink, fine lines and realistic light in the lower right.
+Apply the transition to the entire scene. Paint distant peaks and trees with broad,
+translucent strokes. Let the dome fade into the sky on one side and give the lower
+walls sharper edges. Reserve the darkest ink and finest detail for the nearest
+branches and rocks in the lower right.
 In the fish motif, taper the silhouettes like the banner artwork. Keep faces and scales
 out of the upper sky. Check that the transition remains visible at phone size.
 
