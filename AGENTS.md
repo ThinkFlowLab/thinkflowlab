@@ -2,7 +2,7 @@
 
 Use this direction for new project listings and project landing pages in this repository.
 Before drawing or coding, open the [desktop](mockups/project-style/desktop.webp) and
-[phone](mockups/project-style/phone.webp) references. They show the design proposal.
+[phone](mockups/project-style/phone.webp) references. They show the homepage.
 Check current project names, links and behavior in [the homepage](public/index.html)
 and the project's documentation. Preserve existing project pages outside the requested scope.
 
@@ -30,8 +30,9 @@ Apply the transition to the entire scene. Paint distant peaks and trees with bro
 translucent strokes. Let the dome fade into the sky on one side and give the lower
 walls sharper edges. Reserve the darkest ink and finest detail for the nearest
 branches and rocks in the lower right.
-In the fish motif, taper the silhouettes like the banner artwork. Keep faces and scales
-out of the upper sky. Check that the transition remains visible at phone size.
+
+Use fine ribbons of light at the bend in the sky. Let the fish take shape near the telescope.
+Check that the transition remains visible at phone size.
 
 ## Project cards
 
