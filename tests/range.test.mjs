@@ -187,3 +187,18 @@ test("withRange includes the first byte of the next chunk when the range ends th
   const response = await withRange(get("bytes=0-100"), original);
   assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(0, 100));
 });
+
+test("withRange sends no empty chunk when the range starts on a chunk edge", async () => {
+  const { response: original } = streamedAsset();
+  const response = await withRange(get("bytes=100-149"), original);
+  const reader = response.body.getReader();
+  const sizes = [];
+  for (let part = await reader.read(); !part.done; part = await reader.read()) sizes.push(part.value.byteLength);
+  assert.deepEqual(sizes, [50]);
+});
+
+test("withRange reads the size from the body when Content-Length is not a byte count", async () => {
+  const odd = new Response(BODY, { status: 200, headers: { "content-type": "video/mp4", "content-length": "-1" } });
+  const response = await withRange(get("bytes=0-1"), odd);
+  assert.equal(response.headers.get("content-range"), "bytes 0-1/10");
+});

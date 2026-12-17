@@ -19,8 +19,8 @@ function isMedia(response) {
 
 // The asset's size and a stream of its bytes. Assets from the static-asset binding carry Content-Length.
 async function sized(response) {
-  const length = Number(response.headers.get("content-length"));
-  if (response.headers.has("content-length") && Number.isSafeInteger(length) && length >= 0) return { size: length, body: response.body };
+  const length = response.headers.get("content-length");
+  if (/^\d+$/.test(String(length))) return { size: Number(length), body: response.body };
   // ponytail: an asset with no Content-Length is read whole to learn its size; serve media from R2 if one ever lacks it.
   const buffer = await response.arrayBuffer();
   return { size: buffer.byteLength, body: new Response(buffer).body };
@@ -48,7 +48,7 @@ export function slice(body, start, end) {
     cancel(reason) {
       return reader.cancel(reason);
     },
-  }, { highWaterMark: 0 });
+  });
 }
 
 // A range is read only on a GET for a whole media asset whose If-Range, if any, names this version.
