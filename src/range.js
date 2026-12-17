@@ -20,7 +20,7 @@ function isMedia(response) {
 // The asset's size and a stream of its bytes. Assets from the static-asset binding carry Content-Length.
 async function sized(response) {
   const length = response.headers.get("content-length");
-  if (/^\d+$/.test(String(length))) return { size: Number(length), body: response.body };
+  if (/^\d+$/.test(String(length))) return { size: Number(length), body: response.body === null ? new Response(new Uint8Array(0)).body : response.body };
   // ponytail: an asset with no Content-Length is read whole to learn its size; serve media from R2 if one ever lacks it.
   const buffer = await response.arrayBuffer();
   return { size: buffer.byteLength, body: new Response(buffer).body };
@@ -28,7 +28,7 @@ async function sized(response) {
 
 // The bytes from start to end of a stream, which stops reading once end has passed.
 // ponytail: bytes before start are still read and dropped (streamed, not held); a ranged R2 read skips them.
-export function slice(body, start, end) {
+function slice(body, start, end) {
   const reader = body.getReader();
   let offset = 0;
   return new ReadableStream({
@@ -38,8 +38,9 @@ export function slice(body, start, end) {
         if (done) return controller.close();
         const from = offset;
         offset += value.byteLength;
-        if (offset <= start) continue;
-        controller.enqueue(value.subarray(Math.max(0, start - from), Math.min(value.byteLength, end + 1 - from)));
+        const part = value.subarray(Math.max(0, start - from), Math.min(value.byteLength, end + 1 - from));
+        if (part.byteLength === 0) continue;
+        controller.enqueue(part);
         return;
       }
       await reader.cancel();
@@ -58,6 +59,11 @@ function rangeApplies(request, response) {
   return ifRange === null || ifRange === response.headers.get("etag");
 }
 
+// Workers send a JS stream chunked with no Content-Length unless it passes through FixedLengthStream.
+function withLength(body, length) {
+  return typeof FixedLengthStream === "function" ? body.pipeThrough(new FixedLengthStream(length)) : body;
+}
+
 export async function withRange(request, response) {
   if (!rangeApplies(request, response)) return response;
   const header = request.headers.get("range");
@@ -65,14 +71,15 @@ export async function withRange(request, response) {
   const headers = new Headers(response.headers);
   headers.set("accept-ranges", "bytes");
   const range = byteRange(header, size);
-  if (range === null) return new Response(body, { status: 200, headers });
+  if (range === null) return new Response(withLength(body, size), { status: 200, headers });
   if (range === UNSATISFIABLE) {
-    if (body) await body.cancel();
+    await body.cancel();
     headers.set("content-range", `bytes */${size}`);
     headers.delete("content-length");
     return new Response(null, { status: 416, headers });
   }
   headers.set("content-range", `bytes ${range.start}-${range.end}/${size}`);
-  headers.set("content-length", String(range.end - range.start + 1));
-  return new Response(slice(body, range.start, range.end), { status: 206, headers });
+  const length = range.end - range.start + 1;
+  headers.set("content-length", String(length));
+  return new Response(withLength(slice(body, range.start, range.end), length), { status: 206, headers });
 }

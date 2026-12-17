@@ -202,3 +202,47 @@ test("withRange reads the size from the body when Content-Length is not a byte c
   const response = await withRange(get("bytes=0-1"), odd);
   assert.equal(response.headers.get("content-range"), "bytes 0-1/10");
 });
+
+test("withRange releases the asset once the range has been read", async () => {
+  let cancelled = false;
+  let next = 0;
+  const body = new ReadableStream({
+    pull(controller) { controller.enqueue(new Uint8Array(100).fill(next++)); },
+    cancel() { cancelled = true; },
+  });
+  const original = new Response(body, { status: 200, headers: { "content-type": "video/mp4", "content-length": "1000" } });
+  const response = await withRange(get("bytes=0-149"), original);
+  assert.equal((await response.arrayBuffer()).byteLength, 150);
+  assert.equal(cancelled, true);
+});
+
+test("withRange drops an empty chunk from the asset inside the range", async () => {
+  const parts = [new Uint8Array([0, 1]), new Uint8Array(0), new Uint8Array([2, 3])];
+  const body = new ReadableStream({ pull(controller) { parts.length ? controller.enqueue(parts.shift()) : controller.close(); } });
+  const original = new Response(body, { status: 200, headers: { "content-type": "video/mp4", "content-length": "4" } });
+  const reader = (await withRange(get("bytes=0-3"), original)).body.getReader();
+  const sizes = [];
+  for (let part = await reader.read(); !part.done; part = await reader.read()) sizes.push(part.value.byteLength);
+  assert.deepEqual(sizes, [2, 2]);
+});
+
+test("withRange gives the runtime the range's length when it offers FixedLengthStream", async (t) => {
+  const lengths = [];
+  globalThis.FixedLengthStream = class extends TransformStream { constructor(n) { super(); lengths.push(n); } };
+  t.after(() => { delete globalThis.FixedLengthStream; });
+  const { response: original } = streamedAsset();
+  const response = await withRange(get("bytes=10-59"), original);
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected(10, 59));
+  assert.deepEqual(lengths, [50]);
+});
+
+test("withRange sends an empty asset whole through FixedLengthStream for a header it does not read", async (t) => {
+  const lengths = [];
+  globalThis.FixedLengthStream = class extends TransformStream { constructor(n) { super(); lengths.push(n); } };
+  t.after(() => { delete globalThis.FixedLengthStream; });
+  const empty = new Response(null, { status: 200, headers: { "content-type": "video/mp4", "content-length": "0" } });
+  const response = await withRange(get("bytes=0-1,4-5"), empty);
+  assert.equal(response.status, 200);
+  assert.equal((await response.arrayBuffer()).byteLength, 0);
+  assert.deepEqual(lengths, [0]);
+});
