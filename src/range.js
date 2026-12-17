@@ -17,23 +17,69 @@ function isMedia(response) {
   return /^(video|audio)\//.test(String(response.headers.get("content-type")));
 }
 
-// ponytail: reads the whole asset into memory per range request, fine for clips under 1 MB; stream a slice if assets grow past a few MB.
-export async function withRange(request, response) {
-  const header = request.headers.get("range");
-  if (!header || request.method !== "GET" || response.status !== 200 || !isMedia(response)) return response;
+// The asset's size and a stream of its bytes. Assets from the static-asset binding carry Content-Length.
+async function sized(response) {
+  const length = response.headers.get("content-length");
+  if (/^\d+$/.test(String(length))) return { size: Number(length), body: response.body === null ? new Response(new Uint8Array(0)).body : response.body };
+  // ponytail: an asset with no Content-Length is read whole to learn its size; serve media from R2 if one ever lacks it.
+  const buffer = await response.arrayBuffer();
+  return { size: buffer.byteLength, body: new Response(buffer).body };
+}
+
+// The bytes from start to end of a stream, which stops reading once end has passed.
+// ponytail: bytes before start are still read and dropped (streamed, not held); a ranged R2 read skips them.
+function slice(body, start, end) {
+  const reader = body.getReader();
+  let offset = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      while (offset <= end) {
+        const { done, value } = await reader.read();
+        if (done) return controller.close();
+        const from = offset;
+        offset += value.byteLength;
+        const part = value.subarray(Math.max(0, start - from), Math.min(value.byteLength, end + 1 - from));
+        if (part.byteLength === 0) continue;
+        controller.enqueue(part);
+        return;
+      }
+      await reader.cancel();
+      controller.close();
+    },
+    cancel(reason) {
+      return reader.cancel(reason);
+    },
+  });
+}
+
+// A range is read only on a GET for a whole media asset whose If-Range, if any, names this version.
+function rangeApplies(request, response) {
+  if (!request.headers.get("range") || request.method !== "GET" || response.status !== 200 || !isMedia(response)) return false;
   const ifRange = request.headers.get("if-range");
-  if (ifRange !== null && ifRange !== response.headers.get("etag")) return response;
-  const body = await response.arrayBuffer();
+  return ifRange === null || ifRange === response.headers.get("etag");
+}
+
+// Workers send a JS stream chunked with no Content-Length unless it passes through FixedLengthStream.
+function withLength(body, length) {
+  return typeof FixedLengthStream === "function" ? body.pipeThrough(new FixedLengthStream(length)) : body;
+}
+
+export async function withRange(request, response) {
+  if (!rangeApplies(request, response)) return response;
+  const header = request.headers.get("range");
+  const { size, body } = await sized(response);
   const headers = new Headers(response.headers);
   headers.set("accept-ranges", "bytes");
-  const range = byteRange(header, body.byteLength);
-  if (range === null) return new Response(body, { status: 200, headers });
+  const range = byteRange(header, size);
+  if (range === null) return new Response(withLength(body, size), { status: 200, headers });
   if (range === UNSATISFIABLE) {
-    headers.set("content-range", `bytes */${body.byteLength}`);
+    await body.cancel();
+    headers.set("content-range", `bytes */${size}`);
     headers.delete("content-length");
     return new Response(null, { status: 416, headers });
   }
-  headers.set("content-range", `bytes ${range.start}-${range.end}/${body.byteLength}`);
-  headers.set("content-length", String(range.end - range.start + 1));
-  return new Response(body.slice(range.start, range.end + 1), { status: 206, headers });
+  headers.set("content-range", `bytes ${range.start}-${range.end}/${size}`);
+  const length = range.end - range.start + 1;
+  headers.set("content-length", String(length));
+  return new Response(withLength(slice(body, range.start, range.end), length), { status: 206, headers });
 }
