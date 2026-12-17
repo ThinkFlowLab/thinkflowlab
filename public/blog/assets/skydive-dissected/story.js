@@ -265,7 +265,7 @@
         { label: "You", sub: "audio, as it arrives", type: "wave", tone: "voice", spans: SAY },
         { label: "Words", sub: "live transcript, word by word", type: "ticks", tone: "voice", times: [0.25, 0.6, 0.9, 1.3, 1.5, 2, 5.25, 5.5, 5.8] },
         { label: "Agent voice", sub: "the live model talks", type: "wave", tone: "speak", spans: [[2.3, 3.2, "“Archiving them”"], [6.1, 7, "“Skipping that one”"]] },
-        { label: "Actions", sub: "indicative timing", type: "dots", tone: "act", times: [0.93].concat(seq(2.33, 4.95, 0.2), seq(6.13, 10, 0.2)) }
+        { label: "Actions", sub: "indicative timing", type: "dots", tone: "act", hollow: INDICATIVE, times: [0.93].concat(seq(2.33, 4.95, 0.2), seq(6.13, 10, 0.2)) }
       ],
       cols: [
         [{ id: "ears", tone: "io", k: "Ears", title: "Voice detector and live transcript", text: "On your machine. Turns audio into words as they arrive, and tells the gate the moment you start talking.", on: [[0, 2], [5, 5.8]] }],
