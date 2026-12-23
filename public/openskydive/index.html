@@ -217,6 +217,16 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 @keyframes seq{0%,24%{opacity:1}25%,100%{opacity:.38} }
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)} }
 @keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)} }
+#download-help{margin-top:24px;padding:clamp(16px,4vw,32px);border:1px solid var(--land-line);border-radius:22px;background:var(--land-card);overflow-wrap:anywhere;scroll-margin-top:24px}
+#download-title{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.03em;margin:0}
+#download-help p{margin:12px 0;color:var(--land-mut)}
+#download-help a,#download-help button{display:inline-flex;min-height:44px;align-items:center}
+#star-request:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border-top:1px solid var(--land-line);padding-top:12px}
+#star-request button{font:inherit;background:transparent;color:var(--land-mut);border:0;cursor:pointer}
+#star-request button:hover{text-decoration:underline}
+#star-count:not(:empty){border-left:1px solid currentColor;margin-left:10px;padding-left:10px;font-variant-numeric:tabular-nums}
+.dl .lift{min-width:0;overflow-wrap:anywhere}
+.dl [data-installer]{box-sizing:border-box;max-width:100%;text-align:center;justify-content:center}
 .dl{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.dl{grid-template-columns:1fr} }
 .cta-tx{max-width:640px}
@@ -254,7 +264,7 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 <a href="#compare" style="color:var(--mut); display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 10px">Compare</a>
 <a href="#built" style="color:var(--mut); display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 10px">Architecture</a>
 <a href="/blog/" style="color:var(--mut); display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 10px">Blog</a>
-<a href="https://github.com/ThinkFlowLab/openSkydive" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--inv); color:var(--inv-tx); text-decoration: none; font-weight: 500">GitHub</a>
+<a href="https://github.com/ThinkFlowLab/openSkydive" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--inv); color:var(--inv-tx); text-decoration: none; font-weight: 500" data-star><span aria-hidden="true">☆&nbsp;</span>Star on GitHub<span id="star-count"></span></a>
 </nav>
 </header>
 
@@ -618,25 +628,37 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-acc); letter-spacing: 0.08em">INSTALL</div>
 <h2 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; max-width: 20ch">openSkydive has installers for macOS, Windows and Linux.</h2>
 <p style="margin: 20px 0 0; max-width: 60ch; color: var(--land-mut); font-size: 19px">Each installer includes the agent. The first run asks for a model key and, on macOS, two permissions. It skips any you already have.</p>
+<section id="download-help" aria-labelledby="download-title" hidden>
+<h3 id="download-title" tabindex="-1">Your download is starting</h3>
+<p><span id="installer"></span> · <a id="retry">Try again</a></p>
+<p>Before opening the installer, <a href="https://github.com/ThinkFlowLab/openSkydive#download">verify the download</a>.</p>
+<p id="install-step"></p>
+<div id="star-request">
+<span>Enjoying openSkydive?</span>
+<a data-star href="https://github.com/ThinkFlowLab/openSkydive" target="_blank" rel="noopener">☆ Star on GitHub</a>
+<button type="button">Already starred</button>
+<button type="button">Hide</button>
+</div>
+</section>
 <div class="dl" style="margin-top: 40px">
 <div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">MACOS</div>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Mac app</h3>
-<a href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-macOS.dmg" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: nowrap">Download for macOS</a>
+<a data-installer href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-macOS.dmg" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: normal">Download for macOS</a>
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-mut)">openSkydive-macOS.dmg</div>
 <p style="margin: 0; font-size: 15px; color: var(--land-mut)">A disk image for macOS 14 or later on Apple silicon. The build is unsigned: the first time, open it, then choose Open Anyway in System Settings, Privacy &amp; Security.</p>
 </div>
 <div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">WINDOWS</div>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Windows installer</h3>
-<a href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-Windows-setup.exe" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: nowrap">Download for Windows</a>
+<a data-installer href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-Windows-setup.exe" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: normal">Download for Windows</a>
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-mut)">openSkydive-Windows-setup.exe</div>
 <p style="margin: 0; font-size: 15px; color: var(--land-mut)">A setup .exe for Windows x64. The installer is unsigned, and SmartScreen warns the first time: choose More info, then Run anyway.</p>
 </div>
 <div class="lift" style="border-radius: 22px; background: var(--land-card); border: 1px solid var(--land-line); padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--land-acc)">LINUX</div>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Linux package</h3>
-<a href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-Linux.deb" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: nowrap">Download for Linux</a>
+<a data-installer href="https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/openSkydive-Linux.deb" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--land-dark); color: #ffffff; text-decoration: none; font-weight: 600; white-space: normal">Download for Linux</a>
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--land-mut)">openSkydive-Linux.deb</div>
 <p style="margin: 0; font-size: 15px; color: var(--land-mut)">A .deb for x86_64 Debian or Ubuntu whose python3 is 3.11 to 3.14, such as Ubuntu 24.04, in an X11 session. Wayland is not supported yet.</p>
 </div>
@@ -700,6 +722,10 @@ details .pm{transition:transform .3s}details[open] .pm{transform:rotate(45deg)}
 </div>
 
 </div>
+<script type="module">
+import { setupDownloads } from "/openskydive/assets/download.js";
+setupDownloads(document, window);
+</script>
 <script type="module" src="/openskydive/assets/demo.js"></script>
 </body>
 </html>
