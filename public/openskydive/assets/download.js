@@ -7,11 +7,14 @@ const steps = {
 
 function setupRequest(page, host) {
   const request = page.querySelector("#star-request");
-  try {
-    request.hidden = host.localStorage.getItem(key) === "yes";
-  } catch (error) {
-    request.hidden = true;
-    console.warn("Could not read the star request preference", error);
+  function checkDismissal() {
+    if (request.hidden) return;
+    try {
+      request.hidden = host.localStorage.getItem(key) === "yes";
+    } catch (error) {
+      request.hidden = true;
+      console.warn("Could not read the star request preference", error);
+    }
   }
   function dismiss() {
     request.hidden = true;
@@ -24,6 +27,7 @@ function setupRequest(page, host) {
   for (const control of page.querySelectorAll("[data-star], #star-request button")) {
     control.addEventListener("click", dismiss);
   }
+  return checkDismissal;
 }
 
 async function showCount(page) {
@@ -36,6 +40,7 @@ async function showCount(page) {
 }
 
 export function setupDownloads(page, host) {
+  const checkDismissal = setupRequest(page, host);
   const help = page.querySelector("#download-help");
   for (const installer of page.querySelectorAll("[data-installer]")) {
     installer.addEventListener("click", (event) => {
@@ -44,11 +49,11 @@ export function setupDownloads(page, host) {
       page.querySelector("#installer").textContent = filename;
       page.querySelector("#install-step").textContent = steps[filename.split(".").pop()];
       page.querySelector("#retry").href = installer.href;
+      checkDismissal();
       help.hidden = false;
       page.querySelector("#download-title").focus({ preventScroll: true });
       help.scrollIntoView({ block: "start" });
     });
   }
-  setupRequest(page, host);
   showCount(page);
 }
