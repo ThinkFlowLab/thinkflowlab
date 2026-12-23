@@ -19,9 +19,29 @@ function projectOf(pathname) {
   return best;
 }
 
+async function starCount() {
+  try {
+    const response = await fetch("https://api.github.com/repos/ThinkFlowLab/openSkydive", {
+      headers: { "User-Agent": "ThinkFlowLab-website" },
+      cf: { cacheEverything: true, cacheTtl: 900 },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (response.ok) {
+      const { stargazers_count: count } = await response.json();
+      if (Number.isSafeInteger(count) && count >= 0) {
+        return Response.json(count, { headers: { "Cache-Control": "public, max-age=900" } });
+      }
+    }
+  } catch (error) {
+    console.warn("Could not read the openSkydive star count", error);
+  }
+  return new Response(null, { status: 503 });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/openskydive/stars" && request.method === "GET") return starCount();
     const project = projectOf(url.pathname);
     if (!project) return withRange(request, await env.ASSETS.fetch(request));
     if (url.pathname === `/${project.path}`) return Response.redirect(`${url.origin}/${project.path}/`, 301);
