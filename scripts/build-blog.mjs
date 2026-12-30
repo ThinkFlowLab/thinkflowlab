@@ -66,6 +66,12 @@ function parseDate(raw, filePath) {
   return { dateObj: d, iso, formatted, rfc822: d.toUTCString() };
 }
 
+function readSwitch(data, name, file) {
+  const value = data[name] ?? false;
+  if (typeof value !== "boolean") throw new Error(`"${name}" must be true or false in ${file}`);
+  return value;
+}
+
 function parseAuthors(raw) {
   if (!raw) return [{ name: "ThinkFlow Lab", url: "https://github.com/thinkflowlab" }];
   const list = Array.isArray(raw) ? raw : [raw];
@@ -430,7 +436,7 @@ async function main() {
     const raw = await fs.readFile(filePath, "utf8");
     const { data, content } = matter(raw);
 
-    const isDraft = Boolean(data.draft);
+    const isDraft = readSwitch(data, "draft", file);
     if (isDraft && !INCLUDE_DRAFTS) continue;
 
     if (!data.title) throw new Error(`Missing required front matter "title" in ${file}`);
@@ -526,7 +532,7 @@ async function main() {
       tags,
       math,
       draft: isDraft,
-      unlisted: Boolean(data.unlisted),
+      unlisted: readSwitch(data, "unlisted", file),
       readingTime,
       headings,
       html,

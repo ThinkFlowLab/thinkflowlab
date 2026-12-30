@@ -107,6 +107,7 @@ h1 em { color: var(--accent); }
 .ws-h .path { margin-left: 10px; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-h .note { flex: none; color: var(--faint); font-weight: 400; }
 .ws-h .st { margin-left: auto; font: 500 11px var(--mono); color: var(--ok); display: inline-flex; align-items: center; gap: 6px; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.8); opacity: .5; } }
 .ws-h .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: pulse 1.4s ease-in-out infinite; }
 .ws-b { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 420px; }
 .ws-l { border-right: 1px solid var(--border); position: relative; }

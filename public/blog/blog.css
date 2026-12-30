@@ -50,6 +50,7 @@
 /* Article text */
 .prose{color:#23273a;font-size:18px;line-height:1.65}
 .prose p,.prose ul,.prose ol,.prose blockquote,.prose pre,.prose table,.prose figure{margin:0 0 22px}
+.prose p,.prose li{overflow-wrap:anywhere}
 .prose h2,.prose h3,.prose h4{color:var(--ink);scroll-margin-top:32px;text-wrap:balance}
 .prose h2{margin:56px 0 14px;font-size:40px;line-height:1.12}
 .prose h3{margin:36px 0 8px;font-size:21px;font-weight:500;line-height:1.3}
