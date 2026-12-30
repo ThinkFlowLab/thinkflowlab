@@ -70,8 +70,9 @@ npm run dev
 
 ### Root landing page
 
-Edit `public/index.html` and `public/home/home.css`. The homepage loads its fonts from `public/nullius/assets/fonts.css`.
-The blog and logo pages share `public/style.css`. See [the design guide](AGENTS.md) for new projects.
+Edit `public/index.html` and `public/home/home.css`. Each project has a transparent engraving in `public/home/art/`.
+The homepage, the blog and the logo page share the colours, type, header and footer in `public/style.css` and the fonts in `public/nullius/assets/fonts.css`. See [the design guide](AGENTS.md) for new projects.
+The groups keep the ids `assistants`, `teams`, `creative`, `research` and `evaluation`, because other pages may link to them. `npm test` checks these ids and every internal link on the homepage, the blog and the logo page.
 
 ### Belle
 
@@ -101,7 +102,7 @@ The Demos section plays four clips, `public/openskydive/assets/demo-*.mp4`, each
 Blog posts are Markdown files in `content/blog/` compiled into `public/blog/` by `npm run build:blog` (run automatically by `npm run dev` and `npm run deploy`).
 
 1. Copy `content/blog/_template.md` to `content/blog/YYYY-MM-DD-<slug>.md`.
-2. Fill in the YAML front matter (`title`, `date`, `authors`, `tags`, `summary`, optional `math: true`) and set `draft: false` when ready to publish.
+2. Fill in the YAML front matter (`title`, `date`, `authors`, `tags`, `summary`, optional `math: true` and `unlisted: true`) and set `draft: false` when ready to publish.
 3. Place images or diagrams in `public/blog/assets/<slug>/` and reference them as `/blog/assets/<slug>/<file>`.
 4. Preview locally with `npm run dev` and inspect `/blog/` and `/blog/<slug>/`.
 5. Commit only your Markdown file and image assets—generated HTML and RSS under `public/blog/` are gitignored and built on deploy.
