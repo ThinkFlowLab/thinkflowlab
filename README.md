@@ -77,6 +77,7 @@ The groups keep the ids `assistants`, `teams`, `creative`, `research` and `evalu
 ### Belle
 
 `public/belle/index.html` is a single self-contained file; copy the updated build here to update `/belle/`.
+The header's lab link, the start buttons, the bell's position and the timing of the first example were edited in this file. Carry them into Belle's page source before copying a new build here.
 
 ### Nullius
 
@@ -84,8 +85,8 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 
 - **Self-contained page & facts sync:** `public/nullius/index.html` does not load scripts from `public/nullius/assets/`. Agent, benchmark, and port names, versions, and pins in its figures are copied from `public/nullius/assets/product-facts.js`—update both together.
 - **Catalogue accuracy:** `public/nullius/assets/facts.js` records the exact Nullius `main` commit behind its catalogue, conformance records, compatibility matrix, and judge choices. Update these together from the bundled definitions and `standard.match.fit` (never personal overlays). Exclude example agents from counts, keep dataset coverage distinct from catalogue size, and keep illustrative run numbers labelled in the footer. Check commit and release status before adopting changes from open PRs; check the docs host commit separately.
-- **Layout, motion, and fonts:** Normal scrolling page only—do not add wheel interception or scroll snapping. Each figure sits in a fixed-size box so animation never shifts layout. The hero canvas pauses when off-screen or in a hidden tab, and renders a single still frame under `prefers-reduced-motion`. Fonts load from Fontshare and Google Fonts (not `assets/fonts/`).
-- **Light and dark themes:** The nav toggle persists the choice in `localStorage` under `theme` (defaulting to system preference). Define every colour as a token once per appearance at the top of the stylesheet; the hero canvas reads `--ad-*` tokens and redraws on theme change, so never hardcode colour literals in CSS rules or canvas code.
+- **Layout, motion, and fonts:** Normal scrolling page only—do not add wheel interception or scroll snapping. Each figure sits in a fixed-size box so animation never shifts layout. The opening shows four captures of the Nullius app from `public/nullius/assets/app/`, each in light and dark and in a wide and a phone size. Take all sixteen again when the app's look changes, and update the version in their captions and in the footer. Fonts load from `public/nullius/assets/fonts.css`.
+- **Light and dark themes:** The nav toggle persists the choice in `localStorage` under `theme` (defaulting to system preference). Define every colour as a token once per appearance at the top of the stylesheet. Never hardcode colour literals in CSS rules.
 
 ### openSkydive
 
