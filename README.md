@@ -70,12 +70,14 @@ npm run dev
 
 ### Root landing page
 
-Edit `public/index.html` and `public/home/home.css`. The homepage loads its fonts from `public/nullius/assets/fonts.css`.
-The blog and logo pages share `public/style.css`. See [the design guide](AGENTS.md) for new projects.
+Edit `public/index.html` and `public/home/home.css`. Each project has a transparent engraving in `public/home/art/`.
+The homepage, the blog and the logo page share the colours, type, header and footer in `public/style.css` and the fonts in `public/nullius/assets/fonts.css`. See [the design guide](AGENTS.md) for new projects.
+The groups keep the ids `assistants`, `teams`, `creative`, `research` and `evaluation`, because other pages may link to them. `npm test` checks these ids and every internal link on the homepage, the blog and the logo page.
 
 ### Belle
 
 `public/belle/index.html` is a single self-contained file; copy the updated build here to update `/belle/`.
+The header's lab link, the start buttons, the bell's position and the timing of the first example were edited in this file. Carry them into Belle's page source before copying a new build here.
 
 ### Nullius
 
@@ -83,8 +85,8 @@ Edit the Nullius landing page in `public/nullius/index.html` (its documentation 
 
 - **Self-contained page & facts sync:** `public/nullius/index.html` does not load scripts from `public/nullius/assets/`. Agent, benchmark, and port names, versions, and pins in its figures are copied from `public/nullius/assets/product-facts.js`—update both together.
 - **Catalogue accuracy:** `public/nullius/assets/facts.js` records the exact Nullius `main` commit behind its catalogue, conformance records, compatibility matrix, and judge choices. Update these together from the bundled definitions and `standard.match.fit` (never personal overlays). Exclude example agents from counts, keep dataset coverage distinct from catalogue size, and keep illustrative run numbers labelled in the footer. Check commit and release status before adopting changes from open PRs; check the docs host commit separately.
-- **Layout, motion, and fonts:** Normal scrolling page only—do not add wheel interception or scroll snapping. Each figure sits in a fixed-size box so animation never shifts layout. The hero canvas pauses when off-screen or in a hidden tab, and renders a single still frame under `prefers-reduced-motion`. Fonts load from Fontshare and Google Fonts (not `assets/fonts/`).
-- **Light and dark themes:** The nav toggle persists the choice in `localStorage` under `theme` (defaulting to system preference). Define every colour as a token once per appearance at the top of the stylesheet; the hero canvas reads `--ad-*` tokens and redraws on theme change, so never hardcode colour literals in CSS rules or canvas code.
+- **Layout, motion, and fonts:** Normal scrolling page only—do not add wheel interception or scroll snapping. Each figure sits in a fixed-size box so animation never shifts layout. The opening shows four captures of the Nullius app from `public/nullius/assets/app/`, each in light and dark and in a wide and a phone size. Take all sixteen again when the app's look changes, and update the version in their captions and in the footer. Fonts load from `public/nullius/assets/fonts.css`.
+- **Light and dark themes:** The nav toggle persists the choice in `localStorage` under `theme` (defaulting to system preference). Define every colour as a token once per appearance at the top of the stylesheet. Never hardcode colour literals in CSS rules.
 
 ### openSkydive
 
@@ -101,7 +103,7 @@ The Demos section plays four clips, `public/openskydive/assets/demo-*.mp4`, each
 Blog posts are Markdown files in `content/blog/` compiled into `public/blog/` by `npm run build:blog` (run automatically by `npm run dev` and `npm run deploy`).
 
 1. Copy `content/blog/_template.md` to `content/blog/YYYY-MM-DD-<slug>.md`.
-2. Fill in the YAML front matter (`title`, `date`, `authors`, `tags`, `summary`, optional `math: true`) and set `draft: false` when ready to publish.
+2. Fill in the YAML front matter (`title`, `date`, `authors`, `tags`, `summary`, optional `math: true` and `unlisted: true`) and set `draft: false` when ready to publish.
 3. Place images or diagrams in `public/blog/assets/<slug>/` and reference them as `/blog/assets/<slug>/<file>`.
 4. Preview locally with `npm run dev` and inspect `/blog/` and `/blog/<slug>/`.
 5. Commit only your Markdown file and image assets—generated HTML and RSS under `public/blog/` are gitignored and built on deploy.

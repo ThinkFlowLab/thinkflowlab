@@ -10,10 +10,8 @@ const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "content", "blog");
 const OUT_DIR = path.join(ROOT, "public", "blog");
 const SITE_ORIGIN = "https://thinkflowlab.ai";
-const LAB_HOME = '<a class="brand" href="/"><img src="/brand/marks/thinkflowlab.svg" width="32" height="32" alt="">ThinkFlow Lab</a>';
-const LAB_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:image" content="${SITE_ORIGIN}/brand/social/og.png">`;
+const ORG_URL = "https://github.com/ThinkFlowLab";
+const WRITING_GUIDE = "/blog/blog-template/";
 const INCLUDE_DRAFTS = process.argv.includes("--drafts");
 const PRESERVED_ENTRIES = new Set(["blog.css", "assets"]);
 
@@ -66,6 +64,12 @@ function parseDate(raw, filePath) {
     timeZone: "UTC",
   }).format(d);
   return { dateObj: d, iso, formatted, rfc822: d.toUTCString() };
+}
+
+function readSwitch(data, name, file) {
+  const value = data[name] ?? false;
+  if (typeof value !== "boolean") throw new Error(`"${name}" must be true or false in ${file}`);
+  return value;
 }
 
 function parseAuthors(raw) {
@@ -159,211 +163,196 @@ async function cleanGeneratedOutput() {
   );
 }
 
-function renderIndexPage(posts) {
-  const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort((a, b) => a.localeCompare(b));
-  const tagBarHtml =
-    allTags.length > 0
-      ? `<div class="tag-bar" role="group" aria-label="Filter posts by tag">
-  <button type="button" class="tag-filter active" data-tag="all">All</button>
-  ${allTags
-    .map(
-      (tag) =>
-        `<button type="button" class="tag-filter" data-tag="${escapeHtml(tag.toLowerCase())}">${escapeHtml(tag)}</button>`
-    )
-    .join("\n  ")}
-</div>`
-      : "";
+const EXTERNAL = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>';
 
-  const rowsHtml =
-    posts.length > 0
-      ? posts
-          .map((post) => {
-            const tagsAttr = post.tags.map((t) => t.toLowerCase()).join(",");
-            const tagsHtml = post.tags
-              .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-              .join("");
-            const draftBadge = post.draft ? `<span class="tag">Draft</span>` : "";
-            return `<article class="row post-row" data-tags="${escapeHtml(tagsAttr)}">
-  <div class="post-meta">
-    <time datetime="${post.date.iso}">${escapeHtml(post.date.formatted)}</time>
-    <div class="post-tags">${draftBadge}${tagsHtml}</div>
-  </div>
-  <div class="description">
-    <h3 class="post-title"><a href="/blog/${encodeURIComponent(post.slug)}/">${escapeHtml(post.title)}</a></h3>
-    <p>${escapeHtml(post.summary)}</p>
-    <div class="post-byline">${renderAuthorsHtml(post.authors, false)} · ${post.readingTime} min read</div>
-  </div>
-</article>`;
-          })
-          .join("\n")
-      : `<p class="coming-note">No posts published yet.</p>`;
-
-  const filterScript =
-    allTags.length > 0
-      ? `<script>
-(() => {
-  const buttons = document.querySelectorAll(".tag-filter");
-  const rows = document.querySelectorAll(".post-row");
-  const countEl = document.getElementById("post-count");
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tag = btn.dataset.tag;
-      buttons.forEach((b) => b.classList.toggle("active", b === btn));
-      let visible = 0;
-      rows.forEach((row) => {
-        const tags = (row.dataset.tags || "").split(",").filter(Boolean);
-        const show = tag === "all" || tags.includes(tag);
-        row.hidden = !show;
-        if (show) visible++;
-      });
-      if (countEl) countEl.textContent = visible === 1 ? "1 post" : visible + " posts";
-    });
-  });
-})();
-</script>`
-      : "";
-
+function renderPage({ title, description, url, ogType, head, main, script }) {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog — ThinkFlow Lab</title>
-<meta name="description" content="Engineering notes, benchmark deep dives, and project updates from ThinkFlow Lab.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Blog — ThinkFlow Lab">
-<meta property="og:description" content="Engineering notes, benchmark deep dives, and project updates from ThinkFlow Lab.">
-<meta property="og:url" content="${SITE_ORIGIN}/blog/">
-${LAB_ICONS}
+<title>${escapeHtml(title)} | ThinkFlow Lab</title>
+<meta name="description" content="${escapeHtml(description)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(description)}">
+<meta property="og:url" content="${url}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="${SITE_ORIGIN}/brand/social/og.png">
 <link rel="alternate" type="application/rss+xml" title="ThinkFlow Lab Blog" href="/blog/rss.xml">
 <link rel="stylesheet" href="/nullius/assets/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog/blog.css">
+${head}
 </head>
 <body>
-<div class="page">
-<header class="blog-header">
-  ${LAB_HOME}
-  <nav class="header-nav" aria-label="Primary">
-    <a href="/blog/rss.xml">RSS</a>
-    <a href="https://github.com/thinkflowlab">GitHub</a>
+<header class="site-header">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/"><img src="/brand/marks/thinkflowlab.svg" alt="" width="40" height="40">ThinkFlow Lab</a>
+    <a href="/#projects">Projects</a>
+    <a href="/blog/" aria-current="page">Blog</a>
+    <a class="wide" href="${ORG_URL}">GitHub</a>
   </nav>
 </header>
 <main>
-  <section class="blog-hero">
-    <h1>Blog.</h1>
-    <p>Engineering notes, benchmark deep dives, and updates from ThinkFlow Lab.</p>
-  </section>
-  <section aria-labelledby="posts-title">
-    <div class="projects-label">
-      <h2 id="posts-title">All posts</h2>
-      <span id="post-count">${posts.length === 1 ? "1 post" : `${posts.length} posts`}</span>
-    </div>
-    ${tagBarHtml}
-    ${rowsHtml}
-  </section>
-  <aside class="contribute-banner" aria-label="Contribute a blog post">
-    <p><strong>Want to write for the ThinkFlow Lab blog?</strong> Posts are plain Markdown files with YAML front matter in <code>content/blog/</code>. Copy the template, preview locally with <code>npm run dev</code>, and open a PR.</p>
-    <a href="https://github.com/thinkflowlab/thinkflowlab/blob/main/content/blog/README.md">How to contribute ↗</a>
-  </aside>
+${main}
 </main>
-<footer>
-  <span>ThinkFlow Lab</span>
-  <span><a href="/">Home</a> · <a href="/blog/rss.xml">RSS</a></span>
+<footer class="site-footer wrap">
+  <span>© 2026 ThinkFlow Lab</span>
+  <a href="/blog/rss.xml">RSS</a>
+  <a href="/brand/">Logo downloads</a>
+  <a href="https://github.com/orgs/ThinkFlowLab/repositories">All repositories ${EXTERNAL}</a>
 </footer>
-</div>
-${filterScript}
+${script}
 </body>
 </html>
 `;
 }
 
+const tagKey = (tag) => escapeHtml(tag.toLowerCase());
+
+function renderTagBar(posts) {
+  const tags = [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b));
+  if (posts.length < 2 || tags.length < 2) return "";
+  return `<div class="tag-bar" role="group" aria-label="Filter posts by tag">
+  <button type="button" data-tag="all" aria-pressed="true">All</button>
+  ${tags.map((tag) => `<button type="button" data-tag="${tagKey(tag)}" aria-pressed="false">${escapeHtml(tag)}</button>`).join("\n  ")}
+</div>`;
+}
+
+const TAG_FILTER_SCRIPT = `<script>
+(() => {
+  const buttons = document.querySelectorAll(".tag-bar button");
+  const rows = document.querySelectorAll(".post-row");
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    rows.forEach((row) => { row.hidden = button.dataset.tag !== "all" && !row.dataset.tags.split(",").includes(button.dataset.tag); });
+  }));
+})();
+</script>`;
+
+function renderPostRow(post) {
+  return `<article class="post-row" data-tags="${post.tags.map(tagKey).join(",")}">
+  <time datetime="${post.date.iso}">${escapeHtml(post.date.formatted)}</time>
+  <div>
+    <h2><a href="/blog/${encodeURIComponent(post.slug)}/">${escapeHtml(post.title)}</a>${post.draft ? ' <span class="badge">Draft</span>' : ""}</h2>
+    <p>${escapeHtml(post.summary)}</p>
+    <span class="meta">By ${renderAuthorsHtml(post.authors, false)}, ${post.readingTime} min read</span>
+  </div>
+</article>`;
+}
+
+const EMPTY_PANEL = `<section class="panel">
+  <h2>No notes published yet</h2>
+  <p>New notes will appear here and in the RSS feed. Until then, start with the projects.</p>
+  <div class="panel-actions">
+    <a class="main-button" href="/blog/rss.xml">Follow by RSS</a>
+    <a class="quiet" href="/#projects">See all projects</a>
+  </div>
+</section>`;
+
+const GUIDE_PANEL = `<section class="panel guide">
+  <svg class="guide-steps" viewBox="0 0 496 64" aria-hidden="true">
+    <rect width="144" height="64" rx="10"/><rect class="on" x="176" width="144" height="64" rx="10"/><rect x="352" width="144" height="64" rx="10"/>
+    <text x="72" y="37">content/blog/*.md</text><text class="on" x="248" y="37">build-blog.mjs</text><text x="424" y="37">public/blog/*</text>
+    <path d="M149 32h21m-6-5 6 5-6 5M325 32h21m-6-5 6 5-6 5"/>
+  </svg>
+  <h2><a href="${WRITING_GUIDE}">Write a note for this blog</a></h2>
+  <p>Posts are plain Markdown files. The template shows code, callouts, diagrams, tables and math, and lists the steps to open a pull request.</p>
+</section>`;
+
+function renderIndexPage(posts) {
+  const tagBar = renderTagBar(posts);
+  const list =
+    posts.length > 0
+      ? `<section class="wrap" aria-label="Posts">
+${tagBar}
+${posts.map(renderPostRow).join("\n")}
+</section>
+<div class="wrap panels">${GUIDE_PANEL}</div>`
+      : `<div class="wrap panels">${EMPTY_PANEL}${GUIDE_PANEL}</div>`;
+  return renderPage({
+    title: "Blog",
+    description: "Engineering notes, benchmark deep dives, and project updates from ThinkFlow Lab.",
+    url: `${SITE_ORIGIN}/blog/`,
+    ogType: "website",
+    head: "",
+    main: `<section class="page-top">
+  <div class="wrap">
+    <h1>Engineering notes<br><em>from the lab</em></h1>
+    <p class="lead">Benchmark deep dives and project updates from ThinkFlow Lab.</p>
+  </div>
+  <img class="fish" src="/brand/social/background.png" alt="" width="2160" height="720" loading="lazy">
+</section>
+${list}`,
+    script: tagBar ? TAG_FILTER_SCRIPT : "",
+  });
+}
+
+function renderToc(headings) {
+  if (headings.length < 3) return "";
+  return `<details open>
+    <summary>On this page</summary>
+    <ul>
+      ${headings.map((h) => `<li class="toc-h${h.depth}"><a href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`).join("\n      ")}
+    </ul>
+  </details>
+  <script>if (matchMedia("(max-width: 1100px)").matches) document.querySelector(".toc details").open = false;</script>`;
+}
+
+const TOC_SCRIPT = `<script>
+(() => {
+  const links = [...document.querySelectorAll(".toc li a")];
+  const headings = links.map((link) => document.getElementById(link.hash.slice(1)));
+  const mark = () => {
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? headings.length - 1 : headings.findLastIndex((heading) => heading.getBoundingClientRect().top < 140);
+    links.forEach((link, i) => { if (i === current) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>`;
+
 function renderPostPage(post, prevPost, nextPost) {
-  const tagsHtml = post.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-  const katexCss = post.math
-    ? `<link rel="stylesheet" href="/blog/vendor/katex/katex.min.css">`
-    : "";
-
-  const tocHtml =
-    post.headings.length >= 3
-      ? `<nav class="toc" aria-label="Table of contents">
-  <div class="toc-title">On this page</div>
-  <ul>
-    ${post.headings
-      .map(
-        (h) =>
-          `<li class="toc-h${h.depth}"><a href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`
-      )
-      .join("\n    ")}
-  </ul>
-</nav>`
-      : "";
-
-  const prevLink = prevPost
-    ? `<a href="/blog/${encodeURIComponent(prevPost.slug)}/">← ${escapeHtml(prevPost.title)}</a>`
-    : `<a href="/blog/">← All posts</a>`;
-  const nextLink = nextPost
-    ? `<a href="/blog/${encodeURIComponent(nextPost.slug)}/">${escapeHtml(nextPost.title)} →</a>`
-    : "";
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(post.title)} — ThinkFlow Lab</title>
-<meta name="description" content="${escapeHtml(post.summary)}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="${escapeHtml(post.title)}">
-<meta property="og:description" content="${escapeHtml(post.summary)}">
-<meta property="og:url" content="${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/">
-<meta property="article:published_time" content="${post.date.iso}">
-<link rel="canonical" href="${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/">
-${LAB_ICONS}
-<link rel="alternate" type="application/rss+xml" title="ThinkFlow Lab Blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="/nullius/assets/fonts.css">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/blog/blog.css">
-${katexCss}
-</head>
-<body>
-<div class="page">
-<header class="blog-header">
-  ${LAB_HOME}
-  <nav class="header-nav" aria-label="Primary">
-    <a href="/blog/">← All posts</a>
-    <a href="https://github.com/thinkflowlab">GitHub</a>
-  </nav>
-</header>
-<main class="article-shell">
-  <header class="article-header">
-    <div class="article-meta">
-      <time datetime="${post.date.iso}">${escapeHtml(post.date.formatted)}</time>
-      <span>·</span>
-      <span>${post.readingTime} min read</span>
-      ${tagsHtml}
-    </div>
+  const url = `${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/`;
+  const toc = renderToc(post.headings);
+  const head = [
+    `<meta property="article:published_time" content="${post.date.iso}">`,
+    post.unlisted ? `<meta name="robots" content="noindex">` : "",
+    post.math ? `<link rel="stylesheet" href="/blog/vendor/katex/katex.min.css">` : "",
+  ];
+  const postLink = (target, label) => `<a href="/blog/${encodeURIComponent(target.slug)}/">${label}: ${escapeHtml(target.title)}</a>`;
+  return renderPage({
+    title: post.title,
+    description: post.summary,
+    url,
+    ogType: "article",
+    head: head.filter(Boolean).join("\n"),
+    main: `<div class="wrap post">
+<nav class="toc" aria-label="Table of contents">
+  <a class="back" href="/blog/">All posts</a>
+  ${toc}
+</nav>
+<div class="post-main">
+  <div class="post-head">
+    <span class="meta"><time datetime="${post.date.iso}">${escapeHtml(post.date.formatted)}</time>, ${post.readingTime} min read, by ${renderAuthorsHtml(post.authors, true)}</span>
     <h1>${escapeHtml(post.title)}</h1>
-    <p class="article-summary">${escapeHtml(post.summary)}</p>
-    <div class="article-authors">By ${renderAuthorsHtml(post.authors, true)}</div>
-  </header>
-  ${tocHtml}
+    <p class="lead">${escapeHtml(post.summary)}</p>
+  </div>
   <article class="prose">
     ${post.html}
   </article>
   <nav class="article-footer" aria-label="Post navigation">
-    ${prevLink}
-    ${nextLink}
+    ${prevPost ? postLink(prevPost, "Previous") : `<a href="/blog/">All posts</a>`}
+    ${nextPost ? postLink(nextPost, "Next") : ""}
   </nav>
-</main>
-<footer>
-  <span>ThinkFlow Lab</span>
-  <span><a href="/blog/">Blog</a> · <a href="/blog/rss.xml">RSS</a></span>
-</footer>
 </div>
-</body>
-</html>
-`;
+</div>`,
+    script: toc ? TOC_SCRIPT : "",
+  });
 }
 
 function renderRss(posts) {
@@ -400,15 +389,29 @@ ${items}
 `;
 }
 
+/** Writes every page. Unlisted posts get a page and stay off the index, the feed and the post navigation. */
+async function writeBlog(posts) {
+  const listed = posts.filter((post) => !post.unlisted);
+  await cleanGeneratedOutput();
+  if (posts.some((post) => post.math)) await copyKatexAssets();
+  await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage(listed));
+  await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss(listed));
+  for (const post of posts) {
+    const at = listed.indexOf(post);
+    const [newer, older] = at < 0 ? [] : [listed[at - 1], listed[at + 1]];
+    const postDir = path.join(OUT_DIR, post.slug);
+    await fs.mkdir(postDir);
+    await fs.writeFile(path.join(postDir, "index.html"), renderPostPage(post, older, newer));
+  }
+}
+
 async function main() {
   let files = [];
   try {
     files = await fs.readdir(CONTENT_DIR);
   } catch (err) {
     if (err.code === "ENOENT") {
-      await cleanGeneratedOutput();
-      await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage([]));
-      await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss([]));
+      await writeBlog([]);
       console.log("Built blog: 0 posts");
       return;
     }
@@ -433,7 +436,7 @@ async function main() {
     const raw = await fs.readFile(filePath, "utf8");
     const { data, content } = matter(raw);
 
-    const isDraft = Boolean(data.draft);
+    const isDraft = readSwitch(data, "draft", file);
     if (isDraft && !INCLUDE_DRAFTS) continue;
 
     if (!data.title) throw new Error(`Missing required front matter "title" in ${file}`);
@@ -529,6 +532,7 @@ async function main() {
       tags,
       math,
       draft: isDraft,
+      unlisted: readSwitch(data, "unlisted", file),
       readingTime,
       headings,
       html,
@@ -537,24 +541,7 @@ async function main() {
 
   posts.sort((a, b) => b.date.dateObj - a.date.dateObj || a.slug.localeCompare(b.slug));
 
-  await cleanGeneratedOutput();
-
-  if (posts.some((p) => p.math)) {
-    await copyKatexAssets();
-  }
-
-  await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage(posts));
-  await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss(posts));
-
-  for (let i = 0; i < posts.length; i++) {
-    const post = posts[i];
-    const newer = i > 0 ? posts[i - 1] : null;
-    const older = i < posts.length - 1 ? posts[i + 1] : null;
-    const postDir = path.join(OUT_DIR, post.slug);
-    await fs.mkdir(postDir, { recursive: true });
-    await fs.writeFile(path.join(postDir, "index.html"), renderPostPage(post, older, newer));
-  }
-
+  await writeBlog(posts);
   highlighter.dispose();
   console.log(`Built blog: ${posts.length} post${posts.length === 1 ? "" : "s"} → public/blog/`);
 }

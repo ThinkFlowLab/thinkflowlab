@@ -24,6 +24,7 @@ Anyone can contribute an engineering note, benchmark deep dive, or project updat
    summary: "A concise 1–2 sentence summary (under 240 characters) for the index and link previews."
    math: false      # Set to true to enable KaTeX ($inline$ and $$block$$)
    draft: false     # Set to true while working; drafts are skipped in production builds
+   unlisted: false  # Set to true to publish the page without listing it on /blog/ or in the RSS feed
    ---
    ```
 
@@ -44,6 +45,8 @@ Anyone can contribute an engineering note, benchmark deep dive, or project updat
 5. **Open a Pull Request**:
    - Commit only your Markdown file in `content/blog/` and any image assets in `public/blog/assets/<slug>/`.
    - Generated HTML (`public/blog/index.html`, `public/blog/<slug>/index.html`, `public/blog/rss.xml`) is ignored by Git and built automatically during deployment.
+
+The template at `/blog/blog-template/` is an unlisted post. The blog index links to it as the writing guide, and it must stay published.
 
 ## Supported Markdown Features
 
