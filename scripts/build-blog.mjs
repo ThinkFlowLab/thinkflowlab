@@ -383,15 +383,29 @@ ${items}
 `;
 }
 
+/** Writes every page. Unlisted posts get a page and stay off the index, the feed and the post navigation. */
+async function writeBlog(posts) {
+  const listed = posts.filter((post) => !post.unlisted);
+  await cleanGeneratedOutput();
+  if (posts.some((post) => post.math)) await copyKatexAssets();
+  await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage(listed));
+  await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss(listed));
+  for (const post of posts) {
+    const at = listed.indexOf(post);
+    const [newer, older] = at < 0 ? [] : [listed[at - 1], listed[at + 1]];
+    const postDir = path.join(OUT_DIR, post.slug);
+    await fs.mkdir(postDir);
+    await fs.writeFile(path.join(postDir, "index.html"), renderPostPage(post, older, newer));
+  }
+}
+
 async function main() {
   let files = [];
   try {
     files = await fs.readdir(CONTENT_DIR);
   } catch (err) {
     if (err.code === "ENOENT") {
-      await cleanGeneratedOutput();
-      await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage([]));
-      await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss([]));
+      await writeBlog([]);
       console.log("Built blog: 0 posts");
       return;
     }
@@ -521,25 +535,7 @@ async function main() {
 
   posts.sort((a, b) => b.date.dateObj - a.date.dateObj || a.slug.localeCompare(b.slug));
 
-  await cleanGeneratedOutput();
-
-  if (posts.some((p) => p.math)) {
-    await copyKatexAssets();
-  }
-
-  const listed = posts.filter((post) => !post.unlisted);
-  await fs.writeFile(path.join(OUT_DIR, "index.html"), renderIndexPage(listed));
-  await fs.writeFile(path.join(OUT_DIR, "rss.xml"), renderRss(listed));
-
-  for (const post of posts) {
-    const at = listed.indexOf(post);
-    const newer = at > 0 ? listed[at - 1] : null;
-    const older = at >= 0 && at < listed.length - 1 ? listed[at + 1] : null;
-    const postDir = path.join(OUT_DIR, post.slug);
-    await fs.mkdir(postDir, { recursive: true });
-    await fs.writeFile(path.join(postDir, "index.html"), renderPostPage(post, older, newer));
-  }
-
+  await writeBlog(posts);
   highlighter.dispose();
   console.log(`Built blog: ${posts.length} post${posts.length === 1 ? "" : "s"} → public/blog/`);
 }

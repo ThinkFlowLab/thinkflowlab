@@ -88,3 +88,11 @@ test("the contents list appears from three headings and points at them", async (
   assert.deepEqual(linksOf(between(long, '<nav class="toc"', '<div class="post-main"')), ["/blog/", "#one", "#two", "#three"]);
   assert.ok(!(await page("## One\n\n## Two")).includes("On this page"));
 });
+
+test("the author is a link on the post and plain text inside the index row, which is a link itself", async (t) => {
+  const site = await buildBlog(t, { "2026-12-01-a.md": post({ title: "A", date: "2026-12-01", authors: [{ name: "Ada", url: "https://github.com/ada" }] }) });
+  assert.ok(linksOf(await site.read("blog/a/index.html")).includes("https://github.com/ada"));
+  const index = await site.read("blog/index.html");
+  assert.ok(index.includes("By Ada"));
+  assert.ok(!linksOf(index).includes("https://github.com/ada"));
+});
