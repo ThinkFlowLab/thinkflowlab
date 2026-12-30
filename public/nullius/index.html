@@ -17,41 +17,31 @@
 </script>
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
-/* Two appearances. The script in the head sets data-theme before first paint;
-   the --ad-* values are read by the hero canvas, which redraws when the theme changes. */
+/* Two appearances. The script in the head sets data-theme before first paint. */
 :root {
   color-scheme: dark;
-  --bg: #0e0f11; --bg-2: #131417; --card: #141518; --row: #0f1012; --border: #26282c; --border-2: #30333a;
-  --text: #ecece9; --dim: #a3a6ab; --faint: #7c8087;
-  --accent: #749cff; --accent-bg: #7a9dff; --on-accent: #0e0f11;
-  --ok: #8fd3a8; --bad: #e07a7a; --nr: #e3b878; --unk: #6b7079; --teal: #7fcbc0;
-  --raise: #15171b; --sunk: #121316; --track: #1e2024; --dot: #2c2f35; --mine: #1b2234;
+  --bg: #0f1120; --bg-2: #161929; --card: #151829; --row: #111424; --border: #282d42; --border-2: #3b415c;
+  --text: #eef0f8; --dim: #b0b5c8; --faint: #8e94ab;
+  --accent: #93a4ff; --accent-bg: #93a4ff; --accent-hi: #b3bfff; --on-accent: #0f1120; --engrave: #a9b6ff;
+  --ok: #8fd3a8; --bad: #e98686; --nr: #e3b878; --unk: #7b8197; --teal: #7fcbc0;
+  --raise: #1a1e31; --sunk: #131626; --track: #232842; --dot: #343a55; --mine: #1f2850;
   --shadow: rgba(0, 0, 0, .8); --shadow-2: rgba(0, 0, 0, .45);
-  --ad-strong: #c3d2ff; --ad-pass-cell: #2d5744; --ad-mute: #5d6066; --ad-cell: #1a1c21; --ad-cell-2: #30333a; --ad-bar: #2b2e34;
-  --ad-hi: #ffffff; --ad-panel: rgba(14, 15, 17, .97); --ad-panel-border: #3a3d43; --ad-code: #16181b;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f5f1; --bg-2: #efeee9; --card: #ffffff; --row: #f4f3ee; --border: #e0dfd9; --border-2: #cfcec7;
-  --text: #20232a; --dim: #565a62; --faint: #686c74;
-  --accent: #2f5fd0; --accent-bg: #2f5fd0; --on-accent: #ffffff;
-  --ok: #2c7a4b; --bad: #c62f26; --nr: #946300; --unk: #9aa0aa; --teal: #007489;
-  --raise: #ffffff; --sunk: #faf9f6; --track: #e4e3dd; --dot: #cfcec7; --mine: #e2eaff;
-  --shadow: rgba(30, 32, 36, .28); --shadow-2: rgba(30, 32, 36, .18);
-  --ad-strong: #2f5fd0; --ad-pass-cell: #a9d5ba; --ad-mute: #70747c; --ad-cell: #e6e5df; --ad-cell-2: #cfcec7; --ad-bar: #d6d5cf;
-  --ad-hi: #20232a; --ad-panel: rgba(255, 255, 255, .97); --ad-panel-border: #cfcec7; --ad-code: #f1f0eb;
+  --bg: #ffffff; --bg-2: #f8f9ff; --card: #ffffff; --row: #f8f9ff; --border: #dfe3ef; --border-2: #c5cbdc;
+  --text: #101321; --dim: #444958; --faint: #646a7c;
+  --accent: #2439ea; --accent-bg: #2439ea; --accent-hi: #1a2ab8; --on-accent: #ffffff; --engrave: #241eb1;
+  --ok: #2c7a4b; --bad: #c62f26; --nr: #946300; --unk: #8f95a6; --teal: #007489;
+  --raise: #ffffff; --sunk: #f8f9ff; --track: #e6e9f4; --dot: #c5cbdc; --mine: #e8ebff;
+  --shadow: rgba(16, 19, 33, .28); --shadow-2: rgba(16, 19, 33, .18);
 }
 :root {
-  --display: "Clash Grotesk", "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "Instrument Serif", Georgia, serif;
+  --body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -62,41 +52,60 @@ a { color: inherit; text-decoration: none; }
 .in { width: min(1080px, 100%); margin: 0 auto; }
 
 /* nav */
-.nav { height: 80px; display: flex; align-items: center; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; font: 500 20px/1 var(--display); letter-spacing: -.02em; }
-.brand svg { width: 26px; height: 26px; }
-.links { display: flex; gap: 20px; font-size: 14px; color: var(--dim); }
-.links a:hover { color: var(--text); }
-.nav-end { margin-left: auto; display: flex; gap: 8px; }
-.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--border); color: var(--dim); cursor: pointer; transition: color .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
-.icon-btn:hover { color: var(--text); border-color: var(--border-2); }
-.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.top { border-bottom: 1px solid var(--border); }
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.crumb { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 500; }
+.crumb a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.crumb a:hover { color: var(--accent); }
+.crumb img { width: 34px; height: 34px; }
+.crumb i { font-style: normal; color: var(--dim); }
+.brand { font-size: 20px; letter-spacing: -.02em; }
+.brand svg { width: 24px; height: 24px; }
+.nav-end { display: flex; align-items: center; gap: 6px; }
+.nav-end a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+.nav-end a:hover { color: var(--accent); }
+.nav-end .out { padding: 0 18px; border: 1px solid var(--border); border-radius: 999px; }
+.nav-end .out:hover, .icon-btn:hover { border-color: var(--accent); }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 999px; background: none; border: 1px solid var(--border); color: var(--dim); cursor: pointer; transition: color .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+.icon-btn:hover { color: var(--text); }
 .icon-btn svg { width: 18px; height: 18px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.icon-btn:focus-visible, .btn:focus-visible, .out:focus-visible { border-radius: 999px; }
 :root[data-theme="light"] .only-dark, :root:not([data-theme="light"]) .only-light { display: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 999px; font: 500 14px/1 var(--body); background: var(--bg-2); border: 1px solid var(--border); white-space: nowrap; transition: opacity .15s; }
-.btn:hover { opacity: .75; }
-.btn.primary { background: var(--accent-bg); color: var(--on-accent); border-color: var(--accent-bg); }
-.btn.big { height: 48px; padding: 0 24px; border-radius: 8px; font-size: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 500 16px/1 var(--body); background: var(--bg-2); border: 1px solid var(--border-2); white-space: nowrap; transition: border-color .15s; }
+.btn:hover { border-color: var(--accent); }
 
 /* hero */
-.hero { padding: 40px 0 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 64px; align-items: center; text-align: left; }
-.hero .txt { min-width: 0; }
-.adbox { position: relative; aspect-ratio: 4 / 5; min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--row); overflow: hidden; box-shadow: 0 30px 80px -40px var(--shadow); }
-.adbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.badge { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); font: 500 12px/1 var(--body); letter-spacing: .02em; text-transform: uppercase; color: var(--text); }
-.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.8); opacity: .5; } }
-.badge .long { display: inline; } .badge .short { display: none; }
-h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04em; margin: 28px 0 22px; max-width: 850px; text-wrap: balance; }
-.lede { font-size: 18px; line-height: 1.4; color: var(--dim); max-width: 560px; margin: 0 0 24px; }
-.ctas { display: flex; justify-content: flex-start; gap: 12px; flex-wrap: wrap; }
-.fine { margin: 24px 0 0; font-size: 12px; color: var(--faint); }
+.hero { padding: 32px 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 700px); gap: 48px; align-items: center; }
+h1 { font: 400 clamp(46px, 5.9vw, 84px)/1 var(--display); letter-spacing: -.022em; margin: 0; text-wrap: balance; }
+h1 em { color: var(--accent); }
+.lede { font-size: 19px; line-height: 1.5; color: var(--dim); max-width: 27em; margin: 20px 0 28px; text-wrap: pretty; }
+.fine { margin: 14px 0 0; font-size: 15px; color: var(--dim); }
+.fine code { font: 400 15px var(--mono); color: var(--text); }
+.more { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 8px 0 0; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.more a:hover { color: var(--text); }
+
+/* the app screens: radios in the order of the figures, so the page needs no script to switch them */
+.app { position: relative; display: grid; grid-template-columns: repeat(4, auto) minmax(0, 1fr); gap: 0 4px; padding-top: 96px; }
+.app::before { content: ""; position: absolute; right: 40px; top: 0; width: 176px; aspect-ratio: 55 / 48; background: var(--engrave); -webkit-mask: url(assets/compass.webp) center / contain no-repeat; mask: url(assets/compass.webp) center / contain no-repeat; }
+.app input { position: absolute; top: 96px; width: 1px; height: 1px; opacity: 0; }
+.app label { display: flex; align-items: center; min-height: 48px; padding: 0 16px 0 6px; border-bottom: 2px solid var(--border); color: var(--dim); cursor: pointer; }
+.app label:hover { color: var(--accent); }
+.app input:checked + label { border-color: var(--accent); color: var(--text); font-weight: 500; }
+.app input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.app figure { display: none; grid-column: 1 / -1; margin: 12px 0 0; }
+#s-score:checked ~ [data-screen="score"], #s-task:checked ~ [data-screen="task"], #s-files:checked ~ [data-screen="files"], #s-benchmark:checked ~ [data-screen="benchmark"] { display: block; }
+.app img { width: 100%; height: auto; border: 1px solid var(--border-2); border-radius: 14px; }
+.app figcaption { min-height: 3em; margin-top: 10px; font-size: 15px; color: var(--dim); text-wrap: pretty; }
+@media (min-width: 960px) { .app { margin-right: calc(-1 * clamp(0px, (100vw - 1200px) / 2, 96px)); } }
 
 /* hero window */
 .ws { border: 1px solid var(--border); border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: 0 30px 80px -40px var(--shadow); }
 .ws-h { display: flex; align-items: center; gap: 8px; padding: 0 18px; height: 46px; border-bottom: 1px solid var(--border); font: 500 13px/1 var(--body); color: var(--dim); }
 .ws-h i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
-.ws-h .path { margin-left: 10px; color: var(--text); }
+.ws-h .path { margin-left: 10px; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-h .note { flex: none; color: var(--faint); font-weight: 400; }
 .ws-h .st { margin-left: auto; font: 500 11px var(--mono); color: var(--ok); display: inline-flex; align-items: center; gap: 6px; }
 .ws-h .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: pulse 1.4s ease-in-out infinite; }
 .ws-b { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 420px; }
@@ -111,8 +120,8 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 .ch .txt { max-width: 484px; }
 .ch.flip .txt { justify-self: end; }
 .ch.flip .card { order: -1; }
-.eyebrow { font: 500 12px/1.4 var(--body); letter-spacing: .02em; text-transform: uppercase; color: var(--accent); margin: 0; }
-.ch h2 { font: 500 clamp(30px, 3vw, 40px)/1.12 var(--display); letter-spacing: -.025em; margin: 20px 0 20px; text-wrap: balance; }
+.eyebrow { font: 500 16px/1.4 var(--body); color: var(--accent); margin: 0; }
+.ch h2 { font: 400 clamp(36px, 3.8vw, 52px)/1.05 var(--display); letter-spacing: -.02em; margin: 12px 0 18px; text-wrap: balance; }
 .ch p.body { margin: 0; font-size: 16px; line-height: 1.55; color: var(--dim); }
 .card { border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 18px; }
 .card .fig { background: var(--row); border: 1px solid var(--border); border-radius: 10px; height: 320px; position: relative; overflow: hidden; }
@@ -123,31 +132,35 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 /* get started */
 .start { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 80px 0 80px; }
 .start .lead { max-width: 500px; }
-.start .brandline { display: flex; align-items: center; gap: 12px; font: 500 32px/1.2 var(--display); letter-spacing: -.02em; }
+.start .brandline { display: flex; align-items: center; gap: 12px; font: 500 26px/1.2 var(--body); letter-spacing: -.02em; }
 .start .brandline svg { width: 38px; height: 38px; }
-.start h2 { font: 500 clamp(30px, 3vw, 40px)/1.12 var(--display); letter-spacing: -.025em; margin: 20px 0 20px; }
+.start h2 { font: 400 clamp(36px, 3.8vw, 52px)/1.05 var(--display); letter-spacing: -.02em; margin: 14px 0 22px; }
 .inst { display: grid; gap: 24px; max-width: 500px; justify-self: end; width: 100%; }
 .inst div b { display: block; font-weight: 500; font-size: 14px; margin-bottom: 12px; }
-.inst .cp { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 0 14px; text-align: left; font: 400 12px/1.4 var(--mono); color: var(--dim); background: var(--row); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s, color .2s, background-color .2s; }
-.inst .cp code { flex: 1; min-width: 0; font: inherit; color: inherit; overflow-wrap: anywhere; }
-.inst .cp .lb { flex: none; display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--body); color: var(--faint); transition: color .2s; }
-.inst .cp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.inst .cp .i-ok, .inst .cp.done .i-cp { display: none; }
-.inst .cp.done .i-ok { display: block; }
-.inst .cp:hover { border-color: var(--border-2); color: var(--text); }
-.inst .cp:hover .lb { color: var(--text); }
-.inst .cp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.inst .cp:active { background: var(--card); }
-.inst .cp.done { border-color: var(--ok); }
-.inst .cp.done .lb { color: var(--ok); }
+.cp { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 0 14px; text-align: left; font: 400 12px/1.4 var(--mono); color: var(--dim); background: var(--row); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s, color .2s, background-color .2s; }
+.cp code { flex: 1; min-width: 0; font: inherit; color: inherit; overflow-wrap: anywhere; }
+.cp .lb { flex: none; display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--body); color: var(--faint); transition: color .2s; }
+.cp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cp .i-ok, .cp.done .i-cp { display: none; }
+.cp.done .i-ok { display: block; }
+.cp:hover { border-color: var(--border-2); color: var(--text); }
+.cp:hover .lb { color: var(--text); }
+.cp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp:active { background: var(--card); }
+.cp.done { border-color: var(--ok); }
+.cp.done .lb { color: var(--ok); }
+.cp.lead-cp { max-width: 440px; min-height: 56px; padding: 4px 4px 4px 20px; border: 1px solid var(--border-2); border-radius: 999px; background: var(--card); font-size: 16px; color: var(--text); }
+.cp.lead-cp .lb { min-height: 46px; min-width: 5.6em; justify-content: center; padding: 0 20px; border-radius: 999px; background: var(--accent-bg); color: var(--on-accent); font: 500 16px/1 var(--body); }
+.cp.lead-cp:hover .lb { background: var(--accent-hi); }
+.whole { white-space: nowrap; }
 .inst .fine { margin: 0; }
 .fine a, .foot a { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
 .fine a:hover, .foot a:hover { color: var(--text); }
 
 /* footer */
-.foot { border-top: 1px solid var(--border); padding: 40px 0 48px; font-size: 12px; color: var(--faint); display: grid; gap: 20px; }
+.foot { border-top: 1px solid var(--border); padding: 40px 0 48px; font-size: 14px; color: var(--dim); display: grid; gap: 20px; }
 .foot .one { display: flex; gap: 20px; align-items: center; color: var(--dim); }
-.foot .one b { font: 500 14px/1 var(--display); color: var(--text); }
+.foot .one b { font: 500 16px/1 var(--body); color: var(--text); }
 
 /* reveal */
 .motion [data-appear] { animation: rise .7s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
@@ -182,7 +195,7 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 /* outcome bar */
 .ob-top { display: flex; gap: 28px; margin-bottom: 12px; }
 .ob-top small { display: block; color: var(--faint); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-.ob-top b { font: 600 28px/1.1 var(--display); letter-spacing: -.03em; display: block; transition: color .4s; }
+.ob-top b { font: 500 28px/1.1 var(--body); letter-spacing: -.03em; display: block; transition: color .4s; }
 .ob-top .adj b { color: var(--faint); }
 .ob.adjust .adj b { color: var(--accent); }
 .ob.adjust .raw b { color: var(--faint); }
@@ -252,7 +265,7 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 .ct .track { stroke: var(--track); }
 .ct .arc { stroke-dasharray: 201; stroke-dashoffset: 201; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1); }
 .ct .nop .arc { stroke: var(--nr); } .ct .ora .arc { stroke: var(--ok); }
-.ct .num { position: absolute; inset: 0; display: grid; place-items: center; font: 600 22px/1 var(--display); letter-spacing: -.02em; }
+.ct .num { position: absolute; inset: 0; display: grid; place-items: center; font: 500 22px/1 var(--body); letter-spacing: -.02em; }
 .ct .lab { font: 500 11px var(--mono); color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
 .ct .exp { font-size: 12px; color: var(--dim); }
 .ct .mark { font-size: 12px; opacity: 0; transition: opacity .4s; color: var(--ok); }
@@ -344,11 +357,7 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 /* tablet */
 @media (max-width: 959px) {
   .wrap { width: min(1200px, 100% - 48px); }
-  .links { display: none; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; text-align: center; padding: 48px 0 40px; }
-  .hero h1, .hero .lede { margin-left: auto; margin-right: auto; }
-  .ctas { justify-content: center; }
-  .adbox { width: min(100%, 480px); margin: 0 auto; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0; }
   .ws-b { grid-template-columns: 1fr; min-height: 0; }
   .ws-l { border-right: 0; border-bottom: 1px solid var(--border); height: 312px; }
   .ch { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 60px 0 0; align-items: start; }
@@ -359,18 +368,21 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 }
 /* phone */
 @media (max-width: 599px) {
-  .nav { height: 72px; }
-  .nav-end .btn:not(.primary) { display: none; }
-  .hero { padding: 40px 0 32px; gap: 32px; }
-  .badge .long { display: none; } .badge .short { display: inline; }
-  h1 { font-size: 46px; line-height: 1; margin: 28px 0 22px; }
-  .adbox { border-radius: 12px; }
-  .ctas { flex-direction: column; }
-  .btn.big { width: 100%; }
+  .wrap { width: calc(100% - 40px); }
+  .nav { min-height: 64px; }
+  .crumb .lab span, .brand svg, .nav-end .wide { display: none; }
+  .nav { gap: 8px; }
+  .hero { padding: 28px 0 32px; gap: 20px; }
+  .lede { font-size: 18px; margin: 16px 0 24px; }
+  .cp.lead-cp { font-size: 14px; padding-left: 16px; }
+  .cp.lead-cp .lb { min-width: 5em; padding: 0 8px; }
+  .app { grid-template-columns: 1fr 1fr; padding-top: 84px; }
+  .app::before { right: 0; width: 104px; }
+  .app input { top: 84px; }
   .ws-h .st { display: none; }
   .ws-l { height: 280px; }
   .tout { font-size: 11px; padding: 14px 16px; }
-  .ch h2 { font-size: 32px; }
+  .ch h2 { font-size: 38px; }
   .card { padding: 12px; }
   .card .fig { height: 300px; }
   .card .under { font-size: 9.5px; gap: 10px; padding: 10px 0 0; }
@@ -409,33 +421,53 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
 </defs></svg>
 
-<header class="wrap nav">
-  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-mark"/></svg>nullius</a>
-  <nav class="links" aria-label="Chapters"><a href="#bring">Bring</a><a href="#fit">Fit</a><a href="#proofs">Proofs</a><a href="#run">Run</a><a href="#read">Read</a><a href="#compare">Compare</a><a href="#judge">Judge</a></nav>
-  <div class="nav-end">
+<header class="top"><div class="wrap nav">
+  <div class="crumb"><a class="lab" href="/" aria-label="ThinkFlow Lab"><img src="/brand/marks/thinkflowlab.svg" width="34" height="34" alt=""><span>ThinkFlow Lab</span></a><i aria-hidden="true">/</i><a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-mark"/></svg>Nullius</a></div>
+  <nav class="nav-end" aria-label="Main">
+    <a class="wide" href="#bring">What it does</a><a class="wide" href="https://thinkflowlab.ai/nullius/docs/">Docs</a><a class="out" href="https://github.com/thinkflowlab/nullius">GitHub</a>
     <button class="icon-btn" id="theme" type="button" aria-label="Switch light and dark appearance"><svg class="only-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg class="only-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <a class="btn" href="https://github.com/thinkflowlab/nullius">GitHub</a>
-    <a class="btn" href="https://thinkflowlab.ai/nullius/docs/">Docs</a>
-    <a class="btn primary" href="#start">Get started</a>
-  </div>
-</header>
+  </nav>
+</div></header>
 
 <main id="top" class="wrap">
   <section class="hero">
-    <div class="txt">
-      <span class="badge"><span class="long">Built for agents. Backed by evidence.</span><span class="short">Open-source agent evaluation</span></span>
-      <h1 data-appear style="--i:0">Stop trusting scores. Start seeing proof.</h1>
-      <p class="lede" data-appear style="--i:1">The open-source evaluation workspace for AI agents. Bring any benchmark. Run it anywhere. Trace every result back to the evidence.</p>
-      <div class="ctas" data-appear style="--i:2"><a class="btn primary big" href="#start">Start building proof</a><a class="btn big" href="https://github.com/thinkflowlab/nullius">View on GitHub</a></div>
-      <p class="fine" data-appear style="--i:3">Open source. Local-first. Evidence-first.</p>
+    <div>
+      <h1>Open any score <em>to its evidence.</em></h1>
+      <p class="lede">Nullius runs AI evaluations on your machines. Every score opens into the run behind it, so you know whether the agent failed or the benchmark did.</p>
+      <button class="cp lead-cp" type="button" data-copy="uv tool install nullius-eval"><code>uv tool install <span class="whole">nullius-eval</span></code><span class="lb"><span aria-live="polite">Copy</span></span></button>
+      <p class="fine">Then run <code>nullius serve</code>. Needs Python 3.12+ and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</p>
+      <p class="more"><a href="https://thinkflowlab.ai/nullius/docs/">Read the docs</a><a href="https://github.com/thinkflowlab/nullius">View on GitHub</a></p>
     </div>
-    <div class="adbox" data-appear style="--i:2" role="img" aria-label="A launch chart claims 92.4% on SWE-bench Verified; re-run on your machine, 101 of 500 tasks fail and spell out trust me bro; each failure opens to its evidence. Nullius in verba: take nobody's word for it.">
-      <canvas id="ad" width="1800" height="2250"></canvas>
+    <div class="app" role="radiogroup" aria-label="Screens of the Nullius app">
+      <input type="radio" name="screen" id="s-score" value="score" checked><label for="s-score">The score</label>
+      <input type="radio" name="screen" id="s-task" value="task"><label for="s-task">The task</label>
+      <input type="radio" name="screen" id="s-files" value="files"><label for="s-files">The files</label>
+      <input type="radio" name="screen" id="s-benchmark" value="benchmark"><label for="s-benchmark">The benchmark</label>
+      <figure data-screen="score">
+        <picture><source media="(max-width: 599px)" srcset="assets/app/score-light-phone.webp" width="780" height="860"><img class="only-light" src="assets/app/score-light.webp" width="1680" height="948" loading="lazy" alt="The results page of a run: four of four trials resolved in 25 seconds, above a table with one row for each task."></picture>
+        <picture><source media="(max-width: 599px)" srcset="assets/app/score-dark-phone.webp" width="780" height="860"><img class="only-dark" src="assets/app/score-dark.webp" width="1680" height="948" loading="lazy" alt="The results page of a run: four of four trials resolved in 25 seconds, above a table with one row for each task."></picture>
+        <figcaption>All four tasks passed in this check, which hands in each task’s reference solution. Each row opens a task. Nullius 0.5.0 with a recorded control run of four small test tasks.</figcaption>
+      </figure>
+      <figure data-screen="task">
+        <picture><source media="(max-width: 599px)" srcset="assets/app/task-light-phone.webp" width="780" height="860"><img class="only-light" src="assets/app/task-light.webp" width="1680" height="948" loading="lazy" alt="The page of the task hello-alpine: resolved, reward 1.0, and a bar that divides its 22.91 seconds between environment, execution, checking and other work."></picture>
+        <picture><source media="(max-width: 599px)" srcset="assets/app/task-dark-phone.webp" width="780" height="860"><img class="only-dark" src="assets/app/task-dark.webp" width="1680" height="948" loading="lazy" alt="The page of the task hello-alpine: resolved, reward 1.0, and a bar that divides its 22.91 seconds between environment, execution, checking and other work."></picture>
+        <figcaption>One task shows its outcome and where its 22.91 seconds went. Nullius 0.5.0 with a recorded control run of four small test tasks.</figcaption>
+      </figure>
+      <figure data-screen="files">
+        <picture><source media="(max-width: 599px)" srcset="assets/app/files-light-phone.webp" width="780" height="860"><img class="only-light" src="assets/app/files-light.webp" width="1680" height="948" loading="lazy" alt="The artifacts of the task reward-kit-example: each record with its size, a Read button and a Download button."></picture>
+        <picture><source media="(max-width: 599px)" srcset="assets/app/files-dark-phone.webp" width="780" height="860"><img class="only-dark" src="assets/app/files-dark.webp" width="1680" height="948" loading="lazy" alt="The artifacts of the task reward-kit-example: each record with its size, a Read button and a Download button."></picture>
+        <figcaption>Every record behind an outcome can be read or downloaded. Nullius 0.5.0 with a recorded control run of four small test tasks.</figcaption>
+      </figure>
+      <figure data-screen="benchmark">
+        <picture><source media="(max-width: 599px)" srcset="assets/app/benchmark-light-phone.webp" width="780" height="860"><img class="only-light" src="assets/app/benchmark-light.webp" width="1680" height="948" loading="lazy" alt="The GSM8K page: two sets of problems, each stable, without a leaked answer, and passed by both control runs."></picture>
+        <picture><source media="(max-width: 599px)" srcset="assets/app/benchmark-dark-phone.webp" width="780" height="860"><img class="only-dark" src="assets/app/benchmark-dark.webp" width="1680" height="948" loading="lazy" alt="The GSM8K page: two sets of problems, each stable, without a leaked answer, and passed by both control runs."></picture>
+        <figcaption>Benchmarks are checked too. On GSM8K, empty answers score nothing and the reference answers score everything. Nullius 0.5.0 with its bundled GSM8K record.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="in ws" data-appear style="--i:4" aria-label="Illustrative workspace preview">
-    <div class="ws-h"><i></i><i></i><i></i><span class="path">nullius / runs / swe-bench-verified</span><span class="st">running · 3 hosts</span></div>
+    <div class="ws-h"><i></i><i></i><i></i><span class="path">nullius / runs / swe-bench-verified</span><span class="note">Illustrative run</span><span class="st">running · 3 hosts</span></div>
     <div class="ws-b">
       <div class="ws-l"><div class="term"><pre class="tout" id="tout"></pre></div></div>
       <div class="ws-r">
@@ -581,7 +613,7 @@ h1 { font: 600 clamp(44px, 5vw, 66px)/1.04 var(--display); letter-spacing: -.04e
 
   <footer class="in foot">
     <div class="one"><b>nullius</b><span lang="la">Nullius in verba.</span><span>Take nobody’s word for it.</span></div>
-    <div>Run, trial, comparison and judge figures on this page are illustrative. Catalogue entries and the GSM8K control results come from the recorded product baseline.</div>
+    <div>The app screens at the top are captures of Nullius 0.5.0. The run, trial, comparison and judge figures below them are illustrative. Catalogue entries and the GSM8K control results come from the recorded product baseline.</div>
     <div>Apache 2.0 · Nullius contributors · Benchmarks and agents retain their respective licenses. · <a href="https://thinkflowlab.ai/nullius/docs/">Docs</a> · <a href="https://github.com/thinkflowlab/nullius">GitHub</a></div>
   </footer>
 </main>
@@ -759,236 +791,6 @@ const typeInto = async (el, text, speed = 26) => {
 })();
 </script>
 
-<script>
-/* hero: the "trust me bro" ad as a canvas, retuned to this page's palette and fonts.
-   Fixed 900×1125 logical frame drawn at 2×, so the box never changes size while it plays.
-   Pauses when off-screen or in a hidden tab; reduced motion shows one still frame. */
-(() => {
-const W = 900, H = 1125, S = 2;
-const cv = document.getElementById('ad');
-if (!cv) return;
-cv.width = W * S; cv.height = H * S;
-const ctx = cv.getContext('2d');
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const C = {}, CELL = [];
-function readPalette() {
-  Object.assign(C, { bg: css('--row'), border: css('--border-2'), text: css('--text'), dim: css('--dim'), faint: css('--faint'),
-    accent: css('--accent'), strong: css('--ad-strong'), pass: css('--ok'), passCell: css('--ad-pass-cell'), fail: css('--bad'), mute: css('--ad-mute'),
-    bar: css('--ad-bar'), hi: css('--ad-hi'), panel: css('--ad-panel'), panelBorder: css('--ad-panel-border'), code: css('--ad-code') });
-  CELL.splice(0, CELL.length, css('--ad-cell'), css('--ad-cell-2'), C.passCell, C.fail, C.strong, C.hi);
-}
-readPalette();
-const DISP = css('--display'), SANS = css('--body'), MONO = css('--mono'), SERIF = '"Instrument Serif", Georgia, serif';
-
-const COLS = 25, ROWS = 20, N = COLS * ROWS, P = 30, GX = (W - COLS * P) / 2, GY = 300;
-const cellX = i => GX + (i % COLS) * P, cellY = i => GY + Math.floor(i / COLS) * P;
-const T = { crack: 3.25, fly: 3.6, run: 5.0, runEnd: 7.2, cursor: 7.7, click: 8.7, panelOut: 11.2, prove: 11.6, logo: 13.7, endText: 14.3, fadeOut: 16.9, loop: 17.3 };
-const CAPTIONS = [
-  { from: 0.6, to: 3.0, text: 'Another day, another SOTA.' },
-  { from: 3.1, to: 4.9, text: 'Says who?' },
-  { from: 7.35, to: 8.6, text: 'Every square is a task. Open one.' },
-];
-function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const rand = rng(42), lerp = (a, b, t) => a + (b - a) * t, clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
-const ease = t => { t = clamp01(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-const ramp = (t, a, b) => clamp01((t - a) / (b - a));
-const win = (t, a, b, f = 0.25) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
-const rnd = new Float32Array(N).map(() => rand());
-function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
-
-const GLYPH = {
-  T: ['###', '.#.', '.#.', '.#.', '.#.'], R: ['##.', '#.#', '##.', '#.#', '#.#'], U: ['#.#', '#.#', '#.#', '#.#', '###'],
-  S: ['###', '#..', '###', '..#', '###'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'], E: ['###', '#..', '##.', '#..', '###'],
-  B: ['##.', '#.#', '##.', '#.#', '##.'], O: ['###', '#.#', '#.#', '#.#', '###'], P: ['##.', '#.#', '##.', '#..', '#..'],
-  V: ['#.#', '#.#', '#.#', '#.#', '.#.'], I: ['###', '.#.', '.#.', '.#.', '###'], '.': ['.', '.', '.', '.', '#'],
-};
-function textMask(lines, gap) {
-  const m = new Uint8Array(N), total = lines.length * 5 + (lines.length - 1) * gap, top = Math.floor((ROWS - total) / 2);
-  lines.forEach((line, li) => {
-    const chars = [...line], w = chars.reduce((s, ch) => s + GLYPH[ch][0].length, 0) + chars.length - 1;
-    let x = Math.floor((COLS - w) / 2);
-    for (const ch of chars) { GLYPH[ch].forEach((row, gy) => [...row].forEach((p, gx) => { if (p === '#') m[(top + li * (5 + gap) + gy) * COLS + x + gx] = 1; })); x += GLYPH[ch][0].length + 1; }
-  });
-  return m;
-}
-const trustMask = textMask(['TRUST', 'ME', 'BRO'], 2), proveMask = textMask(['PROVE', 'IT.'], 2);
-const FAILS = trustMask.reduce((s, v) => s + v, 0), PASSES = N - FAILS, CLAIMED = 92.4, REPRODUCED = (PASSES / N * 100).toFixed(1);
-const logoMask = new Uint8Array(N);
-for (let i = 0; i < N; i++) {
-  const x = i % COLS + .5, y = Math.floor(i / COLS) + .5, cx = 12.5, cy = 10, R = 7, L = R * 24 / 17 * Math.SQRT1_2;
-  const ring = Math.abs(Math.hypot(x - cx, y - cy) - R) < 1.3;
-  const ax = cx - L, ay = cy + L, bx = cx + L, by = cy - L, dx = bx - ax, dy = by - ay;
-  const h = clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
-  if (ring || Math.hypot(x - ax - dx * h, y - ay - dy * h) < 1.15) logoMask[i] = 1;
-}
-const FLOOR = GY + ROWS * P;
-const BARS = [{ name: 'Model X', v: 92.4, x: 125 }, { name: 'Model Y', v: 71.0, x: 300 }, { name: 'Model Z', v: 68.3, x: 475 }, { name: 'Model W', v: 64.9, x: 650 }];
-const BW = 125, BAR_H = v => v / 100 * 600, XB = BARS[0], XH = BAR_H(XB.v), bcw = BW / 10, bch = XH / 50;
-const perm = [...Array(N).keys()].sort(() => rand() - .5);
-const flyDelay = new Float32Array(N).map((_, k) => (1 - Math.floor(k / 10) / 50) * 0.45 + rnd[k] * 0.35);
-const evalAt = new Float32Array(N).map((_, i) => T.run + (i % COLS) / COLS * 1.55 + rnd[i] * 0.6);
-const proveDelay = new Float32Array(N).map((_, i) => rnd[(i * 7) % N] * 0.7);
-const logoDelay = new Float32Array(N).map((_, i) => Math.hypot(i % COLS - 12, Math.floor(i / COLS) - 10) / 16 * 0.8 + rnd[i] * 0.15);
-let target = 0, best = 1e9;
-for (let i = 0; i < N; i++) if (trustMask[i]) { const d = Math.hypot(i % COLS - 13, Math.floor(i / COLS) - 16); if (d < best) { best = d; target = i; } }
-
-function stateAt(i, t) {
-  const runState = t < evalAt[i] ? 1 : t < evalAt[i] + 0.08 ? 5 : trustMask[i] ? 3 : 2;
-  if (t < T.prove) return runState;
-  const prove = proveMask[i] ? 4 : 0;
-  if (t < T.logo) { const k = t - T.prove - proveDelay[i]; return k < 0 ? runState : k < 0.07 ? 5 : prove; }
-  const k = t - T.logo - logoDelay[i];
-  return k < 0 ? prove : k < 0.07 ? 5 : logoMask[i] ? 4 : 0;
-}
-function text(str, x, y, font, color, align = 'left', alpha = 1) {
-  if (alpha <= 0) return;
-  ctx.globalAlpha = alpha; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-  ctx.fillText(str, x, y); ctx.globalAlpha = 1;
-}
-function drawChart(t) {
-  const a = 1 - ramp(t, T.fly - 0.2, T.fly + 0.3);
-  text('LAUNCH POST  ·  TODAY', 75, 92, `500 15px ${MONO}`, C.accent, 'left', a);
-  text('Model X hits 92.4%', 75, 158, `600 56px ${DISP}`, C.text, 'left', a);
-  text('on SWE-bench Verified*', 75, 212, `500 40px ${DISP}`, C.faint, 'left', a);
-  ctx.globalAlpha = a; ctx.fillStyle = C.border; ctx.fillRect(75, FLOOR + 1, 750, 1.5); ctx.globalAlpha = 1;
-  const grow = ease(ramp(t, 0.1, 1.0));
-  BARS.forEach((b, k) => {
-    const h = BAR_H(b.v) * grow;
-    if (k > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.bar; rr(ctx, b.x, FLOOR - h, BW, h, [6, 6, 0, 0]); ctx.fill(); ctx.globalAlpha = 1; }
-    text(`${(b.v * grow).toFixed(1)}%`, b.x + BW / 2, FLOOR - h - 14, `500 ${k ? 20 : 26}px ${MONO}`, k ? C.faint : C.strong, 'center', a);
-    text(b.name, b.x + BW / 2, FLOOR + 34, `${k ? 400 : 500} 19px ${SANS}`, k ? C.faint : C.text, 'center', a);
-  });
-  text('*trust us', 825, FLOOR + 66, `400 15px ${MONO}`, C.mute, 'right', a * ramp(t, 1.6, 2.0));
-  const crack = ramp(t, T.crack, T.fly);
-  if (crack === 0) { const h = XH * grow; ctx.fillStyle = C.strong; rr(ctx, XB.x, FLOOR - h, BW, h, [6, 6, 0, 0]); ctx.fill(); return; }
-  const g = crack * 1.6;
-  for (let k = 0; k < N; k++) {
-    const bx = XB.x + (k % 10) * bcw + g / 2, by = FLOOR - (Math.floor(k / 10) + 1) * bch + g / 2;
-    const i = perm[k], e = ease((t - T.fly - flyDelay[k]) / 0.75);
-    const x = lerp(bx, cellX(i) + 2, e), y = lerp(by, cellY(i) + 2, e) - Math.sin(Math.PI * e) * 70;
-    const w = lerp(bcw - g, P - 4, e), h = lerp(bch - g, P - 4, e);
-    ctx.fillStyle = e < 1 ? C.strong : CELL[1]; ctx.globalAlpha = e > 0 && e < 1 ? 0.9 : 1;
-    rr(ctx, x, y, w, h, lerp(1.5, 5, e)); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-}
-function drawGrid(t) {
-  const paths = CELL.map(() => new Path2D());
-  for (let i = 0; i < N; i++) paths[stateAt(i, t)].roundRect(cellX(i) + 2, cellY(i) + 2, P - 4, P - 4, 5);
-  CELL.forEach((col, k) => { ctx.fillStyle = col; ctx.fill(paths[k]); });
-}
-function drawRunHeader(t) {
-  const a = win(t, T.run - 0.2, T.prove + 0.1, 0.35);
-  if (a <= 0) return;
-  let done = 0, fails = 0;
-  for (let i = 0; i < N; i++) if (t >= evalAt[i] + 0.08) { done++; if (trustMask[i]) fails++; }
-  text('NULLIUS  ·  RE-RUN ON YOUR MACHINE', 75, 92, `500 15px ${MONO}`, C.accent, 'left', a);
-  text('Claimed', 75, 140, `400 20px ${SANS}`, C.faint, 'left', a);
-  text(`${CLAIMED}%`, 75, 200, `600 54px ${DISP}`, C.faint, 'left', a);
-  const strike = ease(ramp(t, T.runEnd + 0.1, T.runEnd + 0.45));
-  if (strike > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.fail; ctx.fillRect(72, 181, 182 * strike, 4); ctx.globalAlpha = 1; }
-  text('Reproduced', 470, 140, `400 20px ${SANS}`, C.faint, 'left', a);
-  if (done < N) text(`running ${done}/${N}`, 470, 192, `500 30px ${MONO}`, C.dim, 'left', a);
-  else text(`${REPRODUCED}%`, 470, 200, `600 54px ${DISP}`, C.text, 'left', a);
-  const ly = FLOOR + 40;
-  ctx.globalAlpha = a;
-  ctx.fillStyle = C.pass; rr(ctx, 75, ly - 14, 16, 16, 4); ctx.fill();
-  ctx.fillStyle = C.fail; rr(ctx, 255, ly - 14, 16, 16, 4); ctx.fill();
-  ctx.globalAlpha = 1;
-  text(`passed ${done - fails}`, 100, ly, `400 17px ${MONO}`, C.dim, 'left', a);
-  text(`failed ${fails}`, 280, ly, `400 17px ${MONO}`, C.dim, 'left', a);
-  text('Illustrative figures', 825, ly, `400 14px ${MONO}`, C.mute, 'right', a);
-}
-function drawCursorAndPanel(t) {
-  if (t < T.cursor || t > T.panelOut + 0.4) return;
-  const tx = cellX(target) + P / 2, ty = cellY(target) + P / 2;
-  const m = ease(ramp(t, T.cursor, T.click - 0.1));
-  const cx = lerp(860, tx + 4, m), cy = lerp(1100, ty + 6, m);
-  const open = ease(ramp(t, T.click + 0.1, T.click + 0.45)) * (1 - ease(ramp(t, T.panelOut, T.panelOut + 0.3)));
-  if (t > T.click) {
-    ctx.strokeStyle = C.hi; ctx.lineWidth = 2.5; ctx.globalAlpha = Math.max(open, 1 - ramp(t, T.panelOut, T.panelOut + 0.3));
-    rr(ctx, cellX(target) - 1, cellY(target) - 1, P + 2, P + 2, 7); ctx.stroke(); ctx.globalAlpha = 1;
-    const k = ramp(t, T.click, T.click + 0.5);
-    if (k < 1) { ctx.globalAlpha = 1 - k; ctx.beginPath(); ctx.arc(tx, ty, 10 + 40 * k, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
-  }
-  if (open > 0) {
-    const px = 95, pw = 710, ph = 330, py = cellY(target) - ph - 34 + (1 - open) * 20;
-    ctx.globalAlpha = open;
-    ctx.strokeStyle = C.border; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(tx, ty - P / 2); ctx.lineTo(tx, py + ph); ctx.stroke();
-    ctx.fillStyle = C.panel; rr(ctx, px, py, pw, ph, 14); ctx.fill();
-    ctx.strokeStyle = C.panelBorder; rr(ctx, px + .5, py + .5, pw - 1, ph - 1, 14); ctx.stroke();
-    ctx.globalAlpha = 1;
-    const L = px + 30, R = px + pw - 30;
-    let y = py + 46;
-    text(`TASK ${target + 1} / ${N}`, L, y, `500 14px ${MONO}`, C.accent, 'left', open);
-    text('acme__parser-4821', L, y + 34, `500 26px ${MONO}`, C.text, 'left', open);
-    ctx.globalAlpha = open * 0.15; ctx.fillStyle = C.fail; rr(ctx, R - 110, y - 22, 110, 34, 17); ctx.fill(); ctx.globalAlpha = 1;
-    text('✗ failed', R - 55, y + 1, `500 16px ${MONO}`, C.fail, 'center', open);
-    y += 86;
-    const row = (label, val, ok) => { text(label, L, y, `400 18px ${SANS}`, C.dim, 'left', open); text(val, R, y, `500 18px ${MONO}`, ok ? C.pass : C.fail, 'right', open); y += 34; };
-    row('Tests that should now pass', '1 / 3  ✗', false);
-    row('Tests that must still pass', '58 / 58  ✓', true);
-    row('Who failed?', 'the agent, not the benchmark', false);
-    y += 8;
-    ctx.globalAlpha = open; ctx.fillStyle = C.code; rr(ctx, L - 8, y - 22, pw - 44, 64, 8); ctx.fill(); ctx.globalAlpha = 1;
-    text('-  if token.kind == EOF:', L + 6, y + 2, `400 16px ${MONO}`, C.fail, 'left', open);
-    text('+  if token is None or token.kind == EOF:', L + 6, y + 28, `400 16px ${MONO}`, C.pass, 'left', open);
-  }
-  const pa = 1 - ramp(t, T.panelOut, T.panelOut + 0.3);
-  ctx.save(); ctx.globalAlpha = pa; ctx.translate(cx, cy); const s = t > T.click && t < T.click + 0.12 ? 0.85 : 1; ctx.scale(s, s);
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.lineTo(8, 23); ctx.lineTo(13.5, 35); ctx.lineTo(18.5, 33); ctx.lineTo(13, 21.5); ctx.lineTo(23, 21.5); ctx.closePath();
-  ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
-}
-/* End card, trimmed: the page already carries the brand, links and tagline, so the canvas ends on the motto over the mark. */
-function drawEndCard(t) {
-  const a = ease(ramp(t, T.endText, T.endText + 0.5)), b = ease(ramp(t, T.endText + 0.4, T.endText + 0.9));
-  if (a <= 0) return;
-  text('Nullius in verba.', W / 2, 150, `400 76px ${SERIF}`, C.text, 'center', a);
-  text('Take nobody’s word for it.', W / 2, 212, `italic 400 38px ${SERIF}`, C.faint, 'center', a);
-  text('Run the benchmark yourself. Open every score.', W / 2, FLOOR + 72, `400 22px ${SANS}`, C.dim, 'center', b);
-}
-function drawCaption(t) {
-  for (const cap of CAPTIONS) { const a = win(t, cap.from, cap.to, 0.2); if (a > 0) text(cap.text, W / 2, 1068 + (1 - a) * 10, `italic 400 46px ${SERIF}`, C.text, 'center', a); }
-}
-let shown = 0;   // the frame on the canvas, so a theme change can redraw it
-function render(t) {
-  shown = t;
-  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  if (t > T.fly + 1.6) drawGrid(t); else drawChart(t);
-  drawRunHeader(t); drawCursorAndPanel(t); drawEndCard(t); drawCaption(t);
-  const f = Math.max(1 - ramp(t, 0, 0.3), ramp(t, T.fadeOut, T.loop));
-  if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-}
-
-/* playback: runs only while the box is on screen and the tab is visible */
-const STILL = 7.6;   // reduced motion: the moment the claim is struck through
-let clock = 0, last = null, raf = 0, visible = false;
-function tick(ts) {
-  raf = 0;
-  if (last !== null) clock += Math.min(0.05, (ts - last) / 1000);
-  last = ts;
-  render(clock % T.loop);
-  if (visible && !document.hidden) raf = requestAnimationFrame(tick);
-}
-function sync() {
-  const on = visible && !document.hidden;
-  if (on && !raf) { last = null; raf = requestAnimationFrame(tick); }
-  if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
-}
-const fonts = [`600 20px ${DISP}`, `500 20px ${DISP}`, `400 20px ${SANS}`, `500 20px ${SANS}`, `500 20px ${MONO}`, `400 20px ${MONO}`, `400 20px ${SERIF}`, `italic 400 20px ${SERIF}`];
-Promise.all(fonts.map(f => document.fonts.load(f).catch(() => {}))).finally(() => {
-  const qt = new URLSearchParams(location.search).get('t');   // ?t=<seconds> freezes one frame, for review
-  if (reduce || qt !== null) { render(qt !== null ? +qt : STILL); return; }
-  render(0);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); sync(); }, { threshold: 0.05 }).observe(cv);
-  else { visible = true; sync(); }
-  document.addEventListener('visibilitychange', sync);
-});
-document.addEventListener('themechange', () => { readPalette(); render(shown); });
-})();
-</script>
 
 <script>
 // Framer-measured reveal: fade + rise 20px, soft spring, cards 100 ms after their text. Native, no library.
@@ -1003,7 +805,7 @@ document.addEventListener('themechange', () => { readPalette(); render(shown); }
 // Light and dark: the button stores a choice; with none stored, the page follows the system.
 (() => {
   const root = document.documentElement;
-  const apply = t => { root.dataset.theme = t; document.dispatchEvent(new Event('themechange')); };
+  const apply = t => { root.dataset.theme = t; };
   document.getElementById('theme').addEventListener('click', () => {
     const t = root.dataset.theme === 'light' ? 'dark' : 'light';
     try { localStorage.setItem('theme', t); } catch (e) {}
