@@ -98,8 +98,8 @@ test("the author is a link on the post and plain text inside the index row, whic
 });
 
 test("a publishing switch that is not true or false stops the build and names the file", async (t) => {
-  for (const key of ["draft", "unlisted"]) {
-    const posts = { "2026-12-05-switch.md": post({ title: "Switch", date: "2026-12-05", [key]: "false" }) };
+  for (const [key, value] of [["draft", "false"], ["unlisted", "false"], ["unlisted", ""]]) {
+    const posts = { "2026-12-05-switch.md": post({ title: "Switch", date: "2026-12-05", [key]: value }) };
     await assert.rejects(buildBlog(t, posts), (error) => error.stderr.includes("2026-12-05-switch.md") && error.stderr.includes(`"${key}"`));
   }
 });
